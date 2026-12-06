@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AI Pulse — Daily Top 5 AI News",
   "short_name": "AI Pulse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A daily top-5 AI news digest from Hacker News, Hugging Face Daily Papers and AI lab blogs, ranked and summarised by Gemini.",
   "minimum_chrome_version": "120",
   "background": {
@@ -26,7 +26,10 @@
     "128": "icons/icon128.png"
   },
   "options_page": "src/options/options.html",
-  "permissions": ["storage", "alarms"],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
   "host_permissions": [
     "https://hn.algolia.com/*",
     "https://huggingface.co/*",
