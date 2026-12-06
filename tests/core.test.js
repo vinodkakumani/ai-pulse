@@ -124,6 +124,15 @@ test('parsePicks drops hallucinated and duplicate ids, clamps category', () => {
   assert.equal(p[0].category, 'other');
 });
 
+test('release metadata: manifest, package.json and release-please manifest agree', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url)));
+  const [m, p, rp] = await Promise.all([read('manifest.json'), read('package.json'), read('.release-please-manifest.json')]);
+  assert.equal(m.version, p.version);
+  assert.equal(rp['.'], m.version);
+  assert.match(m.version, /^\d+\.\d+\.\d+$/, 'Chrome needs a plain dotted version (no pre-release tags)');
+});
+
 // ---- end-to-end with a fake network ----
 const HN_TITLES = ['Mistral ships open-weight reasoning model', 'Why LLM evals keep lying to us', 'Ollama adds speculative decoding',
   'A tiny transformer in 200 lines of C', 'Anthropic publishes interpretability results', 'Nvidia earnings beat on AI demand',

@@ -49,6 +49,24 @@ npm run zip                        # build the store package
 
 Plain ES modules with no build step and no dependencies. `src/core/` never calls `chrome.*` or the DOM, so the same ranking code runs in the extension, in Node and in a server cron job.
 
+## Releasing
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please-action) and GitHub Actions.
+
+1. Commit to `main` using [Conventional Commits](https://www.conventionalcommits.org): `fix: …` gives a patch bump, `feat: …` a minor bump, and `feat!: …` or a `BREAKING CHANGE:` footer a major bump. `docs:`, `ci:`, `chore:` and `test:` don't trigger a release.
+2. release-please keeps one open **release PR**. It bumps `manifest.json` and `package.json` and updates `CHANGELOG.md`.
+3. When `main` is stable, **merge the release PR**. The workflow then:
+   - tags `vX.Y.Z` and creates the GitHub Release
+   - runs the tests, builds `ai-pulse-vX.Y.Z.zip` (failing if the versions don't match) and attaches it with a SHA-256 checksum
+   - uploads the zip to the Chrome Web Store and submits it for review, if `CWS_ENABLED=true` (see below)
+
+CI (`.github/workflows/ci.yml`) runs the tests and builds the zip on every PR and on every push to `main`.
+
+**Chrome Web Store step:** this is off by default. To turn it on:
+- Add repository **variables**: `CWS_ENABLED=true`, `CWS_PUBLISHER_ID`, `CWS_EXTENSION_ID`, and optionally `CWS_PUBLISH_TYPE=STAGED_PUBLISH` so approved versions wait for you to publish them by hand.
+- Add repository **secrets**: `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`. These come from an OAuth client with the `https://www.googleapis.com/auth/chromewebstore` scope; see [Use the Chrome Web Store API](https://developer.chrome.com/docs/webstore/using-api).
+- The job runs in the `chrome-web-store` environment. Add yourself as a required reviewer there if you want to click "approve" before each upload.
+
 ## Roadmap
 
 - **v1.1:** a shared daily digest built on a server, so nobody needs their own API key. It will also be available as a web page and an RSS feed.

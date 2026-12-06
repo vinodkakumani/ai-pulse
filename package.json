@@ -7,7 +7,7 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "digest": "node scripts/run-digest.js",
-    "zip": "zip -r ai-pulse.zip manifest.json icons src -x '*.DS_Store'"
+    "zip": "bash scripts/build.sh"
   },
   "engines": { "node": ">=20" }
 }
