@@ -1,4 +1,4 @@
-import { SOURCES } from '../core/config.js';
+import { SOURCES, DIGEST_SCHEMA } from '../core/config.js';
 import { isSafeHttpUrl } from '../core/http.js';
 
 const $ = (id) => document.getElementById(id);
@@ -85,7 +85,16 @@ function render(state) {
     if (n) btn.append(Object.assign(document.createElement('span'), { className: 'count', textContent: n }));
   }
   if (!entries.length) {
-    list.replaceChildren(Object.assign(document.createElement('li'), { className: 'empty', textContent: tab.empty }));
+    let msg = tab.empty;
+    if (digest.schema !== DIGEST_SCHEMA) {
+      // popup files are new but the background worker is still the old version
+      msg = 'AI Pulse was just updated. Reload it in chrome://extensions (or restart Chrome), then refresh.';
+    } else if (activeTab === 'papers') {
+      msg = digest.sourceStatus?.hf?.ok === false
+        ? 'Hugging Face Daily Papers is unreachable right now, and no arXiv papers are trending on Hacker News.'
+        : 'No papers today: Hugging Face Daily Papers is empty and no arXiv papers are trending on Hacker News.';
+    }
+    list.replaceChildren(Object.assign(document.createElement('li'), { className: 'empty', textContent: msg }));
   } else {
     const frag = document.createDocumentFragment();
     entries.forEach((it, i) => {

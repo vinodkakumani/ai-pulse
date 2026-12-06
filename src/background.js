@@ -1,5 +1,5 @@
 import { buildDigest } from './core/pipeline.js';
-import { DEFAULTS } from './core/config.js';
+import { DEFAULTS, DIGEST_SCHEMA } from './core/config.js';
 
 const ALARM = 'daily-digest';
 let inFlight = null; // collapse concurrent refreshes (alarm + popup click) into one run
@@ -48,7 +48,8 @@ function refresh(reason) {
 async function refreshIfStale() {
   const [{ digest }, { runHour }] = await Promise.all([chrome.storage.local.get('digest'), getSettings()]);
   const lastScheduled = nextRunAt(runHour) - 24 * 3600_000;
-  if (!digest || digest.generatedAt < lastScheduled) await refresh('stale');
+  // also refresh when an update changed the digest's shape (e.g. v1.1 added papers)
+  if (!digest || digest.generatedAt < lastScheduled || digest.schema !== DIGEST_SCHEMA) await refresh('stale');
 }
 
 chrome.runtime.onInstalled.addListener(async () => {

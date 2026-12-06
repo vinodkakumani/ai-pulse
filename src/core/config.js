@@ -1,6 +1,10 @@
 // Shared defaults. Everything in src/core is runtime-agnostic (Chrome SW, Node, Cloudflare Workers):
 // no chrome.* and no DOM, `fetch` is always injected. That keeps the "move it to a server cron later" path free.
 
+// Bump whenever the stored digest's shape changes. A digest with another schema is refreshed on
+// install/update/startup, so users never sit on an old-shape digest until the next scheduled run.
+export const DIGEST_SCHEMA = 2; // 2 = adds `papers`
+
 export const DEFAULTS = Object.freeze({
   geminiApiKey: '',
   // Cheapest current GA model is plenty for "pick 5 of 25 and write one line each".

@@ -185,6 +185,7 @@ test('pipeline: heuristic mode survives a failing source and filters noise', asy
   assert.equal(d.sourceStatus.deepmind.ok, false);
   assert.ok(!d.items.some((i) => /woodworking/.test(i.title)));
   assert.ok(!d.items.some((i) => i.title === 'Old post'));
+  assert.equal(d.schema, 2, 'digest carries its schema so updates can force a refresh');
   assert.ok(d.items.every((i) => i.kind !== 'paper'), 'papers never take news slots');
   assert.equal(d.papers.length, 5);
   assert.ok(d.papers.every((p) => p.kind === 'paper'));

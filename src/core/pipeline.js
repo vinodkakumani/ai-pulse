@@ -1,4 +1,4 @@
-import { DEFAULTS, SOURCES } from './config.js';
+import { DEFAULTS, SOURCES, DIGEST_SCHEMA } from './config.js';
 import { fetchHN } from './sources/hn.js';
 import { fetchHF } from './sources/hf.js';
 import { fetchRSS } from './sources/rss.js';
@@ -48,6 +48,7 @@ export async function buildDigest({ fetchImpl = fetch, cfg: userCfg = {}, now = 
   const strip = (list) => list.map(({ score, ...rest }) => ({ ...rest, score: Math.round(score * 1000) / 1000 }));
 
   return {
+    schema: DIGEST_SCHEMA,
     generatedAt: now,
     rankedBy: news.rankedBy,
     llmError,
