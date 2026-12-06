@@ -1,0 +1,13 @@
+{
+  "name": "ai-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension: daily top-5 AI news from Hacker News, HF Daily Papers and AI lab blogs.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "digest": "node scripts/run-digest.js",
+    "zip": "zip -r ai-pulse.zip manifest.json icons src -x '*.DS_Store'"
+  },
+  "engines": { "node": ">=20" }
+}

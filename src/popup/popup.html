@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>AI Pulse</title>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h1>AI Pulse</h1>
+        <p id="subtitle">Today's top 5 in AI</p>
+      </div>
+    </div>
+    <button id="refresh" type="button" title="Refresh now" aria-label="Refresh now">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+    </button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <ol id="list" aria-live="polite"></ol>
+  <template id="card">
+    <li class="card">
+      <div class="rank"></div>
+      <div class="body">
+        <div class="tags"><span class="cat"></span><span class="src"></span></div>
+        <a class="headline" target="_blank" rel="noopener noreferrer"></a>
+        <p class="summary"></p>
+        <p class="why"></p>
+        <div class="foot"><span class="meta"></span><a class="discuss" target="_blank" rel="noopener noreferrer">discussion</a></div>
+      </div>
+    </li>
+  </template>
+
+  <footer>
+    <span id="status"></span>
+    <a id="settings" href="#">Settings</a>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
