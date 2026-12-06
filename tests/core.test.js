@@ -133,6 +133,24 @@ test('release metadata: manifest, package.json and release-please manifest agree
   assert.match(m.version, /^\d+\.\d+\.\d+$/, 'Chrome needs a plain dotted version (no pre-release tags)');
 });
 
+test('arXiv identity: HN linking the PDF merges with the HF paper page', () => {
+  assert.equal(canonicalUrl('https://arxiv.org/pdf/2612.01234v2'), 'arxiv:2612.01234');
+  assert.equal(canonicalUrl('https://huggingface.co/papers/2612.01234'), 'arxiv:2612.01234');
+  assert.equal(canonicalUrl('https://www.alphaxiv.org/abs/2612.01234'), 'arxiv:2612.01234');
+  const hn = normalizeHN({ objectID: '9', title: 'Sparse attention at 1M tokens [pdf]', url: 'https://arxiv.org/pdf/2612.01234v2', points: 300, num_comments: 80, created_at_i: NOW / 1000 });
+  const hf = normalizeHF({ paper: { id: '2612.01234', title: 'Sparse Attention at One Million Tokens', upvotes: 120 } });
+  assert.equal(hn.kind, 'paper');
+  assert.equal(hf.url, 'https://arxiv.org/abs/2612.01234');
+  const merged = dedupe(scoreItems([hn, hf], SOURCES, { halfLifeHours: 48, now: NOW }));
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].also.length, 1);
+});
+
+test('non-arXiv HN links stay news', () => {
+  assert.equal(normalizeHN({ objectID: '1', title: 'OpenAI ships X', url: 'https://openai.com/x', points: 1, num_comments: 0, created_at_i: 0 }).kind, 'news');
+  assert.equal(normalizeHF({ paper: { id: 'some-non-arxiv-slug', title: 'T' } }).url, 'https://huggingface.co/papers/some-non-arxiv-slug');
+});
+
 // ---- end-to-end with a fake network ----
 const HN_TITLES = ['Mistral ships open-weight reasoning model', 'Why LLM evals keep lying to us', 'Ollama adds speculative decoding',
   'A tiny transformer in 200 lines of C', 'Anthropic publishes interpretability results', 'Nvidia earnings beat on AI demand',
@@ -142,7 +160,7 @@ const hnHits = Array.from({ length: 12 }, (_, i) => ({
   objectID: String(i), title: i === 11 ? 'Show HN: my woodworking blog' : HN_TITLES[i],
   url: `https://site${i}.com/p`, points: 40 + i * 50, num_comments: i * 10, created_at_i: (NOW - i * H) / 1000,
 }));
-const hfPapers = Array.from({ length: 6 }, (_, i) => ({ paper: { id: `2612.${i}`, title: ['Sparse attention at scale','Diffusion for code','Long-context retrieval benchmark','Small models that reason','Video world models','Tokenizer-free LMs'][i], upvotes: i * 10, summary: 'abs' } }));
+const hfPapers = Array.from({ length: 6 }, (_, i) => ({ paper: { id: `2612.0000${i}`, title: ['Sparse attention at scale','Diffusion for code','Long-context retrieval benchmark','Small models that reason','Video world models','Tokenizer-free LMs'][i], upvotes: i * 10, summary: 'abs' } }));
 const rss = `<rss><channel><item><title>Introducing Model X</title><link>https://openai.com/index/x/</link><pubDate>${new Date(NOW - 5 * H).toUTCString()}</pubDate></item>
 <item><title>Old post</title><link>https://openai.com/index/old/</link><pubDate>${new Date(NOW - 500 * H).toUTCString()}</pubDate></item></channel></rss>`;
 
@@ -167,14 +185,18 @@ test('pipeline: heuristic mode survives a failing source and filters noise', asy
   assert.equal(d.sourceStatus.deepmind.ok, false);
   assert.ok(!d.items.some((i) => /woodworking/.test(i.title)));
   assert.ok(!d.items.some((i) => i.title === 'Old post'));
-  const per = d.items.reduce((m, i) => ((m[i.source] = (m[i.source] ?? 0) + 1), m), {});
-  assert.ok(Object.values(per).every((n) => n <= 2), JSON.stringify(per));
+  assert.ok(d.items.every((i) => i.kind !== 'paper'), 'papers never take news slots');
+  assert.equal(d.papers.length, 5);
+  assert.ok(d.papers.every((p) => p.kind === 'paper'));
+  assert.ok(d.papers[0].url.startsWith('https://arxiv.org/abs/'), 'papers link to arXiv');
 });
 
 test('pipeline: Gemini picks are used and short answers are back-filled', async () => {
   let sent;
+  const systems = [];
   const gemini = (body) => {
     sent = body;
+    systems.push(body.systemInstruction.parts[0].text);
     const ids = JSON.parse(body.contents[0].parts[0].text.split('\n').at(-1)).map((c) => c.id);
     const picks = ids.slice(0, 3).map((id) => ({ id, headline: 'H ' + id, summary: 's', why: 'w', category: 'research' }));
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ picks }) }] } }] }));
@@ -185,6 +207,9 @@ test('pipeline: Gemini picks are used and short answers are back-filled', async 
   assert.equal(d.items.length, 5);
   assert.equal(d.items.filter((i) => i.headline.startsWith('H ')).length, 3);
   assert.match(d.rankedBy, /gemini.*\+ heuristic/);
+  assert.equal(systems.length, 2, 'one Gemini call per tab');
+  assert.ok(systems.some((t) => /research editor/.test(t)));
+  assert.equal(d.papers.filter((p) => p.headline.startsWith('H ')).length, 3);
 });
 
 test('pipeline: schema 400 retries without schema; 500 falls back to heuristic', async () => {
@@ -195,7 +220,7 @@ test('pipeline: schema 400 retries without schema; 500 falls back to heuristic',
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"picks":[]}' }] } }] }));
   };
   const d1 = await buildDigest({ fetchImpl: fakeFetch({ gemini: gemini400 }), cfg: { geminiApiKey: 'k' }, now: NOW });
-  assert.equal(calls, 2);
+  assert.equal(calls, 4, 'news + papers, each retried once');
   assert.equal(d1.items.length, 5);
 
   const d2 = await buildDigest({ fetchImpl: fakeFetch({ gemini: () => new Response('boom', { status: 500 }) }), cfg: { geminiApiKey: 'k' }, now: NOW });

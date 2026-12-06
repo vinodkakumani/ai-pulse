@@ -2,7 +2,7 @@
 
 **The 5 AI stories that matter, every morning, in Chrome.**
 
-AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the OpenAI, Google DeepMind and Google AI blogs, then picks the top 5 AI stories of the day. With a free Gemini key, each story also gets a one-line summary and a "why it matters" line.
+AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the OpenAI, Google DeepMind and Google AI blogs, then picks the top 5 AI stories of the day. A separate **Papers** tab shows the top 5 research papers: Hugging Face's community-upvoted arXiv papers plus arXiv papers trending on Hacker News, merged by arXiv ID. With a free Gemini key, each story also gets a one-line summary and a "why it matters" line.
 
 ▶️ **2-minute demo:** https://youtu.be/Q5wj4nDz-Os
 
@@ -36,6 +36,7 @@ AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the Ope
         └─ if Gemini fails → heuristic top 5, max 2 per source
 ```
 
+- **Papers** are ranked separately with a 48-hour half-life and their own Gemini "research editor" prompt. A paper that's both upvoted on Hugging Face and discussed on HN counts once, ranks higher and links to both. Links go to the arXiv abstract page.
 - It refreshes once a day at the time you choose (default 8 AM). If your computer is asleep then, it catches up when it wakes. The toolbar badge shows when a new digest is ready.
 - **Privacy:** no tracking, no reading of the pages you visit, and nothing leaves your browser except the requests listed in [PRIVACY.md](PRIVACY.md).
 

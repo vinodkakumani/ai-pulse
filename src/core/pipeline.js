@@ -35,32 +35,51 @@ export async function buildDigest({ fetchImpl = fetch, cfg: userCfg = {}, now = 
   });
   if (!items.length) throw new Error('All sources failed: ' + JSON.stringify(sourceStatus));
 
-  const ranked = dedupe(scoreItems(items, SOURCES, { halfLifeHours: cfg.halfLifeHours, now }));
-  const candidates = pickDiverse(ranked, Math.min(cfg.llmCandidates, ranked.length), Math.ceil(cfg.llmCandidates / 2));
+  // News and papers are ranked separately: papers keep a longer half-life and get their own editor.
+  const isPaper = (it) => it.kind === 'paper';
+  const newsRanked = dedupe(scoreItems(items, SOURCES, { halfLifeHours: cfg.halfLifeHours, now }).filter((it) => !isPaper(it)));
+  const paperRanked = dedupe(scoreItems(items, SOURCES, { halfLifeHours: cfg.paperHalfLifeHours, now }).filter(isPaper));
 
+  const [news, papers] = await Promise.all([
+    select(fetchImpl, cfg, newsRanked, { kind: 'news', n: cfg.topN, pool: cfg.llmCandidates, now }),
+    select(fetchImpl, cfg, paperRanked, { kind: 'papers', n: cfg.topPapers, pool: cfg.paperCandidates, now }),
+  ]);
+  const llmError = [news.llmError && `news: ${news.llmError}`, papers.llmError && `papers: ${papers.llmError}`].filter(Boolean).join(' | ') || null;
+  const strip = (list) => list.map(({ score, ...rest }) => ({ ...rest, score: Math.round(score * 1000) / 1000 }));
+
+  return {
+    generatedAt: now,
+    rankedBy: news.rankedBy,
+    llmError,
+    sourceStatus,
+    stats: { fetched: items.length, unique: newsRanked.length + paperRanked.length, ms: Math.round(performance.now() - t0) },
+    items: strip(news.picks),
+    papers: strip(papers.picks),
+  };
+}
+
+/** Gemini picks `n` of the top `pool`; any shortfall (or no key / Gemini error) is filled heuristically. */
+async function select(fetchImpl, cfg, ranked, { kind, n, pool, now }) {
+  if (!ranked.length) return { picks: [], rankedBy: 'heuristic', llmError: null };
+  const candidates = pickDiverse(ranked, Math.min(pool, ranked.length), Math.ceil(pool / 2));
   let picks = null, rankedBy = 'heuristic', llmError = null;
   if (cfg.geminiApiKey) {
     try {
-      picks = await rankWithGemini(fetchImpl, cfg, candidates, cfg.topN, now);
+      picks = await rankWithGemini(fetchImpl, cfg, candidates, n, now, kind);
       rankedBy = cfg.geminiModel;
     } catch (e) {
       llmError = String(e.message ?? e);
     }
   }
-  if (!picks || picks.length < cfg.topN) {
-    const have = new Set((picks ?? []).map((p) => p.id));
-    const fill = pickDiverse(ranked.filter((r) => !have.has(r.id)), cfg.topN - (picks?.length ?? 0), cfg.maxPerSourceInTop)
+  const have = new Set((picks ?? []).map((p) => p.id));
+  const short = Math.min(n, ranked.length) - (picks?.length ?? 0);
+  if (short > 0) {
+    // papers tab is allowed to be all HF papers; news keeps the per-source cap
+    const cap = kind === 'papers' ? n : cfg.maxPerSourceInTop;
+    const fill = pickDiverse(ranked.filter((r) => !have.has(r.id)), short, cap)
       .map((r) => ({ ...r, headline: r.title, summary: r.snippet ? r.snippet.slice(0, 200) : '', why: '', category: null }));
     picks = [...(picks ?? []), ...fill];
     if (rankedBy !== 'heuristic' && fill.length) rankedBy += ' + heuristic';
   }
-
-  return {
-    generatedAt: now,
-    rankedBy,
-    llmError,
-    sourceStatus,
-    stats: { fetched: items.length, unique: ranked.length, ms: Math.round(performance.now() - t0) },
-    items: picks.map(({ score, ...rest }) => ({ ...rest, score: Math.round(score * 1000) / 1000 })),
-  };
+  return { picks, rankedBy, llmError };
 }

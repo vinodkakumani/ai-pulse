@@ -20,8 +20,13 @@
     </button>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Digest sections">
+    <button type="button" role="tab" id="tab-news" data-tab="news" aria-selected="true">News</button>
+    <button type="button" role="tab" id="tab-papers" data-tab="papers" aria-selected="false">Papers</button>
+  </nav>
+
   <div id="banner" class="banner" hidden></div>
-  <ol id="list" aria-live="polite"></ol>
+  <ol id="list" role="tabpanel" aria-live="polite"></ol>
   <template id="card">
     <li class="card">
       <div class="rank"></div>
@@ -30,7 +35,7 @@
         <a class="headline" target="_blank" rel="noopener noreferrer"></a>
         <p class="summary"></p>
         <p class="why"></p>
-        <div class="foot"><span class="meta"></span><a class="discuss" target="_blank" rel="noopener noreferrer">discussion</a></div>
+        <div class="foot"><span class="meta"></span><span class="links"></span></div>
       </div>
     </li>
   </template>

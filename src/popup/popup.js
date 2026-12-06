@@ -4,6 +4,25 @@ import { isSafeHttpUrl } from '../core/http.js';
 const $ = (id) => document.getElementById(id);
 const tpl = $('card');
 
+const TABS = {
+  news: { key: 'items', why: 'Why it matters', empty: 'No news yet. Hit refresh.' },
+  papers: { key: 'papers', why: 'Worth reading', empty: 'No papers in this digest yet. Hit refresh to fetch them.' },
+};
+let activeTab = 'news';
+try { activeTab = localStorage.getItem('aipulse.tab') === 'papers' ? 'papers' : 'news'; } catch {}
+let lastState = null;
+
+const LINK_LABEL = { hn: 'HN thread', hf: 'HF page' };
+const linkLabel = (src) => LINK_LABEL[src] ?? SOURCES[src]?.label ?? 'source';
+function linksFor(it) {
+  // secondary links: the item's own discussion page plus any other source that covered it
+  const out = [];
+  if (it.discussUrl && it.discussUrl !== it.url) out.push([linkLabel(it.source), it.discussUrl]);
+  for (const a of it.also ?? []) if (a.url && a.url !== it.url) out.push([linkLabel(a.source), a.url]);
+  const seen = new Set();
+  return out.filter(([, u]) => !seen.has(u) && seen.add(u)).slice(0, 2);
+}
+
 const timeAgo = (ms) => {
   const m = Math.round((Date.now() - ms) / 60_000);
   if (m < 1) return 'just now';
@@ -29,7 +48,9 @@ function banner(text, { error = false, link } = {}) {
 }
 
 // All feed text goes through textContent — titles from the web are never parsed as HTML.
-function render({ digest, lastError, settings }) {
+function render(state) {
+  lastState = state;
+  const { digest, lastError, settings } = state;
   const list = $('list');
   $('banner').hidden = true;
 
@@ -54,26 +75,43 @@ function render({ digest, lastError, settings }) {
     return;
   }
 
-  const frag = document.createDocumentFragment();
-  digest.items.forEach((it, i) => {
-    const li = tpl.content.firstElementChild.cloneNode(true);
-    li.querySelector('.rank').textContent = i + 1;
-    li.querySelector('.cat').textContent = it.category ?? '';
-    const srcs = [it.source, ...(it.also ?? []).map((a) => a.source)];
-    li.querySelector('.src').textContent = [...new Set(srcs)].map((s) => SOURCES[s]?.label ?? s).join(' + ');
-    const h = li.querySelector('.headline');
-    h.textContent = it.headline || it.title;
-    h.title = it.title;
-    safeHref(h, it.url);
-    li.querySelector('.summary').textContent = it.summary ?? '';
-    li.querySelector('.why').textContent = it.why ? `Why it matters: ${it.why}` : '';
-    li.querySelector('.meta').textContent = `${it.meta} · ${timeAgo(it.publishedAt)}`;
-    const d = li.querySelector('.discuss');
-    if (it.discussUrl && it.discussUrl !== it.url) safeHref(d, it.discussUrl);
-    else d.hidden = true;
-    frag.append(li);
-  });
-  list.replaceChildren(frag);
+  const tab = TABS[activeTab];
+  const entries = digest[tab.key] ?? [];
+  for (const [name, t] of Object.entries(TABS)) {
+    const btn = $(`tab-${name}`);
+    btn.setAttribute('aria-selected', String(name === activeTab));
+    const n = (digest[t.key] ?? []).length;
+    btn.replaceChildren(document.createTextNode(name === 'news' ? 'News' : 'Papers'));
+    if (n) btn.append(Object.assign(document.createElement('span'), { className: 'count', textContent: n }));
+  }
+  if (!entries.length) {
+    list.replaceChildren(Object.assign(document.createElement('li'), { className: 'empty', textContent: tab.empty }));
+  } else {
+    const frag = document.createDocumentFragment();
+    entries.forEach((it, i) => {
+      const li = tpl.content.firstElementChild.cloneNode(true);
+      li.querySelector('.rank').textContent = i + 1;
+      li.querySelector('.cat').textContent = it.category ?? '';
+      const srcs = [it.source, ...(it.also ?? []).map((a) => a.source)];
+      li.querySelector('.src').textContent = [...new Set(srcs)].map((s) => SOURCES[s]?.label ?? s).join(' + ');
+      const h = li.querySelector('.headline');
+      h.textContent = it.headline || it.title;
+      h.title = it.title;
+      safeHref(h, it.url);
+      li.querySelector('.summary').textContent = it.summary ?? '';
+      li.querySelector('.why').textContent = it.why ? `${tab.why}: ${it.why}` : '';
+      const extra = (it.also ?? []).map((a) => a.meta).filter((m) => m && m !== it.meta && m !== 'Official blog');
+      li.querySelector('.meta').textContent = [it.meta, ...extra, timeAgo(it.publishedAt)].join(' · ');
+      const links = li.querySelector('.links');
+      for (const [label, url] of linksFor(it)) {
+        const a = Object.assign(document.createElement('a'), { textContent: label, target: '_blank', rel: 'noopener noreferrer' });
+        safeHref(a, url);
+        links.append(a);
+      }
+      frag.append(li);
+    });
+    list.replaceChildren(frag);
+  }
 
   const failed = Object.entries(digest.sourceStatus).filter(([, s]) => !s.ok).map(([k]) => SOURCES[k]?.label ?? k);
   $('subtitle').textContent = new Date(digest.generatedAt).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
@@ -95,6 +133,14 @@ $('refresh').addEventListener('click', async () => {
   btn.disabled = false;
   load();
 });
+
+for (const name of Object.keys(TABS)) {
+  $(`tab-${name}`).addEventListener('click', () => {
+    activeTab = name;
+    try { localStorage.setItem('aipulse.tab', name); } catch {}
+    if (lastState) render(lastState);
+  });
+}
 
 $('settings').addEventListener('click', (e) => { e.preventDefault(); chrome.runtime.openOptionsPage(); });
 

@@ -55,6 +55,7 @@ export async function fetchRSS(fetchImpl, sourceKey, feedUrl, cfg, now = Date.no
     .map((i) => ({
       id: `${sourceKey}:${i.link}`,
       source: sourceKey,
+      kind: 'news',
       title: i.title,
       url: i.link,
       discussUrl: i.link,

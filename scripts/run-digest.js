@@ -18,6 +18,14 @@ if (process.argv.includes('--json')) {
     if (it.summary) console.log(`   ${it.summary}`);
     console.log(`   ${it.url}\n`);
   });
+  if (digest.papers?.length) {
+    console.log('Papers\n');
+    digest.papers.forEach((it, i) => {
+      console.log(`${i + 1}. [${it.category ?? 'paper'}] ${it.headline}`);
+      if (it.summary) console.log(`   ${it.summary}`);
+      console.log(`   ${it.url}\n`);
+    });
+  }
   for (const [k, s] of Object.entries(digest.sourceStatus)) if (!s.ok) console.warn(`! ${k}: ${s.error}`);
   if (digest.llmError) console.warn(`! gemini: ${digest.llmError}`);
 }

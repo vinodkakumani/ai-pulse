@@ -14,6 +14,9 @@ export const DEFAULTS = Object.freeze({
   halfLifeHours: 18,
   maxPerSourceInTop: 2,
   llmCandidates: 25,
+  topPapers: 5,
+  paperHalfLifeHours: 48, // papers stay relevant longer than news
+  paperCandidates: 20,
   fetchTimeoutMs: 10_000,
 });
 

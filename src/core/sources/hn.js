@@ -1,4 +1,4 @@
-import { fetchWithTimeout } from '../http.js';
+import { fetchWithTimeout, arxivId } from '../http.js';
 
 // Case-sensitive acronyms (so "said"/"html" don't match) + case-insensitive terms.
 const AI_ACRONYMS = /\b(AI|AGI|ML|LLMs?|GPTs?|RAG|RLHF|NLP|TPUs?|GPUs?|MCP|VLMs?|SLMs?)\b/;
@@ -39,6 +39,7 @@ export function normalizeHN(h) {
   return {
     id: `hn:${h.objectID}`,
     source: 'hn',
+    kind: arxivId(h.url) ? 'paper' : 'news',
     title: h.title.trim(),
     url: h.url || discussUrl, // Ask/Show HN have no url
     discussUrl,

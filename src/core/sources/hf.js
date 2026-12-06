@@ -1,4 +1,4 @@
-import { fetchWithTimeout } from '../http.js';
+import { fetchWithTimeout, arxivId } from '../http.js';
 
 /** Hugging Face Daily Papers: community-curated, upvoted arXiv papers. */
 export async function fetchHF(fetchImpl, cfg) {
@@ -15,12 +15,15 @@ export function normalizeHF(item) {
   const upvotes = p.upvotes ?? 0;
   const comments = item.numComments ?? 0;
   const summary = (p.ai_summary || p.summary || item.summary || '').replace(/\s+/g, ' ').trim();
+  const hfPage = `https://huggingface.co/papers/${p.id}`;
+  const isArxiv = arxivId(hfPage) !== null;
   return {
     id: `hf:${p.id}`,
     source: 'hf',
+    kind: 'paper',
     title: (p.title || item.title).replace(/\s+/g, ' ').trim(),
-    url: `https://huggingface.co/papers/${p.id}`,
-    discussUrl: `https://huggingface.co/papers/${p.id}`,
+    url: isArxiv ? `https://arxiv.org/abs/${p.id}` : hfPage,
+    discussUrl: hfPage,
     engagement: upvotes + 0.5 * comments,
     meta: `${upvotes} upvotes${p.githubStars ? ` · ${p.githubStars}★ repo` : ''}`,
     publishedAt: Date.parse(p.submittedOnDailyAt || item.publishedAt || p.publishedAt) || Date.now(),
