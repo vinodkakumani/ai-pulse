@@ -13,7 +13,7 @@ AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the Ope
 **Chrome Web Store:** _in review; the link goes here once it's approved._
 
 **Install manually now (takes 1 minute):**
-1. Download `ai-pulse-v1.0.0.zip` from the [latest release](https://github.com/vinodkakumani/ai-pulse/releases/latest) and unzip it.
+1. Download the `ai-pulse-vX.Y.Z.zip` file from the [latest release](https://github.com/vinodkakumani/ai-pulse/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder.
 4. Pin AI Pulse to your toolbar and click it.
