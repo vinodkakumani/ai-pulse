@@ -10,7 +10,7 @@ const AI_TERMS = new RegExp(
       'fine-?tun\\w*', 'inference', 'embeddings?', 'agents?', 'agentic', 'chatbots?',
       'openai', 'anthropic', 'claude', 'gemini', 'deepmind', 'mistral', 'llama', 'qwen',
       'deepseek', 'grok', 'xai', 'hugging ?face', 'copilot', 'chatgpt', 'sora', 'veo',
-      'nvidia', 'cuda', 'pytorch', 'jax', 'vllm', 'ollama', 'perplexity', 'cursor',
+      'nvidia', 'cuda', 'pytorch', 'jax', 'vllm', 'ollama', 'perplexity',
     ].join('|') +
     ')\\b',
   'i',

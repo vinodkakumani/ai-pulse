@@ -41,7 +41,7 @@ test('decodeEntities handles numeric and named', () => {
 test('AI title filter: acronyms are case-sensitive', () => {
   for (const t of ['Show HN: An LLM that writes SQL', 'OpenAI releases o5', 'Fine-tuning Llama on a laptop', 'New AI chip from Nvidia'])
     assert.ok(isAiTitle(t), t);
-  for (const t of ['She said hi to the mail team', 'Rust 2.0 released', 'The html spec is weird'])
+  for (const t of ['She said hi to the mail team', 'Rust 2.0 released', 'The html spec is weird', 'Styling the mouse cursor with CSS'])
     assert.ok(!isAiTitle(t), t);
 });
 
