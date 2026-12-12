@@ -15,9 +15,13 @@ export function decodeEntities(s) {
   });
 }
 
+const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
+
+// Strip, decode, strip again: many feeds put entity-escaped HTML (&lt;p&gt;…) in <description>,
+// which only becomes markup after decoding. Decoding happens exactly once.
 function clean(s = '') {
   const unwrapped = s.replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, '$1');
-  return decodeEntities(unwrapped.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return stripTags(decodeEntities(stripTags(unwrapped))).replace(/\s+/g, ' ').trim();
 }
 
 function tag(block, name) {
@@ -38,16 +42,17 @@ export function parseFeed(xml, limit = 30) {
   while ((m = re.exec(xml)) && out.length < limit) {
     const b = m[0];
     const title = clean(tag(b, 'title'));
-    const link = clean(tag(b, 'link')) || atomLink(b) || clean(tag(b, 'guid'));
+    // clean() already decodes; only the raw Atom href attribute still needs it
+    const link = clean(tag(b, 'link')) || decodeEntities(atomLink(b)) || clean(tag(b, 'guid'));
     const date = clean(tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date'));
     const desc = clean(tag(b, 'description') || tag(b, 'summary'));
-    if (title && link) out.push({ title, link: decodeEntities(link), publishedAt: Date.parse(date) || 0, desc });
+    if (title && link) out.push({ title, link, publishedAt: Date.parse(date) || 0, desc });
   }
   return out;
 }
 
 export async function fetchRSS(fetchImpl, sourceKey, feedUrl, cfg, now = Date.now()) {
-  const res = await fetchWithTimeout(fetchImpl, feedUrl, { timeoutMs: cfg.fetchTimeoutMs });
+  const res = await fetchWithTimeout(fetchImpl, feedUrl, { timeoutMs: cfg.fetchTimeoutMs, userAgent: cfg.userAgent });
   const xml = await res.text();
   const cutoff = now - cfg.rssWindowHours * 3600_000;
   return parseFeed(xml)

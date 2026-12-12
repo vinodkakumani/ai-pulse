@@ -8,14 +8,16 @@ AI Pulse is a Chrome extension that shows a daily top-5 digest of AI news. This 
 
 Everything is stored in `chrome.storage.local`, on your device only. It is never synced and never sent to the developer.
 
-- **Settings:** your optional Gemini API key, the model name and your preferred refresh time.
+- **Settings:** where the digest comes from (shared or local), your optional Gemini API key, the model name and your preferred refresh time.
 - **The latest digest:** the 5 stories it picked, plus when they were fetched.
 
 Removing the extension deletes all of it.
 
 ## Network requests
 
-Once a day, and whenever you press refresh, the extension makes requests to:
+**Shared digest (default once the server is live):** about once an hour, and when you open the popup, the extension downloads one file, `digest.json`, from the AI Pulse server (a Cloudflare Worker run by the developer). The request carries no cookies, identifiers or settings. It's a plain download. Like any web server, Cloudflare sees your IP address. Cloudflare's Workers logs keep basic request records (time, path, status) for a few days for debugging, and they aren't used for anything else.
+
+**Run it in my browser (local mode):** once a day, and whenever you press refresh, the extension makes requests to:
 
 | Host | Why |
 |---|---|
@@ -30,7 +32,7 @@ None of these requests include personal information, browsing history or page co
 
 - No analytics, tracking or telemetry.
 - No reading of the web pages you visit (it has no content scripts and no `tabs` permission).
-- No selling or sharing of data. There is no developer server; the developer never receives any data.
+- No selling or sharing of data. The developer's server only serves the shared digest file and never receives your settings, key or browsing data.
 
 ## Contact
 
