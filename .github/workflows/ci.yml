@@ -18,13 +18,24 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tags, for the permission diff
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - name: Unit tests
         run: npm test
       - name: Syntax-check every module
-        run: find src scripts -name '*.js' -print0 | xargs -0 -n1 node --check
+        run: find src scripts \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+      - name: Lint workflows (actionlint)
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+        run: |
+          curl -sSfL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" | tar xz actionlint
+          ./actionlint -color
+      - name: Flag permissions added since the last release
+        run: node scripts/check-permissions.mjs
       - name: Build package
         run: bash scripts/build.sh
       - uses: actions/upload-artifact@v4
