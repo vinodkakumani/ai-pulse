@@ -4,6 +4,7 @@ import { fetchWithTimeout, arxivId } from '../http.js';
 export async function fetchHF(fetchImpl, cfg) {
   const res = await fetchWithTimeout(fetchImpl, 'https://huggingface.co/api/daily_papers', {
     timeoutMs: cfg.fetchTimeoutMs,
+    userAgent: cfg.userAgent,
   });
   const items = await res.json();
   return (Array.isArray(items) ? items : []).map(normalizeHF).filter(Boolean);

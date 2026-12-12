@@ -17,13 +17,28 @@
     button { margin-top: 24px; padding: 9px 18px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; }
     #saved { margin-left: 10px; color: var(--muted); }
     a { color: var(--accent); }
+    fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 4px 14px 14px; margin: 0; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label.radio { font-weight: 500; margin: 12px 0 0; }
+    label.radio input { width: auto; margin: 0 6px 0 0; }
   </style>
 </head>
 <body>
   <h1>AI Pulse settings</h1>
-  <p class="lead">Your key and settings are stored only in this browser (<code>chrome.storage.local</code>) and sent only to Google's Gemini API.</p>
+  <p class="lead">Settings are stored only in this browser (<code>chrome.storage.local</code>). A Gemini key, if you add one, is sent only to Google's Gemini API.</p>
 
   <form id="form">
+    <fieldset id="modeSet" hidden>
+      <legend>Where the digest comes from</legend>
+      <label class="radio"><input type="radio" name="mode" value="hosted" /> Shared digest <span class="hint">(recommended)</span>
+        <p class="hint">Built once an hour on the AI Pulse server with Gemini and downloaded as one small file. No key needed, and nothing about you is sent.</p>
+      </label>
+      <label class="radio"><input type="radio" name="mode" value="local" /> Run it in my browser
+        <p class="hint">Fetches the sources directly and ranks them with your own Gemini key (or votes and freshness without one). Chrome will ask to allow access to those sites.</p>
+      </label>
+    </fieldset>
+
+    <div id="localFields">
     <label for="geminiApiKey">Gemini API key
       <p class="hint">Optional. Without it you get a heuristic ranking with no summaries. Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
     </label>
@@ -44,6 +59,7 @@
 
     <label for="runHour">Daily refresh time</label>
     <select id="runHour"></select>
+    </div>
 
     <button type="submit">Save</button><span id="saved" role="status"></span>
   </form>

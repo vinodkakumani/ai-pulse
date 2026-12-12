@@ -1,0 +1,17 @@
+// Cloudflare Worker that builds the shared AI Pulse digest. See worker/README.md for the 5-minute setup.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-pulse",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Hourly at :05 UTC. One Gemini call per tab per run.
+  "triggers": { "crons": ["5 * * * *"] },
+  "kv_namespaces": [
+    // Create it with `npx wrangler kv namespace create DIGEST` and paste the id here.
+    { "binding": "DIGEST", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+  // One call an hour can afford the stronger model. Override per deploy if you like.
+  "vars": { "GEMINI_MODEL": "gemini-3.8-flash" },
+  // Secrets (never in this file): GEMINI_API_KEY, and optionally ADMIN_TOKEN for POST /run.
+  "observability": { "enabled": true }
+}

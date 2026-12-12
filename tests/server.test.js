@@ -1,0 +1,158 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import worker, { build, contentEtag, KEY } from '../worker/src/index.js';
+import { fetchHostedDigest, isDigest } from '../src/core/hosted.js';
+import { nextRunAt, lastRunAt, isStale, retryDelayMinutes, HOSTED_POLL_MINUTES } from '../src/core/schedule.js';
+import { parseFeed } from '../src/core/sources/rss.js';
+import { DIGEST_SCHEMA } from '../src/core/config.js';
+
+const NOW = Date.parse('2026-12-06T08:00:00Z');
+const H = 3600_000;
+
+// ---- in-memory KV with the subset of the Workers KV API the server uses ----
+function memoryKV() {
+  const m = new Map();
+  return {
+    m,
+    async getWithMetadata(k) { const e = m.get(k); return { value: e?.value ?? null, metadata: e?.metadata ?? null }; },
+    async put(k, value, opts = {}) { m.set(k, { value, metadata: opts.metadata ?? null, ttl: opts.expirationTtl }); },
+  };
+}
+
+// minimal network: one HN story, one HF paper, empty feeds, Gemini optional
+function net({ gemini } = {}) {
+  return async (url, init) => {
+    const u = String(url);
+    const ua = new Headers(init?.headers).get('user-agent');
+    if (!u.startsWith('https://generativelanguage')) assert.match(ua ?? '', /AI-Pulse-Bot/, `UA on ${u}`);
+    const json = (o, status = 200) => new Response(JSON.stringify(o), { status });
+    if (u.startsWith('https://hn.algolia.com')) return json({ hits: [{ objectID: '1', title: 'Open-weight LLM beats GPT-6', url: 'https://x.com/a', points: 500, num_comments: 80, created_at_i: (NOW - H) / 1000 }] });
+    if (u.startsWith('https://huggingface.co')) return json([{ paper: { id: '2612.00001', title: 'Sparse attention', upvotes: 50 } }]);
+    if (u.startsWith('https://generativelanguage')) return gemini(JSON.parse(init.body));
+    return new Response('<rss></rss>');
+  };
+}
+const geminiOk = (body) => {
+  const ids = JSON.parse(body.contents[0].parts[0].text.split('\n').find((l) => l.startsWith('['))).map((c) => c.id);
+  const picks = ids.map((id) => ({ id, headline: 'H ' + id, summary: 's', why: 'w', category: 'research' }));
+  return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ picks }) }] } }] }));
+};
+
+test('server: builds, stores latest + history, and skips unchanged content', async () => {
+  const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k' };
+  const r1 = await build(env, NOW, net({ gemini: geminiOk }));
+  assert.equal(r1.written, true);
+  const stored = env.DIGEST.m.get(KEY);
+  assert.equal(stored.metadata.etag, r1.etag);
+  assert.equal(stored.metadata.llm, true);
+  assert.ok(env.DIGEST.m.has('history:2026-12-06T08'));
+  assert.equal(env.DIGEST.m.get('history:2026-12-06T08').ttl, 90 * 86400);
+
+  const r2 = await build(env, NOW + 10 * 60_000, net({ gemini: geminiOk }));
+  assert.deepEqual([r2.written, r2.reason], [false, 'unchanged'], 'same picks an hour later = no KV write, clients keep their 304');
+});
+
+test('server: a Gemini outage keeps the previous Gemini-ranked digest for up to 12h', async () => {
+  const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k' };
+  await build(env, NOW, net({ gemini: geminiOk }));
+  const down = net({ gemini: () => new Response('boom', { status: 500 }) });
+  const r = await build(env, NOW + H, down);
+  assert.equal(r.written, false);
+  assert.match(r.reason, /kept previous/);
+  const late = await build(env, NOW + 13 * H, down);
+  assert.equal(late.written, true, 'after 12h a fresh heuristic digest beats a stale smart one');
+});
+
+test('server: Gemini requests ask for low thinking; a 400 retries without it', async () => {
+  const bodies = [];
+  const gemini = (body) => {
+    bodies.push(body);
+    if (body.generationConfig.thinkingConfig) return new Response('unknown field thinkingConfig', { status: 400 });
+    return geminiOk(body);
+  };
+  const r = await build({ DIGEST: memoryKV(), GEMINI_API_KEY: 'k' }, NOW, net({ gemini }));
+  assert.equal(r.llmError, null);
+  assert.equal(bodies[0].generationConfig.thinkingConfig.thinkingLevel, 'low');
+  assert.ok(bodies.some((b) => !b.generationConfig.thinkingConfig), 'retry drops thinkingConfig');
+});
+
+test('server: /digest.json serves CORS JSON with ETag, 304 on match, 503 before first build', async () => {
+  const env = { DIGEST: memoryKV() };
+  const get = (headers = {}, method = 'GET', path = '/digest.json') => worker.fetch(new Request(`https://w.dev${path}`, { method, headers }), env);
+
+  assert.equal((await get()).status, 503);
+  await build(env, NOW, net());
+  const res = await get();
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.match(res.headers.get('access-control-expose-headers'), /etag/);
+  const etag = res.headers.get('etag');
+  assert.ok(isDigest(await res.json()));
+
+  assert.equal((await get({ 'if-none-match': etag })).status, 304);
+  assert.equal((await get({ 'if-none-match': `W/${etag}` })).status, 304, 'weak validators from proxies still match');
+  assert.equal((await get({ 'if-none-match': '"stale"' })).status, 200);
+
+  const pre = await get({}, 'OPTIONS');
+  assert.equal(pre.status, 204);
+  assert.match(pre.headers.get('access-control-allow-headers'), /if-none-match/);
+  assert.equal((await get({}, 'GET', '/nope')).status, 404);
+});
+
+test('server: /run needs ADMIN_TOKEN and the right bearer', async () => {
+  const env = { DIGEST: memoryKV() };
+  const run = (auth) => worker.fetch(new Request('https://w.dev/run', { method: 'POST', headers: auth ? { authorization: auth } : {} }), env);
+  assert.equal((await run('Bearer x')).status, 404, 'disabled without a token');
+  env.ADMIN_TOKEN = 'secret';
+  assert.equal((await run('Bearer nope!')).status, 401);
+});
+
+test('contentEtag ignores timestamps', async () => {
+  const d = { items: [{ id: 'a' }], papers: [] };
+  assert.equal(await contentEtag({ ...d, generatedAt: 1 }), await contentEtag({ ...d, generatedAt: 2 }));
+  assert.notEqual(await contentEtag(d), await contentEtag({ items: [{ id: 'b' }], papers: [] }));
+});
+
+// ---- extension-side client ----
+test('hosted client: sends If-None-Match, handles 304, rejects junk', async () => {
+  let seen;
+  const f = async (_u, init) => { seen = new Headers(init.headers).get('if-none-match'); return new Response(null, { status: 304 }); };
+  assert.deepEqual(await fetchHostedDigest(f, 'https://w.dev/digest.json', { etag: '"e1"' }), { notModified: true, etag: '"e1"' });
+  assert.equal(seen, '"e1"');
+
+  const ok = async () => new Response(JSON.stringify({ generatedAt: 1, items: [], papers: [] }), { headers: { etag: '"e2"' } });
+  assert.equal((await fetchHostedDigest(ok, 'https://w.dev/d')).etag, '"e2"');
+  await assert.rejects(fetchHostedDigest(async () => new Response('{"oops":1}'), 'https://w.dev/d'), /Malformed/);
+  await assert.rejects(fetchHostedDigest(async () => new Response('', { status: 503 }), 'https://w.dev/d'), /HTTP 503/);
+});
+
+test('schedule: next/last run are wall-clock and DST-safe', () => {
+  // Built from local-time components so it holds in any TZ the tests run in.
+  const now = new Date(2026, 2, 7, 12, 0); // around the US spring-forward weekend
+  const next = new Date(nextRunAt(8, now));
+  assert.deepEqual([next.getDate(), next.getHours()], [8, 8]);
+  const later = new Date(nextRunAt(8, next));
+  assert.deepEqual([later.getDate(), later.getHours(), later.getMinutes()], [9, 8, 0], 'still 8:00 local the day after');
+  assert.equal(new Date(lastRunAt(8, now)).getHours(), 8);
+  assert.ok(lastRunAt(8, now) <= now.getTime());
+});
+
+test('schedule: staleness and backoff', () => {
+  const digest = { schema: DIGEST_SCHEMA, generatedAt: NOW - 2 * H };
+  assert.ok(isStale({ digest: null, mode: 'hosted', schema: DIGEST_SCHEMA }));
+  assert.ok(isStale({ digest: { ...digest, schema: -1 }, mode: 'hosted', checkedAt: NOW, schema: DIGEST_SCHEMA, now: NOW }));
+  assert.ok(!isStale({ digest, mode: 'hosted', checkedAt: NOW - 5 * 60_000, schema: DIGEST_SCHEMA, now: NOW }));
+  assert.ok(isStale({ digest, mode: 'hosted', checkedAt: NOW - HOSTED_POLL_MINUTES * 60_000, schema: DIGEST_SCHEMA, now: NOW }));
+  const at = new Date(2026, 11, 6, 9, 0).getTime();
+  assert.ok(isStale({ digest: { ...digest, generatedAt: at - 2 * H }, mode: 'local', runHour: 8, schema: DIGEST_SCHEMA, now: at }), 'missed the 8:00 run');
+  assert.ok(!isStale({ digest: { ...digest, generatedAt: at - 30 * 60_000 }, mode: 'local', runHour: 8, schema: DIGEST_SCHEMA, now: at }));
+  assert.deepEqual([0, 1, 2, 3, 9].map(retryDelayMinutes), [1, 5, 15, 60, 60]);
+});
+
+test('RSS: escaped HTML in descriptions is stripped and links are decoded once', () => {
+  const xml = `<rss><item><title>T</title><link>https://e.com/a?x=1&amp;amp;y=2</link>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate><description>&lt;p&gt;Hello &lt;b&gt;world&lt;/b&gt;&lt;/p&gt;</description></item></rss>`;
+  const [i] = parseFeed(xml);
+  assert.equal(i.desc, 'Hello world');
+  assert.equal(i.link, 'https://e.com/a?x=1&amp;y=2', '&amp;amp; is one literal &amp;, not &');
+});
