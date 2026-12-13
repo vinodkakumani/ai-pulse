@@ -35,7 +35,9 @@ export function scoreTask(data, gold, label) {
 const pct = (n, d) => (d ? Math.round((1000 * n) / d) / 10 : null);
 const q = (xs, p) => { const s = xs.filter((x) => x != null).sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null; };
 
-export function summarise(model, runs) {
+export function summarise(model, all) {
+  // Quality metrics use completed calls only; infra failures (quota, 5xx, timeouts) are reported apart.
+  const runs = all.filter((r) => !r.infraError);
   const n = runs.length;
   const valid = runs.filter((r) => r.ok).length;
   const firstTry = runs.filter((r) => r.firstTryValid).length;
@@ -55,7 +57,7 @@ export function summarise(model, runs) {
     perField[k] = pct(xs.filter(Boolean).length, xs.length);
   }
   return {
-    model, n,
+    model, n, attempted: all.length, notCompleted: all.length - n,
     successRate: pct(runs.filter((r) => r.score.success).length, n),
     validRate: pct(valid, n), firstTryRate: pct(firstTry, n), retried, fixedByRetry: fixed,
     transportErrors: runs.filter((r) => r.transportError).length,
@@ -70,15 +72,15 @@ export function summarise(model, runs) {
 export function toMarkdown({ summary, tasks, repeat, today, stamp, labelled }) {
   const it = tasks.filter((t) => t.group === 'it').length;
   const fmt = (v, suf = '') => (v == null ? '—' : `${v}${suf}`);
-  const rows = summary.map((s) => `| \`${s.model}\` | ${fmt(s.successRate, '%')} | ${fmt(s.validRate, '%')} | ${fmt(s.firstTryRate, '%')} | ${s.fixedByRetry}/${s.retried} | ${fmt(s.fieldAccuracy, '%')} | ${fmt(s.verdictAccuracy, '%')} (${fmt(s.verdictBalanced, '%')}) | ${fmt(s.ttftP50, ' ms')} | ${fmt(s.latencyP50, ' ms')} / ${fmt(s.latencyP95, ' ms')} | $${s.costPerTask?.toFixed(5)} ($${s.costPer1k} / 1k) |`);
+  const rows = summary.map((s) => `| \`${s.model}\` | ${s.n}/${s.attempted} | ${fmt(s.successRate, '%')} | ${fmt(s.validRate, '%')} | ${fmt(s.firstTryRate, '%')} | ${s.fixedByRetry}/${s.retried} | ${fmt(s.fieldAccuracy, '%')} | ${fmt(s.verdictAccuracy, '%')} (${fmt(s.verdictBalanced, '%')}) | ${fmt(s.ttftP50, ' ms')} | ${fmt(s.latencyP50, ' ms')} / ${fmt(s.latencyP95, ' ms')} | $${s.costPerTask?.toFixed(5)} ($${s.costPer1k} / 1k) |`);
   const fieldRows = summary.map((s) => `| \`${s.model}\` | ${Object.values(s.perField).map((v) => fmt(v, '%')).join(' | ')} |`);
   return `# Tender Scout baseline results
 
 Run ${stamp} UTC · ${tasks.length} live Find a Tender notices (${it} IT, ${tasks.length - it} other sectors)${repeat > 1 ? ` × ${repeat} repeats` : ''} · ${labelled} hand-labelled bid/consider/skip verdicts · "today" = ${today}.
 Every call goes through the same gateway as the extension: streamed, validated against \`TENDER_SCHEMA\` plus cross-field rules, and retried once with the validation errors if it fails.
 
-| Model | Success | Valid JSON (final) | Valid JSON (1st try) | Fixed by retry | Field accuracy | Verdict accuracy (balanced) | TTFT p50 | Latency p50 / p95 | Cost per task |
-|---|---|---|---|---|---|---|---|---|---|
+| Model | Completed | Success | Valid JSON (final) | Valid JSON (1st try) | Fixed by retry | Field accuracy | Verdict accuracy (balanced) | TTFT p50 | Latency p50 / p95 | Cost per task |
+|---|---|---|---|---|---|---|---|---|---|---|
 ${rows.join('\n')}
 
 **Field accuracy by field**
@@ -88,6 +90,7 @@ ${rows.join('\n')}
 ${fieldRows.join('\n')}
 
 **Definitions**
+- **Completed**: calls that got an answer. Quota (429), server (5xx) and timeout failures are retried with backoff; any that still fail are excluded from every other column, because they say nothing about the model.
 - **Success**: the final reply is valid AND every gold field present in the notice's OCDS data is extracted correctly AND (where labelled) the verdict matches the hand label.
 - **Valid JSON**: parses and passes the JSON Schema and cross-field rules (final = after the one allowed retry).
 - **Verdict accuracy**: share of hand labels matched; in brackets, balanced accuracy (mean recall over bid / consider / skip), which is the fairer number because most notices are skips.

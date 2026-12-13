@@ -40,7 +40,7 @@ test('summarise + markdown', () => {
   assert.equal(always.verdictAccuracy, 60);
   assert.equal(always.verdictBalanced, 33.3, 'always-skip gets a third');
   const md = toMarkdown({ summary: [s], tasks: [{ group: 'it' }], repeat: 1, today: '2026-12-13', stamp: 'x', labelled: 0 });
-  assert.match(md, /\| `gemini-3.8-flash` \| 100% \| 100% \| 50% \| 1\/1 \|/);
+  assert.match(md, /\| `gemini-3.8-flash` \| 2\/2 \| 100% \| 100% \| 50% \| 1\/1 \|/);
 });
 
 test('releaseToText renders a readable notice with UK money/dates and distractor dates', () => {

@@ -10,6 +10,9 @@ async function post(fetchImpl, url, headers, body, signal) {
     const text = await res.text().catch(() => '');
     const err = new Error(`HTTP ${res.status} from ${new URL(url).host}: ${text.slice(0, 300)}`);
     err.status = res.status;
+    // Seconds to wait before retrying: Retry-After header, or Gemini's RetryInfo ("retryDelay": "37s").
+    const ra = Number(res.headers.get('retry-after')) || Number(/"retryDelay":\s*"(\d+(?:\.\d+)?)s"/.exec(text)?.[1]);
+    if (ra) err.retryAfterS = ra;
     throw err;
   }
   return res;
