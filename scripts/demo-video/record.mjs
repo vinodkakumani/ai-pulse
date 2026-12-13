@@ -35,6 +35,8 @@ const W = 1920, H = 1080, FPS = 30;
 const { values: args } = parseArgs({ options: {
   digest: { type: 'string' },
   out: { type: 'string', default: path.join(ROOT, 'video', 'ai-pulse-demo.mp4') },
+  lines: { type: 'string' }, // write the narration script (JSON) here and exit
+  voice: { type: 'string' }, // dir with <id>.wav per line + durations.json, from narrate.py
 } });
 
 // ── data ─────────────────────────────────────────────────────────────────────────────────────
@@ -54,6 +56,29 @@ const cardData = {
 };
 const nSources = Object.values(digest.sourceStatus).filter((s) => s.ok).length;
 const merged = digest.items.findIndex((i) => i.also?.length); // a story several sources covered
+const SRC_LABEL = { hn: 'Hacker News', hf: 'Hugging Face', openai: 'the OpenAI blog', deepmind: 'the DeepMind blog', googleai: 'the Google AI blog' };
+const mergedSrcs = merged >= 0 ? [digest.items[merged].source, ...digest.items[merged].also.map((a) => a.source)] : [];
+
+// Narration, one line per segment. Numbers come from the digest, so voice and screen agree.
+const LINES = {
+  title: 'AI moves faster than any feed you can follow. AI Pulse gives you the five AI stories that matter, twice a day, right in Chrome.',
+  install: 'Setup is one click. Add it from the Chrome Web Store. No account, no API key, and no access to the sites you visit.',
+  top5: `Click the icon, and today's top five are already there, picked from ${digest.stats.unique} stories across ${nSources} sources.`,
+  explain: 'Each story gets a one line summary, and why it matters, written by Gemini, with a link straight to the source.',
+  ...(merged >= 0 && { dedupe: `When the same story shows up on ${[...new Set(mergedSrcs)].map((s) => SRC_LABEL[s] ?? s).join(' and ')}, it becomes one card, and ranks higher.` }),
+  fresh: 'A new digest lands at 6 A.M. and 6 P.M. India time, and the toolbar badge tells you when it is ready.',
+  papers: 'The Papers tab does the same for research: the most upvoted papers on Hugging Face, plus arXiv papers trending on Hacker News.',
+  arch: 'Behind it, a Cloudflare Worker pulls five sources, scores each story against its own source with a freshness decay, merges duplicates, and has Gemini pick the final five. One build serves every user. Nobody needs a key, and nothing about you is sent.',
+  local: 'Prefer no server? Switch to local mode, and bring your own Gemini key. Chrome only asks for site access if you choose this.',
+  end: 'AI Pulse. Free on the Chrome Web Store, and open source.',
+};
+if (args.lines) {
+  await fs.writeFile(args.lines, JSON.stringify(LINES, null, 2));
+  console.log(`wrote ${Object.keys(LINES).length} lines to ${args.lines}`);
+  process.exit(0);
+}
+const voiceMs = args.voice ? JSON.parse(await fs.readFile(path.join(args.voice, 'durations.json'), 'utf8')) : {};
+for (const id of Object.keys(LINES)) if (args.voice && !voiceMs[id]) throw new Error(`no voice clip for "${id}"; re-run narrate.py`);
 
 // ── browser ──────────────────────────────────────────────────────────────────────────────────
 const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'ai-pulse-demo-'));
@@ -100,6 +125,17 @@ function startClock() {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Segments: seg(id) marks where line <id> starts in the video; hold(ms) keeps the segment on
+// screen for at least ms, or until its narration has finished plus a short breath.
+const cues = [];
+let segAt = 0, segId = null;
+function seg(id) { segId = id; segAt = performance.now(); cues.push({ id, t: (segAt - t0) / 1000 }); }
+async function hold(ms, breath = 450) {
+  const need = Math.max(ms, (voiceMs[segId] ?? 0) + breath);
+  const left = need - (performance.now() - segAt);
+  if (left > 0) await sleep(left);
+}
 
 // ── staging: dresses extension pages with a backdrop, captions and a visible cursor ──────────
 const STAGE_CSS = `
@@ -196,10 +232,14 @@ async function showCard(scene, ms) {
 // Prime the first page before the clock starts so the video doesn't open on a blank frame.
 await go(card('title'));
 startClock();
-await sleep(4800);
+seg('title');
+await hold(4800, 600);
 await fadeOut();
 
-await showCard('install', 6500);
+await go(card('install'));
+seg('install');
+await hold(6500);
+await fadeOut();
 
 // Popup: news
 const popupUrl = `chrome-extension://${extId}/src/popup/popup.html`;
@@ -208,61 +248,73 @@ await page.locator('.card').first().waitFor();
 await dress(1.55);
 await startCast();
 const cards = page.locator('#list .card');
+seg('top5');
 await sleep(400);
 await caption('Click the icon', 'Today\'s top 5, already there', `Picked from ${digest.stats.unique} stories across ${nSources} sources. Nothing to configure.`);
-await sleep(2600);
+await hold(3500);
 
+seg('explain');
 await moveTo(cards.nth(0).locator('.headline'), { dx: 0.35 });
 await glow(cards.nth(0));
 await caption('Every story, explained', 'A summary and why it matters', `Written by Gemini for each of the 5. Click through to the source.`);
-await sleep(3000);
+await hold(4000);
 await glow(cards.nth(0), false);
 
 if (merged >= 0) {
+  seg('dedupe');
   const c = cards.nth(merged);
   await c.scrollIntoViewIfNeeded();
   await moveTo(c.locator('.links a').last());
   await glow(c);
   const srcs = c.locator('.src');
   await caption('Deduplicated', 'One story, many sources', `Covered on ${(await srcs.textContent()).replace(' + ', ' and ')}? It becomes one card and ranks higher.`);
-  await sleep(2800);
+  await hold(3500);
   await glow(c, false);
 }
 
+seg('fresh');
 await page.evaluate(() => document.body.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
 await sleep(900);
 await moveTo(page.locator('#status'), { dx: 0.3 });
 await caption('Always fresh', 'New digest at 6 AM and 6 PM IST', 'Built once on the server. The toolbar badge tells you when it lands.');
-await sleep(3000);
+await hold(4000);
 
 // Popup: papers
+seg('papers');
 await page.evaluate(() => document.body.scrollTo({ top: 0, behavior: 'smooth' }));
 await sleep(700);
 await click(page.locator('#tab-papers'));
 await caption('Papers tab', 'The research worth reading', 'Top 5 from Hugging Face Daily Papers and arXiv papers trending on Hacker News.');
-await sleep(2200);
+await sleep(1500);
 await page.evaluate(() => document.body.scrollBy({ top: 330, behavior: 'smooth' }));
-await sleep(2400);
+await hold(5500);
 await page.evaluate(() => { try { localStorage.setItem('aipulse.tab', 'news'); } catch {} });
 await fadeOut();
 
-await showCard('arch', 9500);
+await go(card('arch'));
+seg('arch');
+await hold(9500);
+await fadeOut();
 
 // Settings: local mode
 await go(`chrome-extension://${extId}/src/options/options.html`, { cast: false });
 await page.locator('#modeSet:not([hidden])').waitFor();
 await dress(1.3, `body.__app { left: 150px; top: 90px; width: 640px; max-height: 900px; margin: 0; padding: 26px 30px 30px; background: #fff; color: #1d1b18; }`);
 await startCast();
+seg('local');
 await sleep(300);
 await caption('Prefer no server?', 'Run it in your own browser', 'Switch modes and bring your own Gemini key.');
-await sleep(1500);
+await sleep(1200);
 await click(page.locator('input[name="mode"][value="local"]'));
 await moveTo(page.locator('#geminiApiKey'), { dx: 0.3 });
 await caption('Prefer no server?', 'Run it in your own browser', 'Chrome asks for site access only if you choose this. Your key goes only to Google.');
-await sleep(3200);
+await hold(6000);
 await fadeOut();
 
-await showCard('end', 5200);
+await go(card('end'));
+seg('end');
+await hold(5200, 1400);
+await fadeOut();
 
 // ── finish ───────────────────────────────────────────────────────────────────────────────────
 clearInterval(ticker);
@@ -274,4 +326,18 @@ await sleep(3000);
 await page.screenshot({ path: args.out.replace(/\.mp4$/, '') + '-thumbnail.png' });
 await ctx.close();
 await fs.rm(profile, { recursive: true, force: true });
+
+// Voiceover: drop each clip at its segment's cue, mix, normalise to -16 LUFS (YouTube's target).
+if (args.voice) {
+  const silent = args.out.replace(/\.mp4$/, '.silent.mp4');
+  await fs.rename(args.out, silent);
+  const ins = cues.flatMap((c) => ['-i', path.join(args.voice, `${c.id}.wav`)]);
+  const delays = cues.map((c, i) => `[${i + 1}:a]adelay=${Math.round(c.t * 1000)}:all=1[a${i}]`).join(';');
+  const mix = `${delays};${cues.map((_, i) => `[a${i}]`).join('')}amix=inputs=${cues.length}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad[a]`;
+  await new Promise((res, rej) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, ...ins, '-filter_complex', mix,
+    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', args.out],
+  { stdio: 'inherit' }).on('close', (c) => (c ? rej(new Error(`ffmpeg mux exited ${c}`)) : res())));
+  await fs.rm(silent);
+}
 console.log(`${args.out}  ${(written / FPS).toFixed(1)} s  ${written} frames  digest ${new Date(digest.generatedAt).toISOString()}`);
+console.log(cues.map((c) => `${c.t.toFixed(1).padStart(5)}s  ${c.id}`).join('\n'));

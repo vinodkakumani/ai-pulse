@@ -4,7 +4,7 @@
 
 AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the OpenAI, Google DeepMind and Google AI blogs, then picks the top 5 AI stories of the day. A separate **Papers** tab shows the top 5 research papers: Hugging Face's community-upvoted arXiv papers plus arXiv papers trending on Hacker News, merged by arXiv ID. With a free Gemini key, each story also gets a one-line summary and a "why it matters" line.
 
-▶️ **2-minute demo:** https://youtu.be/Q5wj4nDz-Os
+▶️ **85-second demo (v1.1):** [docs/demo/ai-pulse-1.1-demo.mp4](docs/demo/ai-pulse-1.1-demo.mp4)
 
 ![AI Pulse popup](store/screenshot-1-popup.png)
 
@@ -61,7 +61,8 @@ Refreshes that fail (for example, offline right after the laptop wakes) retry af
 npm test                           # node:test, no dependencies (extension, pipeline and Worker)
 GEMINI_API_KEY=... npm run digest  # run the real pipeline in a terminal
 npm run zip                        # build the store package
-node scripts/demo-video/record.mjs # re-record the demo video from the live digest (needs Playwright + ffmpeg)
+node scripts/demo-video/record.mjs # re-record the demo video from the live digest (needs Playwright + ffmpeg;
+                                   #   voiceover: see scripts/demo-video/narrate.py)
 ```
 
 Plain ES modules with no build step and no dependencies. `src/core/` never calls `chrome.*` or the DOM, so the same ranking code runs in the extension, in Node and in a server cron job.
