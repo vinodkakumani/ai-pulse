@@ -15,7 +15,7 @@ Removing the extension deletes all of it.
 
 ## Network requests
 
-**Shared digest (default once the server is live):** about twice a day, and sometimes when you open the popup, the extension downloads one file, `digest.json`, from the AI Pulse server (a Cloudflare Worker run by the developer). The request carries no cookies, identifiers or settings. It's a plain download. Like any web server, Cloudflare sees your IP address. Cloudflare's Workers logs keep basic request records (time, path, status) for a few days for debugging, and they aren't used for anything else.
+**Shared digest (default once the server is live):** about twice a day, and sometimes when you open the popup, the extension downloads one file, `digest.json`, from the AI Pulse server (a Cloudflare Worker run by the developer). The request carries no cookies, identifiers or settings. It's a plain download. Like any web server, Cloudflare sees your IP address in order to deliver the file. The AI Pulse server does not log these requests: per-request logging is turned off, and its logs hold only the results of its own scheduled builds.
 
 **Run it in my browser (local mode):** once a day, and whenever you press refresh, the extension makes requests to:
 
