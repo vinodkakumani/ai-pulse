@@ -9,7 +9,12 @@ PACKAGE_VERSION=$(node -p "require('./package.json').version")
 if [[ "$MANIFEST_VERSION" != "$PACKAGE_VERSION" ]]; then
   echo "::error::manifest.json ($MANIFEST_VERSION) and package.json ($PACKAGE_VERSION) versions differ"; exit 1
 fi
-if [[ -n "${EXPECTED_VERSION:-}" && "$MANIFEST_VERSION" != "$EXPECTED_VERSION" ]]; then
+# Chrome accepts 1-4 dot-separated integers, each 0-65535, no leading zeros (no -beta suffixes).
+if ! [[ "$MANIFEST_VERSION" =~ ^(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){0,3}$ ]] \
+   || node -e "process.exit('$MANIFEST_VERSION'.split('.').some(n => +n > 65535) ? 0 : 1)"; then
+  echo "::error::manifest version '$MANIFEST_VERSION' is not a valid Chrome extension version"; exit 1
+fi
+if [[ -n "${EXPECTED_VERSION:-}"&& "$MANIFEST_VERSION" != "$EXPECTED_VERSION" ]]; then
   echo "::error::manifest.json is $MANIFEST_VERSION but the release is $EXPECTED_VERSION"; exit 1
 fi
 

@@ -1,0 +1,100 @@
+# Every Chrome Web Store operation, in one place, behind the `chrome-web-store` environment.
+#  - release.yml calls it with command=publish after a release is tagged.
+#  - Run it by hand (Actions → Chrome Web Store → Run workflow) to republish a tag, check
+#    status, raise a partial rollout, roll back, or cancel a review.
+# The store only ever receives the exact zip attached to the GitHub Release, checksum-verified.
+name: Chrome Web Store
+
+on:
+  workflow_call:
+    inputs:
+      command:
+        type: string
+        required: true
+      tag:
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      command:
+        type: choice
+        options: [status, publish, rollout, rollback, cancel]
+        default: status
+      tag:
+        description: Release tag to publish, e.g. v1.2.0 (publish only)
+        type: string
+        default: ''
+      percent:
+        description: Deploy percentage, 1-100 (rollout only; store needs 10k+ weekly users)
+        type: string
+        default: '100'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  store:
+    # Off until the repository variable CWS_ENABLED is set to true.
+    if: vars.CWS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: chrome-web-store
+    concurrency:
+      group: chrome-web-store
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Download the release zip and verify its checksum
+        if: inputs.command == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+){0,3}$ ]] || { echo "::error::publish needs a release tag like v1.2.0, got '$TAG'"; exit 1; }
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p "ai-pulse-$TAG.zip" -p "ai-pulse-$TAG.zip.sha256" -D dist
+          (cd dist && sha256sum -c "ai-pulse-$TAG.zip.sha256")
+
+      # Preferred auth: keyless Workload Identity Federation. GitHub's OIDC token is exchanged
+      # for a 1-hour service-account token; nothing long-lived is stored in GitHub.
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        id: gauth
+        if: vars.GCP_WORKLOAD_IDENTITY_PROVIDER != ''
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.CWS_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+
+      - name: Run ${{ inputs.command }}
+        env:
+          CWS_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          # Fallback when WIF isn't configured: OAuth client + refresh token.
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+          CWS_PUBLISH_TYPE: ${{ vars.CWS_PUBLISH_TYPE || 'DEFAULT_PUBLISH' }}
+          CWS_DEPLOY_PERCENTAGE: ${{ vars.CWS_DEPLOY_PERCENTAGE }}
+          CWS_ON_PENDING: ${{ vars.CWS_ON_PENDING || 'cancel' }}
+          CWS_BLOCK_ON_WARNINGS: ${{ vars.CWS_BLOCK_ON_WARNINGS }}
+          COMMAND: ${{ inputs.command }}
+          TAG: ${{ inputs.tag }}
+          PERCENT: ${{ inputs.percent }}
+        run: |
+          case "$COMMAND" in
+            publish) node scripts/cws.mjs publish "dist/ai-pulse-$TAG.zip" --version "${TAG#v}" ;;
+            rollout) node scripts/cws.mjs rollout "$PERCENT" ;;
+            status|rollback|cancel) node scripts/cws.mjs "$COMMAND" ;;
+            *) echo "::error::unknown command $COMMAND"; exit 1 ;;
+          esac
