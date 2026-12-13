@@ -74,5 +74,61 @@
   "117656-2026": {
     "verdict": "skip",
     "why": "Gas heating installation, Gas Safe required (excluded: construction/trades)."
+  },
+  "104444-2026": {
+    "verdict": "consider",
+    "why": "£65k cyber-resilience pilot for manufacturing SMEs: we hold ISO 27001/CE+, but OT/industrial cyber advisory isn't a listed strength."
+  },
+  "108745-2026": {
+    "verdict": "consider",
+    "why": "£250k lab information management system: in range, but the buyer wants a LIMS product; we'd implement/partner."
+  },
+  "058324-2026": {
+    "verdict": "skip",
+    "why": "EV charge-point operator concession: infrastructure operation, not IT services."
+  },
+  "062884-2026": {
+    "verdict": "skip",
+    "why": "£3m SaaS workforce-management framework: product-led and twice our typical top contract."
+  },
+  "066896-2026": {
+    "verdict": "consider",
+    "why": "£160k AI insight/knowledge repository: fits data + software, but asks for a platform provider and £2m cyber / £5m EL insurance."
+  },
+  "067528-2026": {
+    "verdict": "skip",
+    "why": "Film scanner equipment: hardware supply (excluded)."
+  },
+  "073604-2026": {
+    "verdict": "skip",
+    "why": "Clinical EPR product, and judged on publication day it closes the next day."
+  },
+  "079024-2026": {
+    "verdict": "skip",
+    "why": "IDOX licence renewal: incumbent vendor's product, one day to deadline."
+  },
+  "082222-2026": {
+    "verdict": "skip",
+    "why": "£29m customer engagement platform framework: far above our size."
+  },
+  "083956-2026": {
+    "verdict": "consider",
+    "why": "£135k digital consent solution for an NHS trust: buildable, but likely wants an existing clinical product."
+  },
+  "085492-2026": {
+    "verdict": "consider",
+    "why": "£243k learning management system replacement: implementation fits, LMS product needed."
+  },
+  "091992-2026": {
+    "verdict": "bid",
+    "why": "£200k data platform consultancy over 18 months: exactly our data-platform service, no hard barriers."
+  },
+  "093954-2026": {
+    "verdict": "skip",
+    "why": "Equipment asset tracking for clinical kit: tags/hardware-led, 90-day term."
+  },
+  "101965-2026": {
+    "verdict": "skip",
+    "why": "£20m on-bus display hardware: hardware supply, far too big."
   }
 }

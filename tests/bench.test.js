@@ -35,6 +35,10 @@ test('summarise + markdown', () => {
   assert.equal(s.firstTryRate, 50);
   assert.equal(s.fixedByRetry, 1);
   assert.equal(s.costPerTask, 0.006);
+  const lab = (label, ok) => ({ label, ok: true, attempts: 1, usage: {}, score: { fields: {}, fieldsCorrect: 0, fieldsScored: 0, verdict: ok, success: ok } });
+  const always = summarise('m', [lab('skip', true), lab('skip', true), lab('skip', true), lab('bid', false), lab('consider', false)]);
+  assert.equal(always.verdictAccuracy, 60);
+  assert.equal(always.verdictBalanced, 33.3, 'always-skip gets a third');
   const md = toMarkdown({ summary: [s], tasks: [{ group: 'it' }], repeat: 1, today: '2026-12-13', stamp: 'x', labelled: 0 });
   assert.match(md, /\| `gemini-3.8-flash` \| 100% \| 100% \| 50% \| 1\/1 \|/);
 });

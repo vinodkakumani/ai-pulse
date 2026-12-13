@@ -35,9 +35,9 @@ async function runOne(model, task) {
       schema: TENDER_SCHEMA, semantic: (d) => tenderSemantics(d, { today }),
       signal: AbortSignal.timeout(90_000),
     });
-    return { model, task: task.id, ...pick(r), score: scoreTask(r.ok ? r.data : undefined, task.gold, labels[task.id]) };
+    return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ...pick(r), score: scoreTask(r.ok ? r.data : undefined, task.gold, labels[task.id]) };
   } catch (e) {
-    return { model, task: task.id, ok: false, transportError: String(e.message ?? e).slice(0, 300), score: scoreTask(undefined, task.gold, labels[task.id]) };
+    return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, transportError: String(e.message ?? e).slice(0, 300), score: scoreTask(undefined, task.gold, labels[task.id]) };
   }
 }
 const pick = (r) => ({ ok: r.ok, firstTryValid: r.firstTryValid, attempts: r.attempts.length, errors: r.attempts.flatMap((a) => a.errors), ttftMs: r.ttftMs, latencyMs: r.latencyMs, usage: r.usage, costUsd: r.costUsd, data: r.data });

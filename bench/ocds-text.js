@@ -18,7 +18,7 @@ const decode = (s) => s.replace(/&(#\d+|\w+);/g, (m, e) => (e[0] === '#' ? Strin
 const period = (p) => {
   if (!p) return null;
   if (p.startDate) return `${when(p.startDate)} to ${when(p.endDate) ?? 'not stated'}`;
-  if (p.durationInDays) return p.durationInDays % 360 === 0 ? `${p.durationInDays / 360} years` : `${p.durationInDays} days`;
+  if (p.durationInDays) return p.durationInDays % 360 === 0 ? `${p.durationInDays / 360} year${p.durationInDays === 360 ? '' : 's'}` : `${p.durationInDays} days`;
   return null;
 };
 const line = (label, v) => (v == null || v === '' ? null : `${label}\n${v}`);

@@ -44,6 +44,10 @@ export function summarise(model, runs) {
   const fieldHits = runs.reduce((a, r) => a + r.score.fieldsCorrect, 0);
   const fieldTotal = runs.reduce((a, r) => a + r.score.fieldsScored, 0);
   const vr = runs.filter((r) => r.score.verdict !== null);
+  // Balanced accuracy = mean per-class recall. With a skip-heavy set, plain accuracy rewards a model
+  // that always says "skip"; balanced accuracy gives that model 33%.
+  const classes = [...new Set(vr.map((r) => r.label))];
+  const balanced = classes.length ? classes.reduce((a, c) => { const xs = vr.filter((r) => r.label === c); return a + xs.filter((r) => r.score.verdict).length / xs.length; }, 0) / classes.length : null;
   const cost = runs.reduce((a, r) => a + (r.costUsd ?? 0), 0);
   const perField = {};
   for (const k of ['title', 'buyer', 'deadline', 'amount', 'currency', 'cpv']) {
@@ -56,7 +60,7 @@ export function summarise(model, runs) {
     validRate: pct(valid, n), firstTryRate: pct(firstTry, n), retried, fixedByRetry: fixed,
     transportErrors: runs.filter((r) => r.transportError).length,
     fieldAccuracy: pct(fieldHits, fieldTotal), perField,
-    verdictAccuracy: pct(vr.filter((r) => r.score.verdict).length, vr.length), verdictN: vr.length,
+    verdictAccuracy: pct(vr.filter((r) => r.score.verdict).length, vr.length), verdictBalanced: balanced == null ? null : Math.round(balanced * 1000) / 10, verdictN: vr.length,
     ttftP50: q(runs.map((r) => r.ttftMs), 0.5), latencyP50: q(runs.map((r) => r.latencyMs), 0.5), latencyP95: q(runs.map((r) => r.latencyMs), 0.95),
     tokensIn: Math.round(runs.reduce((a, r) => a + (r.usage?.input ?? 0), 0) / n), tokensOut: Math.round(runs.reduce((a, r) => a + (r.usage?.output ?? 0), 0) / n),
     costPerTask: n ? +(cost / n).toFixed(6) : null, costPer1k: n ? +((cost / n) * 1000).toFixed(2) : null,
@@ -66,14 +70,14 @@ export function summarise(model, runs) {
 export function toMarkdown({ summary, tasks, repeat, today, stamp, labelled }) {
   const it = tasks.filter((t) => t.group === 'it').length;
   const fmt = (v, suf = '') => (v == null ? '—' : `${v}${suf}`);
-  const rows = summary.map((s) => `| \`${s.model}\` | ${fmt(s.successRate, '%')} | ${fmt(s.validRate, '%')} | ${fmt(s.firstTryRate, '%')} | ${s.fixedByRetry}/${s.retried} | ${fmt(s.fieldAccuracy, '%')} | ${fmt(s.verdictAccuracy, '%')} | ${fmt(s.ttftP50, ' ms')} | ${fmt(s.latencyP50, ' ms')} / ${fmt(s.latencyP95, ' ms')} | $${s.costPerTask?.toFixed(5)} ($${s.costPer1k} / 1k) |`);
+  const rows = summary.map((s) => `| \`${s.model}\` | ${fmt(s.successRate, '%')} | ${fmt(s.validRate, '%')} | ${fmt(s.firstTryRate, '%')} | ${s.fixedByRetry}/${s.retried} | ${fmt(s.fieldAccuracy, '%')} | ${fmt(s.verdictAccuracy, '%')} (${fmt(s.verdictBalanced, '%')}) | ${fmt(s.ttftP50, ' ms')} | ${fmt(s.latencyP50, ' ms')} / ${fmt(s.latencyP95, ' ms')} | $${s.costPerTask?.toFixed(5)} ($${s.costPer1k} / 1k) |`);
   const fieldRows = summary.map((s) => `| \`${s.model}\` | ${Object.values(s.perField).map((v) => fmt(v, '%')).join(' | ')} |`);
   return `# Tender Scout baseline results
 
 Run ${stamp} UTC · ${tasks.length} live Find a Tender notices (${it} IT, ${tasks.length - it} other sectors)${repeat > 1 ? ` × ${repeat} repeats` : ''} · ${labelled} hand-labelled bid/consider/skip verdicts · "today" = ${today}.
 Every call goes through the same gateway as the extension: streamed, validated against \`TENDER_SCHEMA\` plus cross-field rules, and retried once with the validation errors if it fails.
 
-| Model | Success | Valid JSON (final) | Valid JSON (1st try) | Fixed by retry | Field accuracy | Verdict accuracy | TTFT p50 | Latency p50 / p95 | Cost per task |
+| Model | Success | Valid JSON (final) | Valid JSON (1st try) | Fixed by retry | Field accuracy | Verdict accuracy (balanced) | TTFT p50 | Latency p50 / p95 | Cost per task |
 |---|---|---|---|---|---|---|---|---|---|
 ${rows.join('\n')}
 
@@ -86,6 +90,7 @@ ${fieldRows.join('\n')}
 **Definitions**
 - **Success**: the final reply is valid AND every gold field present in the notice's OCDS data is extracted correctly AND (where labelled) the verdict matches the hand label.
 - **Valid JSON**: parses and passes the JSON Schema and cross-field rules (final = after the one allowed retry).
+- **Verdict accuracy**: share of hand labels matched; in brackets, balanced accuracy (mean recall over bid / consider / skip), which is the fairer number because most notices are skips.
 - **Field accuracy**: title (≥80% token recall), buyer (≥70%), deadline (exact date), value (±0.5%), currency (exact), main CPV (listed). Gold = the buyer's own OCDS release, not model output.
 - **Latency**: wall clock for the whole call including any retry; TTFT = first streamed token. **Cost** = list price × billed tokens (thinking included), see \`src/core/gateway/pricing.js\`.
 
