@@ -78,7 +78,7 @@ Rules:
 - amount: the total contract value as a plain number in the notice's own currency. Prefer the value excluding VAT. If a range is given, use the upper bound with basis "range_upper".
 - deadline: the date tenders/responses must be submitted by (not the contract start date), as YYYY-MM-DD.
 - eligibility: only pass/fail requirements actually written on this page. If the page says they are in the tender documents (SPD, PSQ, ITT), leave eligibility empty and set requirements_source "in_documents".
-- HARD RULE (replies that break it are rejected): unless the pass/fail requirements are listed on the page AND the value is stated, confidence must be "medium" or "low" and a "bid" must score 75 or less. Decide the score after you have filled value and requirements_source. Name what must be checked in risks.
+- HARD RULE (replies that break it are rejected): unless the pass/fail requirements are listed on the page AND the value is stated, confidence must be "medium" or "low" and a "bid" must score 75 or less. Missing value or requirements lower the score and confidence, not the verdict: a notice squarely in the bidder's scope is still "bid". Decide the score after you have filled value and requirements_source. Name what must be checked in risks.
 - Score fit only against the bidder profile. Be decisive: "bid" (60-100), "consider" (35-80), "skip" (0-50). Name concrete blockers in risks.
 - If the page is not a procurement notice, set is_tender=false, verdict "skip", and keep other fields null/empty where unknown.`;
 
