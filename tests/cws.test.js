@@ -126,6 +126,13 @@ test('refuses a taken-down item', async () => {
   await assert.rejects(cws.publish(zip, '1.2.0'), /taken down/);
 });
 
+test('addedPermissions: required -> optional is not an addition', async () => {
+  const { addedPermissions } = await import('../scripts/check-permissions.mjs');
+  const base = { permissions: ['storage', 'tabs'], host_permissions: ['https://a.com/*'] };
+  assert.deepEqual(addedPermissions(base, { permissions: ['storage'], optional_permissions: ['tabs'], optional_host_permissions: ['https://a.com/*'] }), []);
+  assert.deepEqual(addedPermissions(base, { permissions: ['storage', 'tabs'], optional_host_permissions: ['https://new.com/*'] }), ['optional_host_permissions: https://new.com/*']);
+});
+
 test('addedPermissions reports only new permissions and hosts', async () => {
   const { addedPermissions } = await import('../scripts/check-permissions.mjs');
   const base = { permissions: ['storage'], host_permissions: ['https://a.com/*'] };

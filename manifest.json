@@ -30,15 +30,15 @@
     "storage",
     "alarms"
   ],
-  "host_permissions": [
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "optional_host_permissions": [
     "https://hn.algolia.com/*",
     "https://huggingface.co/*",
     "https://openai.com/*",
     "https://deepmind.google/*",
     "https://blog.google/*",
     "https://generativelanguage.googleapis.com/*"
-  ],
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'"
-  }
+  ]
 }

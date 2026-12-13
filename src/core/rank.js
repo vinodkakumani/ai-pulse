@@ -58,23 +58,37 @@ function sameStory(a, b, threshold) {
  * Merge the same story seen on several sources (e.g. an OpenAI post that's also #1 on HN).
  * Exact canonical-URL match, or title Jaccard ≥ 0.6. Cluster keeps the best-scored item as
  * the primary, records alternates, and gets a 15% boost per extra independent source.
- * O(n²) on a few hundred items — microseconds; not worth MinHash here.
+ * An inverted index (token → clusters) means each title is only compared with clusters it shares a
+ * token with, instead of every cluster: near-linear rather than O(n²) on a build's few hundred items.
  */
 export function dedupe(items, titleThreshold = 0.6) {
   const sorted = [...items].sort((a, b) => b.score - a.score);
   const clusters = [];
   const byUrl = new Map();
+  const byToken = new Map(); // token -> indexes of clusters whose primary title has it
   for (const it of sorted) {
     const key = canonicalUrl(it.url);
     const tok = tokens(it.title);
     let c = key && byUrl.get(key);
-    if (!c) c = clusters.find((k) => sameStory(k.tok, tok, titleThreshold));
+    if (!c) {
+      let best = Infinity; // earliest-created matching cluster, same as a linear scan would pick
+      const seen = new Set();
+      for (const t of tok) {
+        for (const i of byToken.get(t) ?? []) {
+          if (i >= best || seen.has(i)) continue;
+          seen.add(i);
+          if (sameStory(clusters[i].tok, tok, titleThreshold)) best = i;
+        }
+      }
+      if (best !== Infinity) c = clusters[best];
+    }
     if (c) {
       c.also.push({ source: it.source, url: it.discussUrl || it.url, meta: it.meta });
       c.sources.add(it.source);
       if (!c.item.snippet && it.snippet) c.item.snippet = it.snippet;
     } else {
       c = { item: { ...it }, tok, also: [], sources: new Set([it.source]) };
+      for (const t of tok) (byToken.get(t) ?? byToken.set(t, []).get(t)).push(clusters.length);
       clusters.push(c);
     }
     if (key) byUrl.set(key, c);

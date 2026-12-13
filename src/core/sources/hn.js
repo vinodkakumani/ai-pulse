@@ -29,7 +29,7 @@ export async function fetchHN(fetchImpl, cfg, now = Date.now()) {
     `&numericFilters=${encodeURIComponent(`created_at_i>${since},points>=${cfg.hnMinPoints}`)}` +
     '&attributesToRetrieve=objectID,title,url,points,num_comments,created_at_i' +
     '&attributesToHighlight=none';
-  const res = await fetchWithTimeout(fetchImpl, url, { timeoutMs: cfg.fetchTimeoutMs });
+  const res = await fetchWithTimeout(fetchImpl, url, { timeoutMs: cfg.fetchTimeoutMs, userAgent: cfg.userAgent });
   const { hits = [] } = await res.json();
   return hits.filter((h) => h.title && isAiTitle(h.title)).map(normalizeHN);
 }

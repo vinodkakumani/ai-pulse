@@ -1,4 +1,4 @@
-import { SOURCES, DIGEST_SCHEMA } from '../core/config.js';
+import { SOURCES, DIGEST_SCHEMA, DEFAULTS, HOSTED_DIGEST_URL } from '../core/config.js';
 import { isSafeHttpUrl } from '../core/http.js';
 
 const $ = (id) => document.getElementById(id);
@@ -54,14 +54,19 @@ function render(state) {
   const list = $('list');
   $('banner').hidden = true;
 
-  if (!settings?.geminiApiKey) {
-    banner('Heuristic ranking only. Add a free Gemini key for summaries and smarter picks.', {
-      link: { text: 'Add key', onClick: () => chrome.runtime.openOptionsPage() },
+  const hosted = (settings?.mode ?? DEFAULTS.mode) === 'hosted' && !!HOSTED_DIGEST_URL;
+  if (!hosted && !settings?.geminiApiKey) {
+    banner(HOSTED_DIGEST_URL
+      ? 'Heuristic ranking only. Switch to the shared digest, or add a Gemini key, for summaries.'
+      : 'Heuristic ranking only. Add a free Gemini key for summaries and smarter picks.', {
+      link: { text: 'Settings', onClick: () => chrome.runtime.openOptionsPage() },
     });
   }
   if (lastError && (!digest || lastError.at > digest.generatedAt)) {
     const msg = lastError.message.startsWith('All sources failed')
       ? 'Couldn\'t reach any news source. Check your connection.'
+      : /^HTTP \d+ for |^Malformed digest/.test(lastError.message) || lastError.message === 'Failed to fetch'
+      ? 'Couldn\'t reach the AI Pulse server. Retrying automatically.'
       : lastError.message.slice(0, 140);
     banner(`Last refresh failed: ${msg}${digest ? ' Showing the previous digest.' : ''}`, { error: true });
     $('banner').title = lastError.message; // full detail on hover

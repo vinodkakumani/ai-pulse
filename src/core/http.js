@@ -1,4 +1,5 @@
-export async function fetchWithTimeout(fetchImpl, url, { timeoutMs = 10_000, ...init } = {}) {
+export async function fetchWithTimeout(fetchImpl, url, { timeoutMs = 10_000, userAgent, ...init } = {}) {
+  if (userAgent) init.headers = { 'user-agent': userAgent, ...init.headers };
   const res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) {
     const body = await res.text().catch(() => '');

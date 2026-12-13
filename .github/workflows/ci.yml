@@ -27,7 +27,7 @@ jobs:
       - name: Unit tests
         run: npm test
       - name: Syntax-check every module
-        run: find src scripts \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+        run: find src scripts worker/src \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
       - name: Lint workflows (actionlint)
         env:
           ACTIONLINT_VERSION: 1.7.12
@@ -36,6 +36,9 @@ jobs:
           ./actionlint -color
       - name: Flag permissions added since the last release
         run: node scripts/check-permissions.mjs
+      - name: Bundle the Worker (no deploy)
+        working-directory: worker
+        run: npm ci && npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-bundle"
       - name: Build package
         run: bash scripts/build.sh
       - uses: actions/upload-artifact@v4

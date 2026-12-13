@@ -71,7 +71,7 @@ export function buildPrompt(candidates, n, now = Date.now()) {
   return `N = ${n}\n\nCandidates (JSON, pre-sorted by heuristic score):\n${JSON.stringify(rows)}`;
 }
 
-async function callGemini(fetchImpl, { apiKey, model, timeoutMs }, profile, prompt, withSchema) {
+async function callGemini(fetchImpl, { apiKey, model, timeoutMs, thinkingLevel }, profile, prompt, withSchema) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const body = {
     systemInstruction: { parts: [{ text: profile.system + COMMON }] },
@@ -80,6 +80,7 @@ async function callGemini(fetchImpl, { apiKey, model, timeoutMs }, profile, prom
       ? { responseMimeType: 'application/json', responseJsonSchema: schemaFor(profile) }
       : { responseMimeType: 'application/json' },
   };
+  if (thinkingLevel) body.generationConfig.thinkingConfig = { thinkingLevel };
   const res = await fetchWithTimeout(fetchImpl, url, {
     method: 'POST',
     timeoutMs,
@@ -116,15 +117,16 @@ export function parsePicks(text, candidates, n, categories = PROFILES.news.categ
 /** Returns up to n enriched picks. Throws on transport errors so the caller can fall back. */
 export async function rankWithGemini(fetchImpl, cfg, candidates, n, now = Date.now(), kind = 'news') {
   const profile = PROFILES[kind];
-  const opts = { apiKey: cfg.geminiApiKey, model: cfg.geminiModel, timeoutMs: 30_000 };
+  const opts = { apiKey: cfg.geminiApiKey, model: cfg.geminiModel, timeoutMs: 30_000, thinkingLevel: cfg.thinkingLevel };
   const prompt = buildPrompt(candidates, n, now);
   let text;
   try {
     text = await callGemini(fetchImpl, opts, profile, prompt, true);
   } catch (e) {
-    // Older/other models may reject responseJsonSchema with a 400; retry once in plain JSON mode.
+    // Older/other models may reject responseJsonSchema or thinkingConfig with a 400;
+    // retry once in plain JSON mode with the model's default thinking.
     if (!/HTTP 400/.test(e.message)) throw e;
-    text = await callGemini(fetchImpl, opts, profile, `${prompt}\n\nRespond as {"picks":[{"id","headline","summary","why","category"}]} with category one of: ${profile.categories.join(', ')}`, false);
+    text = await callGemini(fetchImpl, { ...opts, thinkingLevel: '' }, profile, `${prompt}\n\nRespond as {"picks":[{"id","headline","summary","why","category"}]} with category one of: ${profile.categories.join(', ')}`, false);
   }
   return parsePicks(text, candidates, n, profile.categories);
 }
