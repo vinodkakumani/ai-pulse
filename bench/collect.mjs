@@ -17,8 +17,8 @@ const CLOSED = process.argv.includes('--closed');
 const BASE = 'https://www.find-tender.service.gov.uk';
 const UA = { 'user-agent': 'TenderScout-bench/0.1 (research; low volume)' };
 const IT_CPV = /^(72|48|302|324|50312|64212)/; // IT services, software, computer kit, networks, IT maintenance, mobile telecoms
-// IT if the main CPV or any item's CPV is IT (some notices only classify their items).
-const isIT = (t) => [t.classification, ...(t.items ?? []).flatMap((i) => [i.classification, ...(i.additionalClassifications ?? [])])].some((c) => IT_CPV.test(c?.id ?? ''));
+// IT = the main CPV is IT. Item-level codes pulled in occupational health and engineering frameworks.
+const isIT = (t) => IT_CPV.test(t.classification?.id ?? '');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, as = 'json') {
@@ -37,6 +37,18 @@ const it = [], other = [];
 const seen = new Set();
 const taskDir = new URL('./tasks/', import.meta.url);
 const existing = existsSync(taskDir) ? readdirSync(taskDir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, taskDir), 'utf8'))) : [];
+mkdirSync(new URL('./.cache/', import.meta.url), { recursive: true });
+// --refresh: rebuild text/asOf of existing tasks from their stored release (no API calls), then exit.
+if (process.argv.includes('--refresh')) {
+  for (const t of existing) {
+    const end = Date.parse(t.release.tender.tenderPeriod.endDate);
+    t.text = releaseToText(t.release);
+    t.asOf ??= end < Date.parse(t.collectedAt ?? '2026-12-13') ? londonDate(t.release.date) : t.collectedAt ?? '2026-12-13';
+    writeFileSync(new URL(`${t.id}.json`, taskDir), JSON.stringify(t, null, 2));
+  }
+  console.log(`refreshed ${existing.length} tasks`);
+  process.exit(0);
+}
 const haveBuyers = new Set(existing.map((t) => t.gold.buyer));
 for (const t of existing) seen.add(t.id);
 // The API caps a response at 50 releases and returns no cursor; one-day windows stay well under it.
@@ -44,7 +56,10 @@ const iso = (ms) => new Date(ms).toISOString().slice(0, 19);
 for (let day = FROM_DAY; day < DAYS && (it.length < WANT_IT * 3 || other.length < WANT_OTHER * 2); day++) {
   const to = now - day * 86400_000;
   const q = new URLSearchParams({ stages: 'tender', limit: '100', updatedFrom: iso(to - 86400_000), updatedTo: iso(to) });
-  const pkg = await get(`${BASE}/api/1.0/ocdsReleasePackages?${q}`);
+  // Raw API pages are cached (gitignored: they still hold contact details) so reruns cost no requests.
+  const cacheFile = new URL(`./.cache/fts-${iso(to).slice(0, 10)}.json`, import.meta.url);
+  const cached = existsSync(cacheFile) && day > 0; // today's window is still filling: always refetch
+  const pkg = cached ? JSON.parse(readFileSync(cacheFile, 'utf8')) : await get(`${BASE}/api/1.0/ocdsReleasePackages?${q}`).then((p) => (writeFileSync(cacheFile, JSON.stringify(p)), p));
   if ((pkg.releases ?? []).length >= 50) console.warn(`warning: ${pkg.releases.length} releases on day -${day}; some may be missed`);
   for (const r of pkg.releases ?? []) {
     if (seen.has(r.id)) continue;
@@ -56,18 +71,21 @@ for (let day = FROM_DAY; day < DAYS && (it.length < WANT_IT * 3 || other.length 
     if (haveBuyers.has(r.buyer?.name)) continue;
     (isIT(t) ? it : other).push(r);
   }
-  await sleep(600); // stay well clear of the 429 limit
+  if (!cached) await sleep(600); // stay well clear of the 429 limit
 }
 console.log(`scanned ${seen.size - existing.length} releases: ${it.length} candidate IT, ${other.length} candidate other`);
 
 // The repo is public: drop personal contact details (names, emails, phones) before saving anything.
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
-const PHONE = /(?<![\d£€$.,/-])(?:\+44\s?(?:\(0\)\s?)?|0)\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}(?!\d)/g; // UK numbers
+const PHONE = /(?<![\d£€$.,/-])(?!\d{6}-20\d\d(?!\d))(?:\+44\s?(?:\(0\)\s?)?|0)\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}(?!\d)/g; // UK numbers
 const scrub = (v) => {
   if (Array.isArray(v)) return v.map(scrub);
   if (v && typeof v === 'object') {
     const out = {};
-    for (const [k, x] of Object.entries(v)) if (!['contactPoint', 'email', 'telephone', 'faxNumber'].includes(k)) out[k] = scrub(x);
+    for (const [k, x] of Object.entries(v)) {
+      if (['contactPoint', 'email', 'telephone', 'faxNumber'].includes(k)) continue;
+      out[k] = k === 'id' || k === 'ocid' || k === 'uri' ? x : scrub(x); // identifiers are never personal data
+    }
     return out;
   }
   return typeof v === 'string' ? v.replace(EMAIL, '[email removed]').replace(PHONE, '[phone removed]') : v;
