@@ -12,7 +12,7 @@ const arg = (k, d) => (process.argv.includes(`--${k}`) ? +process.argv[process.a
 const WANT_IT = arg('it', 14), WANT_OTHER = arg('other', 6), DAYS = arg('days', 60);
 const BASE = 'https://www.find-tender.service.gov.uk';
 const UA = { 'user-agent': 'TenderScout-bench/0.1 (research; low volume)' };
-const IT_CPV = /^(72|48|302|324|50312|79342)/; // IT services, software, computer equipment, networks
+const IT_CPV = /^(72|48|302|324|50312|64212)/; // IT services, software, computer kit, networks, IT maintenance, mobile telecoms
 // IT if the main CPV or any item's CPV is IT (some notices only classify their items).
 const isIT = (t) => [t.classification, ...(t.items ?? []).flatMap((i) => [i.classification, ...(i.additionalClassifications ?? [])])].some((c) => IT_CPV.test(c?.id ?? ''));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
