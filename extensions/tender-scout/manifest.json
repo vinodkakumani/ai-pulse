@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Tender Scout — Bid/No-Bid Copilot",
   "short_name": "Tender Scout",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Open a tender notice, get a streamed, schema-validated bid/no-bid brief against your company profile.",
   "minimum_chrome_version": "120",
   "background": {

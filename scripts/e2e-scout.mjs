@@ -29,8 +29,9 @@ const good = {
   value: { amount: 1200000, currency: 'GBP', basis: 'estimated' }, deadline: '2027-01-30', location: 'Northshire, UK',
   cpv_codes: ['72317000', '72514000'],
   eligibility: ['ISO/IEC 27001 covering the services', 'Cyber Essentials Plus', 'Turnover ≥ £2.5m in each of last 2 years', 'Professional indemnity ≥ £5m', 'NHS DSPT: Standards Met'],
+  requirements_source: 'listed_on_page',
   summary: 'Migrate, host and run the regional health data platform on UK public cloud with 24x7 managed service, 3+1 years.',
-  fit: { score: 78, verdict: 'bid', rationale: 'Core cloud migration + managed services match; ISO 27001 and CE+ held; £1.2m is inside the typical range.', risks: ['NHS DSPT status not in profile', 'PI cover of £5m may exceed current policy'] },
+  fit: { score: 78, verdict: 'bid', confidence: 'high', rationale: 'Core cloud migration + managed services match; ISO 27001 and CE+ held; £1.2m is inside the typical range.', risks: ['NHS DSPT status not in profile', 'PI cover of £5m may exceed current policy'] },
 };
 const bad = { ...good, fit: { ...good.fit, score: 22 } }; // "bid" with 22 → violates the verdict/score rule
 let calls = 0;

@@ -69,3 +69,6 @@ summary { cursor: pointer; color: var(--muted); }
 .log { padding-left: 18px; font-size: 12px; }
 .log .err { color: var(--skip); }
 pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow: auto; max-height: 280px; font-size: 11.5px; }
+.v-conf { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-right: 8px; }
+.v-conf:not(:empty)::after { content: " confidence"; }
+.req-note { margin: 0; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--consider) 12%, transparent); color: var(--consider); font-size: 12px; }

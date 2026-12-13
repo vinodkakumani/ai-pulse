@@ -26,7 +26,7 @@
 
   <main id="result" hidden>
     <article class="verdict" id="verdict">
-      <div class="verdict-top"><span id="v-label" class="v-label">…</span><span id="v-score" class="v-score"></span></div>
+      <div class="verdict-top"><span id="v-label" class="v-label">…</span><span><span id="v-conf" class="v-conf"></span><span id="v-score" class="v-score"></span></span></div>
       <div class="meter"><div id="v-bar"></div></div>
       <p id="v-rationale" class="rationale"></p>
     </article>
@@ -46,6 +46,7 @@
 
     <h3>Pass/fail requirements</h3>
     <ul id="f-elig" class="list"></ul>
+    <p id="f-req-note" class="req-note" hidden></p>
     <h3>Risks</h3>
     <ul id="f-risks" class="list risks"></ul>
 

@@ -8,7 +8,7 @@ export const NOTICE_TYPES = ['tender', 'prior_information', 'rfq', 'expression_o
 export const TENDER_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['is_tender', 'notice_type', 'title', 'buyer', 'reference', 'value', 'deadline', 'location', 'cpv_codes', 'eligibility', 'summary', 'fit'],
+  required: ['is_tender', 'notice_type', 'title', 'buyer', 'reference', 'value', 'deadline', 'location', 'cpv_codes', 'eligibility', 'requirements_source', 'summary', 'fit'],
   properties: {
     is_tender: { type: 'boolean', description: 'true only if this page is a public or private procurement notice' },
     notice_type: { type: 'string', enum: NOTICE_TYPES },
@@ -37,13 +37,15 @@ export const TENDER_SCHEMA = {
     location: nullable({ type: 'string', maxLength: 120, description: 'place of performance' }),
     cpv_codes: { type: 'array', maxItems: 10, items: { type: 'string', pattern: '^\\d{8}(-\\d)?$' }, description: 'CPV codes listed on the page (8 digits, optional check digit), max 10' },
     eligibility: { type: 'array', maxItems: 8, items: { type: 'string', maxLength: 200 }, description: 'hard requirements a bidder must meet (certifications, turnover, insurance, experience), max 8, each under 200 chars' },
+    requirements_source: { type: 'string', enum: ['listed_on_page', 'in_documents', 'none_stated'], description: 'listed_on_page if eligibility came from this page; in_documents if the page says criteria are in the tender documents/SPD/PSQ; none_stated otherwise' },
     summary: { type: 'string', maxLength: 400, description: 'what the buyer wants, 1-2 sentences, under 400 chars' },
     fit: {
       type: 'object',
       additionalProperties: false,
-      required: ['score', 'verdict', 'rationale', 'risks'],
+      required: ['score', 'verdict', 'confidence', 'rationale', 'risks'],
       properties: {
         score: { type: 'integer', minimum: 0, maximum: 100, description: 'fit with the bidder profile, 0-100' },
+        confidence: { type: 'string', enum: ['high', 'medium', 'low'], description: 'how much of what decides the bid is visible on this page' },
         verdict: { type: 'string', enum: ['bid', 'consider', 'skip'] },
         rationale: { type: 'string', maxLength: 400, description: 'why, citing the profile and the notice, under 400 chars' },
         risks: { type: 'array', maxItems: 5, items: { type: 'string', maxLength: 160 }, description: 'max 5 short risks or blockers' },
@@ -60,6 +62,12 @@ export function tenderSemantics(d, { today } = {}) {
   if (!d.is_tender && d.fit.verdict !== 'skip') e.push('$.fit.verdict: must be "skip" when is_tender is false');
   const band = d.fit.verdict === 'bid' ? [60, 100] : d.fit.verdict === 'consider' ? [35, 80] : [0, 50];
   if (d.fit.score < band[0] || d.fit.score > band[1]) e.push(`$.fit.score: ${d.fit.score} is inconsistent with verdict "${d.fit.verdict}" (expected ${band[0]}-${band[1]})`);
+  if (d.eligibility.length && d.requirements_source !== 'listed_on_page') e.push('$.requirements_source: must be "listed_on_page" when eligibility lists requirements');
+  if (!d.eligibility.length && d.requirements_source === 'listed_on_page') e.push('$.requirements_source: cannot be "listed_on_page" when eligibility is empty');
+  // Don't sound sure about a bid you can't fully see: unknown pass/fail criteria or value cap confidence and score.
+  const blind = [d.requirements_source !== 'listed_on_page' && 'pass/fail requirements are not on the page', d.value.amount == null && 'the value is not stated'].filter(Boolean);
+  if (blind.length && d.fit.confidence === 'high') e.push(`$.fit.confidence: cannot be "high" because ${blind.join(' and ')}`);
+  if (blind.length && d.fit.verdict === 'bid' && d.fit.score > 75) e.push(`$.fit.score: ${d.fit.score} is too sure for a bid where ${blind.join(' and ')} (max 75)`);
   if (today && d.deadline && d.notice_type !== 'contract_award' && d.fit.verdict === 'bid' && d.deadline < today) e.push(`$.fit.verdict: deadline ${d.deadline} has passed, cannot be "bid"`);
   return e;
 }
@@ -69,6 +77,8 @@ Rules:
 - Use only facts on the page. If a field is not stated, return null (or [] for lists). Never guess values, dates or codes.
 - amount: the total contract value as a plain number in the notice's own currency. Prefer the value excluding VAT. If a range is given, use the upper bound with basis "range_upper".
 - deadline: the date tenders/responses must be submitted by (not the contract start date), as YYYY-MM-DD.
+- eligibility: only pass/fail requirements actually written on this page. If the page says they are in the tender documents (SPD, PSQ, ITT), leave eligibility empty and set requirements_source "in_documents".
+- confidence: "high" only when the pass/fail requirements and the value are both on the page; otherwise "medium" or "low", and keep a "bid" score at 75 or below. Name what must be checked in risks.
 - Score fit only against the bidder profile. Be decisive: "bid" (60-100), "consider" (35-80), "skip" (0-50). Name concrete blockers in risks.
 - If the page is not a procurement notice, set is_tender=false, verdict "skip", and keep other fields null/empty where unknown.`;
 

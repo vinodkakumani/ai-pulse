@@ -4,7 +4,7 @@ import { MODELS, getSettings, saveSettings } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
 const els = Object.fromEntries(
-  ['page', 'model', 'analyse', 'banner', 'status', 'badge', 'm-ttft', 'm-total', 'm-tokens', 'm-cost', 'result', 'verdict', 'v-label', 'v-score', 'v-bar', 'v-rationale',
+  ['page', 'model', 'analyse', 'banner', 'status', 'badge', 'm-ttft', 'm-total', 'm-tokens', 'm-cost', 'result', 'verdict', 'v-label', 'v-score', 'v-conf', 'v-bar', 'f-req-note', 'v-rationale',
     'f-title', 'f-summary', 'f-buyer', 'f-value', 'f-deadline', 'f-type', 'f-location', 'f-ref', 'f-cpv', 'f-elig', 'f-risks', 'log', 'raw', 'copy'].map((id) => [id, $(id)]),
 );
 
@@ -75,6 +75,12 @@ function render(d = {}) {
   setText(els['f-ref'], d.reference);
   setText(els['f-cpv'], Array.isArray(d.cpv_codes) ? d.cpv_codes.join(', ') : '');
   setList(els['f-elig'], d.eligibility);
+  const note = d.requirements_source === 'in_documents' ? 'Pass/fail requirements are in the tender documents, not on this page. Check them before you commit to bid.'
+    : d.requirements_source === 'none_stated' ? 'No pass/fail requirements are stated on this page. Confirm in the tender documents.' : '';
+  els['f-req-note'].hidden = !note;
+  setText(els['f-req-note'], note);
+  els['f-elig'].hidden = !!note;
+  setText(els['v-conf'], fit.confidence);
   setList(els['f-risks'], fit.risks);
 }
 

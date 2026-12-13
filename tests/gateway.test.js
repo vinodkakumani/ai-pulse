@@ -112,11 +112,15 @@ test('tender semantics catch cross-field contradictions', () => {
   const d = {
     is_tender: true, notice_type: 'tender', title: 'Cloud hosting', buyer: { name: 'NHS X', country: 'GB' }, reference: null,
     value: { amount: 500000, currency: null, basis: 'estimated' }, deadline: '2026-01-10', location: null, cpv_codes: ['72000000'],
-    eligibility: [], summary: 'x', fit: { score: 20, verdict: 'bid', rationale: 'r', risks: [] },
+    eligibility: [], requirements_source: 'in_documents', summary: 'x', fit: { score: 20, verdict: 'bid', confidence: 'high', rationale: 'r', risks: [] },
   };
   assert.deepEqual(validate(TENDER_SCHEMA, d), []);
   const e = tenderSemantics(d, { today: '2026-12-13' });
-  assert.equal(e.length, 3);
+  assert.equal(e.length, 4, e.join('\n')); // missing currency, score/verdict band, past deadline, high confidence while blind
   const { errors } = check(JSON.stringify(d), TENDER_SCHEMA, (x) => tenderSemantics(x, { today: '2026-12-13' }));
-  assert.equal(errors.length, 3);
+  assert.equal(errors.length, 4);
+  const sure = { ...d, value: { amount: 500000, currency: 'GBP', basis: 'estimated' }, deadline: '2027-01-30', fit: { ...d.fit, score: 85, confidence: 'medium' } };
+  assert.deepEqual(tenderSemantics(sure, { today: '2026-12-13' }), ['$.fit.score: 85 is too sure for a bid where pass/fail requirements are not on the page (max 75)']);
+  const seen = { ...sure, eligibility: ['ISO 27001'], requirements_source: 'listed_on_page', fit: { ...sure.fit, confidence: 'high' } };
+  assert.deepEqual(tenderSemantics(seen, { today: '2026-12-13' }), []);
 });
