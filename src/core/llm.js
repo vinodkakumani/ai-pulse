@@ -1,4 +1,4 @@
-import { fetchWithTimeout } from './http.js';
+import { generateStructured } from './gateway/index.js';
 
 // One editor profile per tab. Each gets its own instructions and category set; the transport is shared.
 export const PROFILES = {
@@ -33,12 +33,14 @@ const COMMON = `
 Only use facts present in the candidate's title/snippet. Never invent numbers, names or claims.
 Return exactly N picks, best first, each id copied verbatim from the candidates.`;
 
-function schemaFor(profile) {
+function schemaFor(profile, n) {
   return {
     type: 'object',
     properties: {
       picks: {
         type: 'array',
+        minItems: n,
+        maxItems: n,
         items: {
           type: 'object',
           properties: {
@@ -71,28 +73,6 @@ export function buildPrompt(candidates, n, now = Date.now()) {
   return `N = ${n}\n\nCandidates (JSON, pre-sorted by heuristic score):\n${JSON.stringify(rows)}`;
 }
 
-async function callGemini(fetchImpl, { apiKey, model, timeoutMs, thinkingLevel }, profile, prompt, withSchema) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  const body = {
-    systemInstruction: { parts: [{ text: profile.system + COMMON }] },
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: withSchema
-      ? { responseMimeType: 'application/json', responseJsonSchema: schemaFor(profile) }
-      : { responseMimeType: 'application/json' },
-  };
-  if (thinkingLevel) body.generationConfig.thinkingConfig = { thinkingLevel };
-  const res = await fetchWithTimeout(fetchImpl, url, {
-    method: 'POST',
-    timeoutMs,
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
-  if (!text) throw new Error(`Gemini returned no text (finishReason: ${data?.candidates?.[0]?.finishReason ?? 'n/a'})`);
-  return text;
-}
-
 export function parsePicks(text, candidates, n, categories = PROFILES.news.categories) {
   const json = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ''));
   const byId = new Map(candidates.map((c) => [c.id, c]));
@@ -114,19 +94,51 @@ export function parsePicks(text, candidates, n, categories = PROFILES.news.categ
   return picks;
 }
 
-/** Returns up to n enriched picks. Throws on transport errors so the caller can fall back. */
+/** Every id must be a real candidate and appear once. Errors go back to the model on the one retry. */
+function pickSemantics(candidates) {
+  const ids = new Set(candidates.map((c) => c.id));
+  return (data) => {
+    const seen = new Set();
+    const errors = [];
+    data.picks.forEach((p, i) => {
+      if (!ids.has(p.id)) errors.push(`$.picks[${i}].id: "${p.id}" is not a candidate id`);
+      else if (seen.has(p.id)) errors.push(`$.picks[${i}].id: "${p.id}" picked twice`);
+      seen.add(p.id);
+    });
+    return errors;
+  };
+}
+
+/**
+ * Returns up to n enriched picks via the gateway: streamed, schema-validated, one retry with the errors.
+ * Throws on transport errors so the caller can fall back to the heuristic ranking.
+ */
 export async function rankWithGemini(fetchImpl, cfg, candidates, n, now = Date.now(), kind = 'news') {
   const profile = PROFILES[kind];
-  const opts = { apiKey: cfg.geminiApiKey, model: cfg.geminiModel, timeoutMs: 30_000, thinkingLevel: cfg.thinkingLevel };
-  const prompt = buildPrompt(candidates, n, now);
-  let text;
+  const want = Math.min(n, candidates.length);
+  const call = (thinkingLevel) =>
+    generateStructured({
+      fetch: fetchImpl,
+      provider: 'gemini',
+      model: cfg.geminiModel,
+      apiKey: cfg.geminiApiKey,
+      system: profile.system + COMMON,
+      prompt: buildPrompt(candidates, want, now),
+      schema: schemaFor(profile, want),
+      semantic: pickSemantics(candidates),
+      providerOptions: { thinkingLevel },
+      signal: AbortSignal.timeout(45_000),
+    });
+  let r;
   try {
-    text = await callGemini(fetchImpl, opts, profile, prompt, true);
+    r = await call(cfg.thinkingLevel);
   } catch (e) {
-    // Older/other models may reject responseJsonSchema or thinkingConfig with a 400;
-    // retry once in plain JSON mode with the model's default thinking.
-    if (!/HTTP 400/.test(e.message)) throw e;
-    text = await callGemini(fetchImpl, { ...opts, thinkingLevel: '' }, profile, `${prompt}\n\nRespond as {"picks":[{"id","headline","summary","why","category"}]} with category one of: ${profile.categories.join(', ')}`, false);
+    // Older/other models may reject thinkingConfig with a 400; retry once with the model's default.
+    if (e.status !== 400 || !cfg.thinkingLevel) throw e;
+    r = await call('');
   }
-  return parsePicks(text, candidates, n, profile.categories);
+  // Even a reply that failed validation twice is salvageable: parsePicks drops bad ids, and the
+  // pipeline back-fills short answers from the heuristic ranking.
+  if (r.data === undefined) throw new Error(`Gemini reply unusable after retry: ${r.errors.join('; ').slice(0, 200)}`);
+  return parsePicks(JSON.stringify(r.data), candidates, n, profile.categories);
 }

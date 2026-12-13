@@ -164,6 +164,14 @@ const hfPapers = Array.from({ length: 6 }, (_, i) => ({ paper: { id: `2612.0000$
 const rss = `<rss><channel><item><title>Introducing Model X</title><link>https://openai.com/index/x/</link><pubDate>${new Date(NOW - 5 * H).toUTCString()}</pubDate></item>
 <item><title>Old post</title><link>https://openai.com/index/old/</link><pubDate>${new Date(NOW - 500 * H).toUTCString()}</pubDate></item></channel></rss>`;
 
+// The gateway streams (alt=sse). Fakes return a plain generateContent body; re-frame it as one SSE event.
+async function asSSE(res) {
+  if (!res.ok) return res;
+  const body = await res.json();
+  body.candidates[0].finishReason ??= 'STOP';
+  return new Response(`data: ${JSON.stringify(body)}\n\n`, { status: 200 });
+}
+
 function fakeFetch({ gemini } = {}) {
   return async (url, init) => {
     const u = String(url);
@@ -173,7 +181,7 @@ function fakeFetch({ gemini } = {}) {
     if (u.startsWith('https://openai.com')) return new Response(rss);
     if (u.startsWith('https://deepmind.google')) return new Response('nope', { status: 503 });
     if (u.startsWith('https://blog.google')) return new Response('<rss></rss>');
-    if (u.startsWith('https://generativelanguage')) return gemini(JSON.parse(init.body));
+    if (u.startsWith('https://generativelanguage')) return asSSE(await gemini(JSON.parse(init.body)));
     throw new Error('unexpected ' + u);
   };
 }
@@ -208,20 +216,23 @@ test('pipeline: Gemini picks are used and short answers are back-filled', async 
   assert.equal(d.items.length, 5);
   assert.equal(d.items.filter((i) => i.headline.startsWith('H ')).length, 3);
   assert.match(d.rankedBy, /gemini.*\+ heuristic/);
-  assert.equal(systems.length, 2, 'one Gemini call per tab');
+  assert.equal(systems.length, 4, 'a short answer fails minItems, so each tab retries once with the error');
   assert.ok(systems.some((t) => /research editor/.test(t)));
   assert.equal(d.papers.filter((p) => p.headline.startsWith('H ')).length, 3);
 });
 
-test('pipeline: schema 400 retries without schema; 500 falls back to heuristic', async () => {
+test('pipeline: thinkingConfig 400 retries without it; 500 falls back to heuristic', async () => {
   let calls = 0;
   const gemini400 = (body) => {
     calls++;
-    if (body.generationConfig.responseJsonSchema) return new Response('bad schema', { status: 400 });
-    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"picks":[]}' }] } }] }));
+    assert.ok(body.generationConfig.responseJsonSchema, 'schema is always sent');
+    if (body.generationConfig.thinkingConfig) return new Response('bad thinking', { status: 400 });
+    const ids = JSON.parse(body.contents[0].parts[0].text.split('\n').at(-1)).map((c) => c.id);
+    const picks = ids.slice(0, 5).map((id) => ({ id, headline: 'H', summary: 's', why: 'w', category: 'other' }));
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ picks }) }] } }] }));
   };
   const d1 = await buildDigest({ fetchImpl: fakeFetch({ gemini: gemini400 }), cfg: { geminiApiKey: 'k' }, now: NOW });
-  assert.equal(calls, 4, 'news + papers, each retried once');
+  assert.equal(calls, 4, 'news + papers, each retried once without thinkingConfig');
   assert.equal(d1.items.length, 5);
 
   const d2 = await buildDigest({ fetchImpl: fakeFetch({ gemini: () => new Response('boom', { status: 500 }) }), cfg: { geminiApiKey: 'k' }, now: NOW });

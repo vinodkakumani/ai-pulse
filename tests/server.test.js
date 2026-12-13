@@ -19,6 +19,14 @@ function memoryKV() {
   };
 }
 
+// The gateway streams (alt=sse); fakes return a generateContent body, re-framed as one SSE event.
+async function asSSE(res) {
+  if (!res.ok) return res;
+  const body = await res.json();
+  body.candidates[0].finishReason ??= 'STOP';
+  return new Response(`data: ${JSON.stringify(body)}\n\n`, { status: 200 });
+}
+
 // minimal network: one HN story, one HF paper, empty feeds, Gemini optional
 function net({ gemini } = {}) {
   return async (url, init) => {
@@ -28,7 +36,7 @@ function net({ gemini } = {}) {
     const json = (o, status = 200) => new Response(JSON.stringify(o), { status });
     if (u.startsWith('https://hn.algolia.com')) return json({ hits: [{ objectID: '1', title: 'Open-weight LLM beats GPT-6', url: 'https://x.com/a', points: 500, num_comments: 80, created_at_i: (NOW - H) / 1000 }] });
     if (u.startsWith('https://huggingface.co')) return json([{ paper: { id: '2612.00001', title: 'Sparse attention', upvotes: 50 } }]);
-    if (u.startsWith('https://generativelanguage')) return gemini(JSON.parse(init.body));
+    if (u.startsWith('https://generativelanguage')) return asSSE(await gemini(JSON.parse(init.body)));
     return new Response('<rss></rss>');
   };
 }
