@@ -7,7 +7,7 @@ export const DIGEST_SCHEMA = 2; // 2 = adds `papers`
 
 // Where the shared digest lives. Set this to your deployed Worker URL (see worker/README.md).
 // Empty = no hosted digest yet, so every install falls back to running the pipeline locally.
-export const HOSTED_DIGEST_URL = '';
+export const HOSTED_DIGEST_URL = 'https://ai-pulse.ai-pulse-worker.workers.dev/digest.json';
 
 export const DEFAULTS = Object.freeze({
   // 'hosted': fetch the shared digest the server cron builds (no key, no per-user LLM calls).

@@ -16,7 +16,9 @@ export function addedPermissions(base, head) {
     ...(m.content_scripts ?? []).flatMap((c) => (c.matches ?? []).map((p) => `content_scripts: ${p}`)),
   ]);
   const before = set(base);
-  return [...set(head)].filter((p) => !before.has(p));
+  // Moving a required permission to optional is a reduction (no install warning), not an addition.
+  const wasRequired = (p) => before.has(p.replace(/^optional_(host_)?permissions: /, (_, h) => `${h ?? ''}permissions: `));
+  return [...set(head)].filter((p) => !before.has(p) && !(p.startsWith('optional_') && wasRequired(p)));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
