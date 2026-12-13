@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI Pulse demo stage</title>
+<!-- Title, install, architecture and end cards for the demo video. record.mjs opens this with
+     ?scene=<name> and fills data-* slots from the live digest, so the numbers on screen are real. -->
+<style>
+  :root { --accent: #e8590c; --accent-soft: rgba(232, 89, 12, .16); --fg: #f4f1ec; --muted: #a49d92; --line: rgba(255,255,255,.09); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg);
+    background: radial-gradient(1200px 800px at 18% 12%, #2a1a10 0%, transparent 60%), radial-gradient(900px 700px at 90% 100%, #1c1410 0%, transparent 60%), #0f0e0d;
+    display: grid; place-items: center; -webkit-font-smoothing: antialiased;
+  }
+  .scene { display: none; text-align: center; }
+  .scene.on { display: block; }
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .15s } .d2 { animation-delay: .45s } .d3 { animation-delay: .8s } .d4 { animation-delay: 1.15s } .d5 { animation-delay: 1.5s } .d6 { animation-delay: 1.85s } .d7 { animation-delay: 2.2s }
+  .logo { display: inline-flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .logo img { width: 84px; height: 84px; border-radius: 20px; }
+  .ver { font-weight: 500; color: var(--muted); }
+  h1 { font-size: 92px; line-height: 1.04; letter-spacing: -.035em; font-weight: 750; margin-top: 46px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h2 { font-size: 64px; letter-spacing: -.03em; font-weight: 720; }
+  .sub { margin-top: 28px; font-size: 32px; color: var(--muted); }
+  .eyebrow { font-size: 22px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+
+  /* install */
+  .checks { display: grid; gap: 22px; margin: 56px auto 0; width: fit-content; text-align: left; }
+  .check { display: flex; align-items: center; gap: 22px; font-size: 40px; font-weight: 600; }
+  .check i { width: 52px; height: 52px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-style: normal; font-size: 30px; }
+  .perm { margin-top: 56px; font: 500 24px/1.6 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }
+  .perm b { color: var(--fg); font-weight: 600; }
+  .store { display: inline-block; margin-top: 18px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 12px; font: 500 22px "JetBrains Mono", ui-monospace, monospace; color: var(--fg); background: rgba(255,255,255,.03); }
+
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 360px 90px 470px 90px 330px 90px 260px; align-items: center; margin-top: 64px; text-align: left; }
+  .col { display: grid; gap: 14px; }
+  .chip { padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.035); font-size: 24px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+  .chip small { color: var(--muted); font-weight: 500; font-size: 20px; }
+  .box { padding: 28px; border: 1.5px solid var(--accent); border-radius: 20px; background: linear-gradient(180deg, rgba(232,89,12,.12), rgba(232,89,12,.03)); }
+  .box h3 { font-size: 30px; letter-spacing: -.01em; margin-bottom: 16px; }
+  .box ol { padding-left: 26px; font-size: 22px; line-height: 1.6; color: #ddd6cc; }
+  .box .mono, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .file { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.04); }
+  .file .name { font: 600 28px "JetBrains Mono", ui-monospace, monospace; }
+  .file p { margin-top: 12px; font-size: 21px; color: var(--muted); line-height: 1.5; }
+  .arrow { height: 2px; background: linear-gradient(90deg, transparent, var(--accent)); margin: 0 14px; position: relative; transform-origin: left; transform: scaleX(0); animation: grow .6s ease-out forwards; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -7px; border: 8px solid transparent; border-left: 12px solid var(--accent); border-right: 0; }
+  @keyframes grow { to { transform: scaleX(1); } }
+  .users { display: grid; grid-template-columns: repeat(3, 64px); gap: 14px; justify-content: center; }
+  .users span { width: 64px; height: 64px; border-radius: 16px; background: #1c1a18; border: 1px solid var(--line); display: grid; place-items: center; }
+  .users img { width: 34px; height: 34px; }
+  .users-cap { margin-top: 16px; text-align: center; font-size: 21px; color: var(--muted); line-height: 1.45; }
+  .foot { margin-top: 64px; font-size: 30px; color: var(--muted); }
+  .foot b { color: var(--fg); }
+
+  /* end */
+  .links { margin-top: 54px; display: grid; gap: 16px; font: 500 28px "JetBrains Mono", ui-monospace, monospace; color: var(--fg); }
+  .links span { color: var(--muted); }
+  .credit { margin-top: 56px; font-size: 24px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="scene" id="title">
+  <div class="logo rise d1"><img src="../../icons/icon128.png" alt="" />AI Pulse <span class="ver" data-version></span></div>
+  <h1 class="rise d2">The 5 AI stories that matter.<br /><em>Twice a day. Zero setup.</em></h1>
+  <p class="sub rise d3">A Chrome extension. Ranked and summarised by Gemini.</p>
+</section>
+
+<section class="scene" id="install">
+  <p class="eyebrow rise d1">Install</p>
+  <h2 class="rise d2">Add it to Chrome. That's the setup.</h2>
+  <div class="checks">
+    <div class="check rise d3"><i>✓</i>No account</div>
+    <div class="check rise d4"><i>✓</i>No API key</div>
+    <div class="check rise d5"><i>✓</i>No access to the sites you visit</div>
+  </div>
+  <p class="perm rise d6">Permissions requested at install: <b data-perms></b></p>
+  <div class="store rise d7">chromewebstore.google.com · AI Pulse</div>
+</section>
+
+<section class="scene" id="arch">
+  <p class="eyebrow rise d1">How it works</p>
+  <h2 class="rise d1">One build serves every user</h2>
+  <div class="arch">
+    <div class="col">
+      <div class="chip rise d2">Hacker News <small data-src="hn"></small></div>
+      <div class="chip rise d2">HF Daily Papers <small data-src="hf"></small></div>
+      <div class="chip rise d2">OpenAI blog <small data-src="openai"></small></div>
+      <div class="chip rise d2">Google DeepMind <small data-src="deepmind"></small></div>
+      <div class="chip rise d2">Google AI blog <small data-src="googleai"></small></div>
+    </div>
+    <div class="arrow" style="animation-delay:.9s"></div>
+    <div class="box rise d3">
+      <h3>Cloudflare Worker</h3>
+      <ol>
+        <li>Score each story against its own source, with a freshness decay</li>
+        <li>Merge the same story across sites, rank it higher</li>
+        <li>Gemini picks the final 5 and writes the summaries</li>
+      </ol>
+    </div>
+    <div class="arrow" style="animation-delay:1.5s"></div>
+    <div class="file rise d5">
+      <div class="name">digest.json</div>
+      <p>Built at 6 AM and 6 PM IST<br />ETag'd, a few KB<br /><span class="mono" data-model></span></p>
+    </div>
+    <div class="arrow" style="animation-delay:2.1s"></div>
+    <div class="rise d7">
+      <div class="users"><span><img src="../../icons/icon48.png" alt="" /></span><span><img src="../../icons/icon48.png" alt="" /></span><span><img src="../../icons/icon48.png" alt="" /></span><span><img src="../../icons/icon48.png" alt="" /></span><span><img src="../../icons/icon48.png" alt="" /></span><span><img src="../../icons/icon48.png" alt="" /></span></div>
+      <p class="users-cap">Every install downloads<br />the same small file</p>
+    </div>
+  </div>
+  <p class="foot rise d7">No key per user. <b>No per-user LLM calls.</b> Nothing about you is sent.</p>
+</section>
+
+<section class="scene" id="end">
+  <div class="logo rise d1"><img src="../../icons/icon128.png" alt="" />AI Pulse</div>
+  <h1 class="rise d2">Free on the <em>Chrome Web Store</em></h1>
+  <div class="links rise d3">
+    <div><span>Open source (MIT) ·</span> github.com/vinodkakumani/ai-pulse</div>
+  </div>
+  <p class="credit rise d4">Built for EAG4 · The School of AI</p>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById(q.get('scene') || 'title').classList.add('on');
+  const data = JSON.parse(q.get('data') || '{}');
+  for (const el of document.querySelectorAll('[data-version]')) el.textContent = data.version ?? '';
+  for (const el of document.querySelectorAll('[data-perms]')) el.textContent = data.perms ?? '';
+  for (const el of document.querySelectorAll('[data-model]')) el.textContent = data.model ? `ranked by ${data.model}` : '';
+  for (const el of document.querySelectorAll('[data-src]')) {
+    const n = data.counts?.[el.dataset.src];
+    el.textContent = n == null ? '' : `${n} items`;
+  }
+</script>
+</body>
+</html>
