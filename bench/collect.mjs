@@ -4,15 +4,17 @@
 // those pages are generated from. Gold fields are taken from the same release's structured fields. Verdict labels are added by hand
 // afterwards (bench/labels.json), against the default bidder profile.
 //
-//   node bench/collect.mjs [--it 14] [--other 6] [--days 10]
+//   node bench/collect.mjs [--it 14] [--other 6] [--days 60]
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { releaseToText } from './ocds-text.js';
 
 const arg = (k, d) => (process.argv.includes(`--${k}`) ? +process.argv[process.argv.indexOf(`--${k}`) + 1] : d);
-const WANT_IT = arg('it', 14), WANT_OTHER = arg('other', 6), DAYS = arg('days', 10);
+const WANT_IT = arg('it', 14), WANT_OTHER = arg('other', 6), DAYS = arg('days', 60);
 const BASE = 'https://www.find-tender.service.gov.uk';
 const UA = { 'user-agent': 'TenderScout-bench/0.1 (research; low volume)' };
 const IT_CPV = /^(72|48|302|324|50312|79342)/; // IT services, software, computer equipment, networks
+// IT if the main CPV or any item's CPV is IT (some notices only classify their items).
+const isIT = (t) => [t.classification, ...(t.items ?? []).flatMap((i) => [i.classification, ...(i.additionalClassifications ?? [])])].some((c) => IT_CPV.test(c?.id ?? ''));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, as = 'json') {
@@ -44,7 +46,7 @@ for (let day = 0; day < DAYS && (it.length < WANT_IT * 2 || other.length < WANT_
       const end = t.tenderPeriod?.endDate;
       if (!end || Date.parse(end) < now + 3 * 86400_000) continue; // still open, so verdicts are meaningful
       if (!r.tag?.includes('tender')) continue; // original contract notices, not updates
-      (IT_CPV.test(t.classification?.id ?? '') ? it : other).push(r);
+      (isIT(t) ? it : other).push(r);
     }
     await sleep(300);
   }
@@ -95,7 +97,8 @@ for (const r of chosen) {
       deadline: londonDate(t.tenderPeriod?.endDate),
       cpv: t.classification?.id ?? null,
     },
-    group: IT_CPV.test(t.classification?.id ?? '') ? 'it' : 'other',
+    group: isIT(t) ? 'it' : 'other',
+    collectedAt: new Date(now).toISOString().slice(0, 10), // the benchmark's "today": keeps deadline rules reproducible
     release: r, // kept for audit and re-rendering
   };
   writeFileSync(new URL(`./tasks/${r.id}.json`, import.meta.url), JSON.stringify(task, null, 2));

@@ -12,9 +12,10 @@ const argv = (k, d) => (process.argv.includes(`--${k}`) ? process.argv[process.a
 const models = argv('models', 'gemini-3.8-flash,gemini-3.5-flash-lite').split(',');
 const concurrency = +argv('concurrency', 3);
 const repeat = +argv('repeat', 1);
-const today = argv('today', new Date().toISOString().slice(0, 10));
 const dir = new URL('./tasks/', import.meta.url);
 const tasks = readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
+// "today" defaults to the collection date, so deadline-dependent verdicts mean the same on every rerun.
+const today = argv('today', tasks.map((t) => t.collectedAt).filter(Boolean).sort()[0] ?? new Date().toISOString().slice(0, 10));
 const labelsPath = new URL('./labels.json', import.meta.url);
 const labels = existsSync(labelsPath) ? JSON.parse(readFileSync(labelsPath, 'utf8')) : {};
 const keyFor = (m) => (m.startsWith('claude-') ? process.env.ANTHROPIC_API_KEY : process.env.GEMINI_API_KEY);
