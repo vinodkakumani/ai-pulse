@@ -13,6 +13,8 @@ async function post(fetchImpl, url, headers, body, signal) {
     // Seconds to wait before retrying: Retry-After header, or Gemini's RetryInfo ("retryDelay": "37s").
     const ra = Number(res.headers.get('retry-after')) || Number(/"retryDelay":\s*"(\d+(?:\.\d+)?)s"/.exec(text)?.[1]);
     if (ra) err.retryAfterS = ra;
+    // A per-day quota (Gemini quotaId "...PerDay...") won't clear by retrying within the run.
+    if (res.status === 429 && /PerDay/i.test(text)) err.dailyQuota = true;
     throw err;
   }
   return res;

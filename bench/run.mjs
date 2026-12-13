@@ -7,6 +7,8 @@
 // Infrastructure failures (429 quota, 5xx, timeouts) are retried with backoff and, if they still fail,
 // reported as "not completed" and EXCLUDED from quality metrics: they say nothing about the model.
 // --resume keeps every completed call from a previous run and only re-runs the ones that failed.
+// A per-day quota error stops that model at once (its remaining tasks are recorded as not completed,
+// so a later --resume picks them up). Results are saved after every call, so Ctrl-C loses nothing.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { generateStructured } from '../src/core/gateway/index.js';
 import { TENDER_SCHEMA, TENDER_SYSTEM, tenderSemantics, buildTenderPrompt, DEFAULT_PROFILE } from '../src/core/tender/index.js';
@@ -42,10 +44,17 @@ async function pace(model) {
   if (at > now) await sleep(at - now);
 }
 
+const exhausted = new Set();
 async function runOne(model, task) {
   for (let i = 0; ; i++) {
+    if (exhausted.has(model)) return notRun(model, task);
     await pace(model);
     const r = await runOnce(model, task);
+    if (r.dailyQuota) {
+      exhausted.add(model);
+      process.stdout.write(`\n  ${model}: daily quota used up; stopping this model (resume later with --resume)\n`);
+      return r;
+    }
     if (!r.infraError || i === 4) return r;
     const wait = Math.min(120, r.retryAfterS ?? 10 * 2 ** i) * 1000;
     process.stdout.write(`\n  ${model} ${task.id}: ${r.infraError.slice(0, 60)}; retrying in ${Math.round(wait / 1000)}s\n`);
@@ -66,11 +75,21 @@ async function runOnce(model, task) {
     return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ...pick(r), score: scoreTask(r.ok ? r.data : undefined, task.gold, labels[task.id]) };
   } catch (e) {
     const msg = String(e.message ?? e).slice(0, 300);
-    if (isInfra(e)) return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, infraError: msg, retryAfterS: e.retryAfterS, score: scoreTask(undefined, task.gold, labels[task.id]) };
+    if (isInfra(e)) return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, infraError: msg, retryAfterS: e.retryAfterS, dailyQuota: e.dailyQuota || undefined, score: scoreTask(undefined, task.gold, labels[task.id]) };
     return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, transportError: msg, score: scoreTask(undefined, task.gold, labels[task.id]) };
   }
 }
+const notRun = (model, task) => ({ model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, infraError: 'not run: daily quota used up', score: scoreTask(undefined, task.gold, labels[task.id]) });
 const pick = (r) => ({ ok: r.ok, firstTryValid: r.firstTryValid, attempts: r.attempts.length, errors: r.attempts.flatMap((a) => a.errors), ttftMs: r.ttftMs, latencyMs: r.latencyMs, usage: r.usage, costUsd: r.costUsd, data: r.data });
+
+const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+mkdirSync(new URL('./results/', import.meta.url), { recursive: true });
+const outPath = new URL(`./results/${stamp}.json`, import.meta.url);
+const save = () => {
+  const summary = models.map((m) => summarise(m, runs.filter((r) => r.model === m)));
+  writeFileSync(outPath, JSON.stringify({ today, models, tasks: tasks.length, repeat, summary, runs }, null, 2));
+  return summary;
+};
 
 const prev = resumeFrom ? JSON.parse(readFileSync(resumeFrom, 'utf8')).runs.filter((r) => !r.infraError && !r.transportError) : [];
 const runs = [...prev];
@@ -84,15 +103,14 @@ for (const model of models) {
     for (let t; (t = queue.shift()); ) {
       const r = await runOne(model, t);
       runs.push(r);
+      save();
       process.stdout.write(`\r${model}: ${++n}/${total}  `);
     }
   }));
   process.stdout.write('\n');
 }
 
-const summary = models.map((m) => summarise(m, runs.filter((r) => r.model === m)));
-const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-mkdirSync(new URL('./results/', import.meta.url), { recursive: true });
-writeFileSync(new URL(`./results/${stamp}.json`, import.meta.url), JSON.stringify({ today, models, tasks: tasks.length, repeat, summary, runs }, null, 2));
+const summary = save();
+console.log(`Saved ${outPath.pathname}`);
 writeFileSync(new URL('./RESULTS.md', import.meta.url), toMarkdown({ summary, tasks, repeat, today, stamp, labelled: Object.keys(labels).length }));
 console.table(summary.map((s) => ({ model: s.model, success: s.successRate, validJson: s.validRate, firstTry: s.firstTryRate, p50ms: s.latencyP50, costPerTask: s.costPerTask })));
