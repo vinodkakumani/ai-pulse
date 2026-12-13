@@ -7,3 +7,5 @@ video/
 .dev.vars
 extensions/tender-scout/core/
 bench/.cache/
+.env
+.env.*
