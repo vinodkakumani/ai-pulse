@@ -14,5 +14,7 @@
   // Four calls a day can afford the stronger model. Override per deploy if you like.
   "vars": { "GEMINI_MODEL": "gemini-3.8-flash" },
   // Secrets (never in this file): GEMINI_API_KEY, and optionally ADMIN_TOKEN for POST /run.
-  "observability": { "enabled": true }
+  // Build results and errors (console.log/error) are kept. Per-request invocation logs are off:
+  // they would store visitors' IP addresses and request details, which PRIVACY.md promises we don't keep.
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } }
 }
