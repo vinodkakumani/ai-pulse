@@ -7,7 +7,9 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "digest": "node scripts/run-digest.js",
-    "zip": "bash scripts/build.sh"
+    "zip": "bash scripts/build.sh",
+    "scout": "bash scripts/build-scout.sh",
+    "e2e:scout": "node scripts/e2e-scout.mjs"
   },
   "engines": {
     "node": ">=20"

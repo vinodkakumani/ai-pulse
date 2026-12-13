@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tender Scout</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Tender Scout</h1><p id="page" class="muted">Open a tender notice</p></div></div>
+    <a id="settings" href="options.html" target="_blank" title="Settings" aria-label="Settings">⚙</a>
+  </header>
+
+  <section class="controls">
+    <select id="model" aria-label="Model"></select>
+    <button id="analyse" class="primary">Analyse page</button>
+  </section>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="status" class="status" hidden>
+    <span id="badge" class="badge"></span>
+    <span class="metrics"><span id="m-ttft"></span><span id="m-total"></span><span id="m-tokens"></span><span id="m-cost"></span></span>
+  </section>
+
+  <main id="result" hidden>
+    <article class="verdict" id="verdict">
+      <div class="verdict-top"><span id="v-label" class="v-label">…</span><span id="v-score" class="v-score"></span></div>
+      <div class="meter"><div id="v-bar"></div></div>
+      <p id="v-rationale" class="rationale"></p>
+    </article>
+
+    <h2 id="f-title" class="title"></h2>
+    <p id="f-summary" class="summary"></p>
+
+    <dl class="facts">
+      <dt>Buyer</dt><dd id="f-buyer"></dd>
+      <dt>Value</dt><dd id="f-value"></dd>
+      <dt>Deadline</dt><dd id="f-deadline"></dd>
+      <dt>Type</dt><dd id="f-type"></dd>
+      <dt>Location</dt><dd id="f-location"></dd>
+      <dt>Reference</dt><dd id="f-ref"></dd>
+      <dt>CPV</dt><dd id="f-cpv"></dd>
+    </dl>
+
+    <h3>Pass/fail requirements</h3>
+    <ul id="f-elig" class="list"></ul>
+    <h3>Risks</h3>
+    <ul id="f-risks" class="list risks"></ul>
+
+    <details id="raw-wrap"><summary>Validation log &amp; raw JSON</summary>
+      <ol id="log" class="log"></ol>
+      <pre id="raw"></pre>
+      <button id="copy" class="ghost">Copy JSON</button>
+    </details>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
