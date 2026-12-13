@@ -31,7 +31,7 @@ PRIVATE BY DESIGN
 • Your settings and digest stay in your browser's local storage
 
 Open source (MIT): https://github.com/vinodkakumani/ai-pulse
-Demo: https://youtu.be/Q5wj4nDz-Os
+Demo: https://youtu.be/ew8kAwrHBVI
 
 **Single purpose:**
 Show a twice-daily digest of the top 5 AI news stories and top 5 AI research papers, gathered from public sources and ranked by relevance.
@@ -53,5 +53,7 @@ Show a twice-daily digest of the top 5 AI news stories and top 5 AI research pap
 - Certify: not sold to third parties; not used for unrelated purposes; not used for creditworthiness/lending.
 
 **Privacy policy URL:** https://github.com/vinodkakumani/ai-pulse/blob/main/PRIVACY.md
+
+**Promo video (Store listing → Global promo video):** https://youtu.be/ew8kAwrHBVI
 
 **Assets:** icons/icon128.png · store/screenshot-1-popup.png · store/screenshot-2-settings.png · store/screenshot-3-ranking.png (1280×800) · store/promo-small-440x280.png

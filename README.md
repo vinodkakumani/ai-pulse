@@ -4,21 +4,20 @@
 
 AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the OpenAI, Google DeepMind and Google AI blogs, then picks the top 5 AI stories of the day. A separate **Papers** tab shows the top 5 research papers: Hugging Face's community-upvoted arXiv papers plus arXiv papers trending on Hacker News, merged by arXiv ID. With a free Gemini key, each story also gets a one-line summary and a "why it matters" line.
 
-▶️ **85-second demo (v1.1):** [docs/demo/ai-pulse-1.1-demo.mp4](docs/demo/ai-pulse-1.1-demo.mp4)
+▶️ **85-second demo (v1.1):** https://youtu.be/ew8kAwrHBVI ([MP4 in this repo](docs/demo/ai-pulse-1.1-demo.mp4))
 
 ![AI Pulse popup](store/screenshot-1-popup.png)
 
 ## Install
 
-**Chrome Web Store:** _in review; the link goes here once it's approved._
+**[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/ikedoihindggfklcpipcjfghhbfdnonf)**, then pin AI Pulse to your toolbar and click it.
 
-**Install manually now (takes 1 minute):**
+There's nothing to set up: the extension downloads a shared digest that's ranked and summarised by Gemini twice a day (6 AM and 6 PM IST). No account, no API key and no site access. If you'd rather run everything in your own browser, open **Settings**, choose **Run it in my browser** and optionally paste a free Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Without a key, local mode still gives you a top 5 ranked by votes and freshness, but no summaries.
+
+**Install manually (unpacked):**
 1. Download the `ai-pulse-vX.Y.Z.zip` file from the [latest release](https://github.com/vinodkakumani/ai-pulse/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder.
-4. Pin AI Pulse to your toolbar and click it.
-
-Once the shared digest server is live, there's nothing to set up: the extension downloads a digest that's ranked and summarised by Gemini twice a day (6 AM and 6 PM IST). Until then, or if you'd rather run everything in your own browser, open **Settings** and paste a free Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Without a key, local mode still gives you a top 5 ranked by votes and freshness, but no summaries.
 
 ## Architecture
 
