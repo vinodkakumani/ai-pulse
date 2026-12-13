@@ -1,0 +1,208 @@
+{
+  "id": "117275-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/117275-2026",
+  "title": "The Provision of Cladding, Fire Stopping and Curtain Wall Remedial Works at Glasgow Kelvin College, Springburn Campus - Find a Tender",
+  "text": "Notice identifier: 117275-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07cfd0\n\nPublished 10 December 2026, 4:00pm\n\n# The Provision of Cladding, Fire Stopping and Curtain Wall Remedial Works at Glasgow Kelvin College, Springburn Campus\n\nDescription\nGlasgow Kelvin College is seeking a suitably qualified contractor to undertake the design, supply and installation of cladding, fire stopping and curtain wall remedial works at its Springburn Campus.\n\nBuyer\nGlasgow Kelvin College\n123 Flemington St, Glasgow, UKM82, G21 4TD, United Kingdom\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n45262650 - Cladding works\n45262650 - Cladding works\n44212381 - Cladding\n45210000 - Building construction work\n\nPlace of performance\nUKM82\n\n## Lots\nLot 1\nGlasgow Kelvin College is seeking a suitably qualified contractor to undertake the design, supply and installation of cladding and curtain wall remedial works at its Springburn Campus.\nThe works will be undertaken within a live educational environment, and tenderers must demonstrate experience of delivering similar works within occupied public buildings.\nThe contract generally comprises:\nDesign development where applicable\nRemoval of defective cladding systems\nSupply and installation of replacement systems\nCurtain wall remedial works\nAssociated fire stopping works\nTesting, certification and validation\nTemporary works\nAccess equipment\nHandover and aftercare obligations\nThe full scope is detailed within the Employer’s requirements Document 1.\nValue: £8,000,000 excluding VAT\nContract term (estimated): 5 April 2027 to 15 February 2029, 11:59pm\n\nTender submission deadline\n12 February 2027, 12:00pm\n\nSubmission address\nhttps://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+  "gold": {
+    "title": "The Provision of Cladding, Fire Stopping and Curtain Wall Remedial Works at Glasgow Kelvin College, Springburn Campus",
+    "buyer": "Glasgow Kelvin College",
+    "amount": 8000000,
+    "currency": "GBP",
+    "deadline": "2027-02-12",
+    "cpv": "45262650"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07cfd0",
+    "id": "117275-2026",
+    "date": "2026-12-10T16:00:49Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "Non-Involvement Serious Organised Crime\nThe Police Service of Scotland has identified that Procurement is a business area which may be attractive or vulnerable to exploitation by serious organised crime groups.\nIn recognition of this, Tenderers will be required to sign the Non-Involvement Serious Organised Crime declaration – Annex B prior to award to confirm that they do not unwittingly engage with serious organised criminals.\nNon-Involvement Human Trafficking and Labour Restrictions\nThe Police Service of Scotland has identified that the procurement of certain services in risk business areas may be attractive to those trading adults and children as commodities and exploiting them for personal benefit and profit. There is a risk that human trafficking and labour exploitation may slip into supply chains.\nIn recognition of this, Tenderers will be required to sign the Non-Involvement Human Trafficking and Labour Restrictions declaration – Annex C prior to award to confirm that they are aware of the issue, the legislation and mitigate the possibility of this occurring in their organisations.\nThe buyer is using PCS-Tender to conduct this ITT exercise. The Project code is 31936. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\nA sub-contract clause has been included in this contract. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2363\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nIn line with the Procurement Reform Act (2014), the Contractor will work with the College to consider what community benefits can be delivered through this Contract. These may include, but not limited to, employment and recruitment, skills and training opportunities, community engagement and anything delivered through the contract intended to improve the economic, social or environmental wellbeing of the community in a way that is additional to the main purpose of the Contract.\nThe College will work with the Contractor throughout the contract management process to deliver continuous improvement in pursuit of environmental and social objectives in their daily business operations.\n(SC Ref:850055)",
+    "initiationType": "tender",
+    "tender": {
+      "id": "GKC-EFM-026",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "The Provision of Cladding, Fire Stopping and Curtain Wall Remedial Works at Glasgow Kelvin College, Springburn Campus",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "45262650",
+        "description": "Cladding works"
+      },
+      "mainProcurementCategory": "works",
+      "description": "Glasgow Kelvin College is seeking a suitably qualified contractor to undertake the design, supply and installation of cladding, fire stopping and curtain wall remedial works at its Springburn Campus.",
+      "lots": [
+        {
+          "id": "1",
+          "description": "Glasgow Kelvin College is seeking a suitably qualified contractor to undertake the design, supply and installation of cladding and curtain wall remedial works at its Springburn Campus.\nThe works will be undertaken within a live educational environment, and tenderers must demonstrate experience of delivering similar works within occupied public buildings.\nThe contract generally comprises:\nDesign development where applicable\nRemoval of defective cladding systems\nSupply and installation of replacement systems\nCurtain wall remedial works\nAssociated fire stopping works\nTesting, certification and validation\nTemporary works\nAccess equipment\nHandover and aftercare obligations\nThe full scope is detailed within the Employer’s requirements Document 1.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Quality",
+                "type": "quality",
+                "description": "70"
+              },
+              {
+                "type": "price",
+                "description": "30"
+              }
+            ]
+          },
+          "value": {
+            "amount": 8000000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "startDate": "2027-04-05T00:00:00+01:00",
+            "endDate": "2029-02-15T23:59:59Z"
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "allowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "45262650",
+              "description": "Cladding works"
+            },
+            {
+              "scheme": "CPV",
+              "id": "44212381",
+              "description": "Cladding"
+            },
+            {
+              "scheme": "CPV",
+              "id": "45210000",
+              "description": "Building construction work"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM82"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Glasgow Kelvin College, Springburn Campus 123 Flemington Street, Glasgow, G21 4TD"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "minimum": "Please complete Economic and Financial Standing in the Qualification Questionnaire in PCS-Tender.\nPlease complete the questions on financial accounts and supporting information. Successful Tenderer’s will be required to provide two years of audited accounts or equivalent prior to award to the Contract. This information will be used to assess the Tenderers economic and financial standing and is deemed a minimum standard and is mandatory. A fail will result in elimination from the procurement exercise.\nPlease complete Turnover Requirements in the Qualitification Questionnaire in PCS-Tender. Minimum Annual Turnover Requirement: Tenderers must have a minimum annual turnover of not less than two (2) times the estimated annual contract value.\nPlease complete Insurance Requirements in the Qualification Questionnaire in PCS-Tender.\nIt is a requirement that all Tenderers must have or commit to have the required insurance levels at commencement of the Contract as indicated below and in PCS-T.\nProfessional Risk Indemnity GBP10,000,000\nEmployers (Compulsory) Liability GBP10,000,000\nPublic Liability GBP 10,000,000\nProduct Liability GBP 5,000,000\nContractor All Risk (CAR) GBP10,000,000"
+          }
+        ]
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-02-12T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ]
+      },
+      "awardPeriod": {
+        "startDate": "2027-02-12T13:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-02-12T13:00:00Z"
+      },
+      "hasRecurrence": false,
+      "contractTerms": {
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      }
+    },
+    "parties": [
+      {
+        "name": "Glasgow Kelvin College",
+        "id": "GB-FTS-5040",
+        "identifier": {
+          "legalName": "Glasgow Kelvin College"
+        },
+        "address": {
+          "streetAddress": "123 Flemington St",
+          "locality": "Glasgow",
+          "region": "UKM82",
+          "postalCode": "G21 4TD",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.glasgowkelvin.ac.uk/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA22362",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "09",
+              "description": "Education"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Glasgow Sheriff Court",
+        "id": "GB-FTS-2553",
+        "identifier": {
+          "legalName": "Glasgow Sheriff Court"
+        },
+        "address": {
+          "streetAddress": "1 Carlton Place",
+          "locality": "Glasgow",
+          "postalCode": "G5 9DA",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ],
+        "details": {
+          "url": "https://www.scotcourts.gov.uk/the-courts/court-locations/glasgow-sheriff-court-and-justice-of-the-peace-court"
+        }
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-5040",
+      "name": "Glasgow Kelvin College"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000850055"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

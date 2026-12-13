@@ -1,0 +1,164 @@
+{
+  "id": "104444-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/104444-2026",
+  "title": "EMMS Cyber Security SME Support Programme - Find a Tender",
+  "text": "Notice identifier: 104444-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07971d\n\nPublished 3 November 2026, 6:50pm\n\n# EMMS Cyber Security SME Support Programme\n\nDescription\nIndustrial Cyber Security pilot programme aimed at improving cyber resilience readiness within SME manufacturing businesses.\n\nBuyer\nLincolnshire County Council\nCounty Offices, Newland, Lincoln, UKF, LN1 1YL, United Kingdom\n\nTotal value (estimated)\n£65,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72800000 - Computer audit and testing services\n\nPlace of performance\nUKF\n\n## Lots\nLot 1\nIndustrial Cyber Security pilot programme aimed at improving cyber resilience readiness within SME manufacturing businesses. This exercise is being led by the LCC on behalf of Leicestershire, Nottinghamshire, Derbyshire, Northamptonshire, and Greater Lincolnshire.\nValue: £65,000 excluding VAT\nContract term (estimated): 30 November 2026 to 31 March 2027, 11:59pm\n\nTender submission deadline\n18 November 2026, 9:00am\n\nSubmission address\nhttps://www.lincolnshire.gov.uk/supply-council-goods-services/find-tender-opportunities",
+  "gold": {
+    "title": "EMMS Cyber Security SME Support Programme",
+    "buyer": "Lincolnshire County Council",
+    "amount": 65000,
+    "currency": "GBP",
+    "deadline": "2026-11-18",
+    "cpv": "72800000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-11-03",
+  "release": {
+    "ocid": "ocds-h6vhtk-07971d",
+    "id": "104444-2026",
+    "date": "2026-11-03T18:50:26Z",
+    "tag": [
+      "tender"
+    ],
+    "initiationType": "tender",
+    "tender": {
+      "id": "PL26.084",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "EMMS Cyber Security SME Support Programme",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72800000",
+        "description": "Computer audit and testing services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Industrial Cyber Security pilot programme aimed at improving cyber resilience readiness within SME manufacturing businesses.",
+      "value": {
+        "amount": 65000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "Industrial Cyber Security pilot programme aimed at improving cyber resilience readiness within SME manufacturing businesses. This exercise is being led by the LCC on behalf of Leicestershire, Nottinghamshire, Derbyshire, Northamptonshire, and Greater Lincolnshire.",
+          "value": {
+            "amount": 65000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "startDate": "2026-11-30T00:00:00Z",
+            "endDate": "2027-03-31T23:59:59+01:00"
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "deliveryAddresses": [
+            {
+              "region": "UKF"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Greater Lincolnshire, Leicestershire, Derbyshire and Nottinghamshire and Northamptonshire"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.lincolnshire.gov.uk/supply-council-goods-services/find-tender-opportunities",
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-11-18T09:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2026-12-31T23:59:59Z"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-11-18T09:30:00Z"
+      },
+      "bidOpening": {
+        "date": "2026-11-18T09:30:00Z"
+      },
+      "hasRecurrence": false,
+      "contractTerms": {
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      }
+    },
+    "parties": [
+      {
+        "name": "Lincolnshire County Council",
+        "id": "GB-FTS-39",
+        "identifier": {
+          "legalName": "Lincolnshire County Council"
+        },
+        "address": {
+          "streetAddress": "County Offices, Newland",
+          "locality": "Lincoln",
+          "region": "UKF",
+          "postalCode": "LN1 1YL",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer",
+          "reviewBody"
+        ],
+        "details": {
+          "url": "https://www.lincolnshire.gov.uk/",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AUTHORITY",
+              "description": "Regional or local authority"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "01",
+              "description": "General public services"
+            }
+          ]
+        },
+        "additionalContactPoints": [
+          {}
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-39",
+      "name": "Lincolnshire County Council"
+    },
+    "language": "en"
+  }
+}

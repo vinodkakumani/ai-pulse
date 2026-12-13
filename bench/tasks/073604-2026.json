@@ -1,0 +1,174 @@
+{
+  "id": "073604-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/073604-2026",
+  "title": "Fertility EPR System - Find a Tender",
+  "text": "Notice identifier: 073604-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-06daf9\n\nPublished 4 August 2026, 11:36am\n\n# Fertility EPR System\n\nDescription\nFor the Provision of a Fertility EPR System\n\nBuyer\nBarts Health NHS Trust\n20 Churchill Place, Canary Wharf, London, UKI42, E14 5HJ, United Kingdom\n\nTotal value (estimated)\n£350,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72268000 - Software supply services\n72268000 - Software supply services\n\nPlace of performance\nUKI42\n\n## Lots\nLot 1\nFor the Provision of a Fertility EPR System\nValue: £350,000 excluding VAT\nContract term (estimated): 2 years\n\nTender submission deadline\n5 August 2026, 12:00pm\n\nSubmission address\nhttps://atamis-1928.my.site.com/s/Welcome",
+  "gold": {
+    "title": "Fertility EPR System",
+    "buyer": "Barts Health NHS Trust",
+    "amount": 350000,
+    "currency": "GBP",
+    "deadline": "2026-08-05",
+    "cpv": "72268000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-08-04",
+  "release": {
+    "ocid": "ocds-h6vhtk-06daf9",
+    "id": "073604-2026",
+    "date": "2026-08-04T11:36:26+01:00",
+    "tag": [
+      "tender"
+    ],
+    "initiationType": "tender",
+    "tender": {
+      "id": "ocds-h6vhtk-06daf9",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Fertility EPR System",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72268000",
+        "description": "Software supply services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "For the Provision of a Fertility EPR System",
+      "value": {
+        "amount": 350000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "For the Provision of a Fertility EPR System",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "type": "price"
+              }
+            ]
+          },
+          "value": {
+            "amount": 350000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 720
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "72268000",
+              "description": "Software supply services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKI42"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission",
+        "written"
+      ],
+      "submissionMethodDetails": "https://atamis-1928.my.site.com/s/Welcome",
+      "communication": {
+        "atypicalToolUrl": "https://atamis-1928.my.site.com/s/Welcome"
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "tenderPeriod": {
+        "endDate": "2026-08-05T12:00:00+01:00"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2026-10-01T23:59:59+01:00"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-09-01T12:00:00+01:00"
+      },
+      "bidOpening": {
+        "date": "2026-09-01T12:00:00+01:00"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "Barts Health NHS Trust",
+        "id": "GB-FTS-5338",
+        "identifier": {
+          "legalName": "Barts Health NHS Trust"
+        },
+        "address": {
+          "streetAddress": "20 Churchill Place, Canary Wharf",
+          "locality": "London",
+          "region": "UKI42",
+          "postalCode": "E14 5HJ",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.bartshealth.nhs.uk",
+          "buyerProfile": "https://www.bartshealth.nhs.uk",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AUTHORITY",
+              "description": "Regional or local authority"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "07",
+              "description": "Health"
+            }
+          ]
+        }
+      },
+      {
+        "name": "The High Court",
+        "id": "GB-FTS-1661",
+        "identifier": {
+          "legalName": "The High Court"
+        },
+        "address": {
+          "streetAddress": "The Strand",
+          "locality": "London",
+          "postalCode": "WC2A 2LL",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-5338",
+      "name": "Barts Health NHS Trust"
+    },
+    "language": "en"
+  }
+}

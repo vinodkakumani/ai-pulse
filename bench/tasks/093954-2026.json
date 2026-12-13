@@ -1,0 +1,239 @@
+{
+  "id": "093954-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/093954-2026",
+  "title": "Asset Tracking System - Find a Tender",
+  "text": "Notice identifier: 093954-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-078109\n\nPublished 5 October 2026, 3:58pm\n\n# Asset Tracking System\n\nDescription\nNHS Borders is seeking competitive tenders from suitably experienced suppliers for an asset tracking system. The requirement supports a programme to improve the control, traceability and efficient management of clinical and selected non-clinical equipment, replacing fragmented manual records with sustainable digital tracking and reporting.\n\nBuyer\nNHS Borders\nBorders General Hospital, Melrose, UKM91, TD6 9BS, United Kingdom\n\nTotal value (estimated)\n£116,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n48422000 - Software package suites\n48422000 - Software package suites\n\nPlace of performance\nUKM91\n\n## Lots\nLot 1\nNHS Borders is seeking competitive quotations from suitably experienced suppliers for an asset tracking system. The requirement supports a programme to improve the control, traceability and efficient management of clinical and selected non-clinical equipment, replacing fragmented manual records with sustainable digital tracking and reporting.\nValue: £116,000 excluding VAT\nContract term (estimated): 90 days\n\nConditions of participation\n- suitability: N/A\n\nTender submission deadline\n16 November 2026, 12:00pm\n\nSubmission address\nhttps://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA11162",
+  "gold": {
+    "title": "Asset Tracking System",
+    "buyer": "NHS Borders",
+    "amount": 116000,
+    "currency": "GBP",
+    "deadline": "2026-11-16",
+    "cpv": "48422000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-10-05",
+  "release": {
+    "ocid": "ocds-h6vhtk-078109",
+    "id": "093954-2026",
+    "date": "2026-10-05T15:58:32+01:00",
+    "tag": [
+      "tender"
+    ],
+    "description": "Please see attached Specification.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=844805.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:844805)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=844805",
+    "initiationType": "tender",
+    "tender": {
+      "id": "ocds-h6vhtk-078109",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Asset Tracking System",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "48422000",
+        "description": "Software package suites"
+      },
+      "mainProcurementCategory": "goods",
+      "description": "NHS Borders is seeking competitive tenders from suitably experienced suppliers for an asset tracking system. The requirement supports a programme to improve the control, traceability and efficient management of clinical and selected non-clinical equipment, replacing fragmented manual records with sustainable digital tracking and reporting.",
+      "value": {
+        "amount": 116000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "NHS Borders is seeking competitive quotations from suitably experienced suppliers for an asset tracking system. The requirement supports a programme to improve the control, traceability and efficient management of clinical and selected non-clinical equipment, replacing fragmented manual records with sustainable digital tracking and reporting.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Quality & Functional Fit (Including Demonstration & scenario Testing)",
+                "type": "quality",
+                "description": "30"
+              },
+              {
+                "name": "Technical, Cyber Security & IG",
+                "type": "quality",
+                "description": "20"
+              },
+              {
+                "name": "Implementation & Deliverability",
+                "type": "quality",
+                "description": "20"
+              },
+              {
+                "name": "Sustainability & Social Value",
+                "type": "quality",
+                "description": "5"
+              },
+              {
+                "type": "price",
+                "description": "25"
+              }
+            ]
+          },
+          "value": {
+            "amount": 116000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 90
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "48422000",
+              "description": "Software package suites"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM91"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Borders General Hospital"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA11162",
+      "communication": {
+        "atypicalToolUrl": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA11162"
+      },
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "N/A",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "contractTerms": {
+        "performanceTerms": "The successful Contractor will be required to:\n- Deliver, configure and achieve acceptance of the Asset Visibility and Equipment Utilisation Solution by 31 March 2027.\n- Comply with all NHS Borders information governance, cyber security, data protection and digital assurance requirements prior to implementation.\n- Provide implementation, configuration, testing, training, documentation and handover in accordance with the contract specification.\n- Provide support, maintenance and service reporting throughout the contract term.\n- Maintain appropriate insurance cover throughout the contract period.\n- Comply with all applicable health and safety, equality, environmental and employment legislation.\n- Maintain the confidentiality, integrity and availability of NHS Borders data and ensure secure return or destruction of data at contract expiry.",
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-11-16T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2027-03-31T23:59:59+01:00"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-11-16T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2026-11-16T12:00:00Z",
+        "address": {
+          "streetAddress": "Borders General Hospital"
+        }
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "NHS Borders",
+        "id": "GB-FTS-30227",
+        "identifier": {
+          "legalName": "NHS Borders"
+        },
+        "address": {
+          "streetAddress": "Borders General Hospital",
+          "locality": "Melrose",
+          "region": "UKM91",
+          "postalCode": "TD6 9BS",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer",
+          "centralPurchasingBody"
+        ],
+        "details": {
+          "url": "http://www.nhsborders.org.uk/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA11162",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "07",
+              "description": "Health"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Court of Session",
+        "id": "GB-FTS-12375",
+        "identifier": {
+          "legalName": "Court of Session"
+        },
+        "address": {
+          "locality": "Edinburgh",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ],
+        "details": {
+          "url": "https://www.scotcourts.gov.uk/the-court-of-session/"
+        }
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-30227",
+      "name": "NHS Borders"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000844805"
+      }
+    ],
+    "language": "en"
+  }
+}

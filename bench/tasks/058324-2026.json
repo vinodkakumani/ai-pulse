@@ -1,0 +1,178 @@
+{
+  "id": "058324-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/058324-2026",
+  "title": "EVCP END TO END OPERATOR - Find a Tender",
+  "text": "Notice identifier: 058324-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-06b9af\n\nPublished 22 June 2026, 9:17am\n\n# EVCP END TO END OPERATOR\n\nDescription\nThe Wheatley Group seeks to appoint a suitably qualified and experienced Concessionaire to operate, maintain, and expand its current electric vehicle charging infrastructure portfolio under a 7-year concession arrangement, with the option to extend for a further 3 years. We require an economic operator to assist us with the future growth of our portfolio identified below and detail more specifically in the tender specification.\nOur 24–36 month identified pipeline of upcoming infrastructure deployments.\nUnidentified growth opportunities and commercial expansions as they arise over the contract term.\n\nBuyer\nThe Wheatley Housing Group Limited\n25 Cochrane Street, Glasgow, UKM82, G1 1HL, United Kingdom\n\nTotal value (estimated)\n£2,500,000 excluding VAT\n\nCommon procurement vocabulary (CPV)\n72267100 - Maintenance of information technology software\n65320000 - Operation of electrical installations\n\nPlace of performance\nUKM\n\n## Lots\nLot 1\nThe Wheatley Group seeks to appoint a suitably qualified and experienced Concessionaire to operate, maintain, and expand its current electric vehicle charging infrastructure portfolio under a 7-year concession arrangement, with the option to extend for a further 3 years. We require an economic operator to assist us with the future growth of our portfolio identified below and detail more specifically in the tender specification.\nOur 24–36 month identified pipeline of upcoming infrastructure deployments.\nUnidentified growth opportunities and commercial expansions as they arise over the contract term.\nValue: £2,500,000 excluding VAT\nContract term (estimated): 7 years\n\nConditions of participation\n- suitability: Public Charge Point Regulations 2023\n\nTender submission deadline\n23 July 2026, 12:00pm\n\nSubmission address\nhttp://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "EVCP END TO END OPERATOR",
+    "buyer": "The Wheatley Housing Group Limited",
+    "amount": 2500000,
+    "currency": "GBP",
+    "deadline": "2026-07-23",
+    "cpv": "72267100"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-06-22",
+  "release": {
+    "ocid": "ocds-h6vhtk-06b9af",
+    "id": "058324-2026",
+    "date": "2026-06-22T09:17:15+01:00",
+    "tag": [
+      "tender"
+    ],
+    "description": "The contract document will be published via the portal shortly after the tender launch. Bidders should ensure their legal and commercial teams are prepared to conduct an expedited review of this document immediately upon its release.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=834989.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:834989)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=834989",
+    "initiationType": "tender",
+    "tender": {
+      "id": "ocds-h6vhtk-06b9af",
+      "legalBasis": {
+        "id": "32014L0023",
+        "scheme": "CELEX"
+      },
+      "title": "EVCP END TO END OPERATOR",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72267100",
+        "description": "Maintenance of information technology software"
+      },
+      "mainProcurementCategory": "services",
+      "description": "The Wheatley Group seeks to appoint a suitably qualified and experienced Concessionaire to operate, maintain, and expand its current electric vehicle charging infrastructure portfolio under a 7-year concession arrangement, with the option to extend for a further 3 years. We require an economic operator to assist us with the future growth of our portfolio identified below and detail more specifically in the tender specification.\nOur 24–36 month identified pipeline of upcoming infrastructure deployments.\nUnidentified growth opportunities and commercial expansions as they arise over the contract term.",
+      "value": {
+        "amount": 2500000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "The Wheatley Group seeks to appoint a suitably qualified and experienced Concessionaire to operate, maintain, and expand its current electric vehicle charging infrastructure portfolio under a 7-year concession arrangement, with the option to extend for a further 3 years. We require an economic operator to assist us with the future growth of our portfolio identified below and detail more specifically in the tender specification.\nOur 24–36 month identified pipeline of upcoming infrastructure deployments.\nUnidentified growth opportunities and commercial expansions as they arise over the contract term.",
+          "value": {
+            "amount": 2500000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 2520
+          },
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "65320000",
+              "description": "Operation of electrical installations"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Central Belt and Dumfries and Galloway"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "Public Charge Point Regulations 2023",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "contractTerms": {
+        "performanceTerms": "Specified in the tender documents & Public Charge Point Regulations 2023"
+      },
+      "tenderPeriod": {
+        "endDate": "2026-07-23T12:00:00+01:00"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ]
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "The Wheatley Housing Group Limited",
+        "id": "GB-FTS-3314",
+        "identifier": {
+          "legalName": "The Wheatley Housing Group Limited"
+        },
+        "address": {
+          "streetAddress": "25 Cochrane Street",
+          "locality": "Glasgow",
+          "region": "UKM82",
+          "postalCode": "G1 1HL",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.wheatley-group.com",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA10306",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "description": "Housing Association"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "06",
+              "description": "Housing and community amenities"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Glasgow Sheriff Court",
+        "id": "GB-FTS-220",
+        "identifier": {
+          "legalName": "Glasgow Sheriff Court"
+        },
+        "address": {
+          "locality": "Glasgow",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-3314",
+      "name": "The Wheatley Housing Group Limited"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000834989"
+      }
+    ],
+    "language": "en"
+  }
+}

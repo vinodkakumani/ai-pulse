@@ -1,0 +1,245 @@
+{
+  "id": "067528-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/067528-2026",
+  "title": "Film Scanner and Digitisation System - Find a Tender",
+  "text": "Notice identifier: 067528-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-06a1ff\n\nPublished 17 July 2026, 9:51am\n\n# Film Scanner and Digitisation System\n\nDescription\nThe National Library of Scotland (‘the Library’) is looking for a suitably qualified, experienced and knowledgeable Supplier to supply, deliver, install, support and maintain a film scanner able to create digital copies of original films in 16mm, standard 8mm, super 8mm and 9.5mm film gauges. We also request an option for 35mm film gauges.\nThe equipment must demonstrate the ability to handle film gently, including where due to age and condition the film is warped, brittle, or where perforations are damaged.\nThe system must be able to handle capture and synchronisation of optical and magnetic sound with film.\nIt is anticipated that one (1) film scanner and supporting software and hardware as required will be purchased following successful award of the contract.\nThe digitisation system will be operated at the Library’s Kelvin Hall premises in Glasgow.\n\nBuyer\nNational Library of Scotland\nGeorge IV Bridge, Edinburgh, UKM, EH1 1EW, United Kingdom\n\nTotal value (estimated)\n£150,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n48329000 - Imaging and archiving system\n92100000 - Motion picture and video services\n\nPlace of performance\nUKM82\n\n## Lots\nLot 1\nThis is an open procurement with 70% weighting on Quality and 30% on Price. The three highest scoring compliant Tenderers (plus any Tenderers scoring within 2 score points of the third highest scoring Tenderer) will be required to host a demonstration visit to allow the Evaluation Panel to assess the proposed solution in operation. All demonstration visits will be required to take place within the UK or Ireland, and should take no longer than 2 hours.\nFindings from the demonstrations will be used to verify the written responses and will form part of the overall Quality score. Scores from written responses may be adjusted accordingly where applicable.\nThe winning Tenderer's solution must be able to be installed and fully operational before 31 March 2027.\nValue: £150,000 excluding VAT\nContract term (estimated): 16 October 2026 to 31 March 2030, 11:59pm\n\nConditions of participation\n- suitability: The relevant selection criteria will be included in the SPD module.\n- technical: The relevant selection criteria will be included in the SPD module.\n\nTender submission deadline\n17 August 2026, 11:00am\n\nSubmission address\nhttps://www.publiccontractsscotland.gov.uk/",
+  "gold": {
+    "title": "Film Scanner and Digitisation System",
+    "buyer": "National Library of Scotland",
+    "amount": 150000,
+    "currency": "GBP",
+    "deadline": "2026-08-17",
+    "cpv": "48329000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-07-17",
+  "release": {
+    "ocid": "ocds-h6vhtk-06a1ff",
+    "id": "067528-2026",
+    "date": "2026-07-17T09:51:44+01:00",
+    "tag": [
+      "tender"
+    ],
+    "description": "NOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=837325.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:837325)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=837325",
+    "initiationType": "tender",
+    "tender": {
+      "id": "2026.27.005",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Film Scanner and Digitisation System",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "48329000",
+        "description": "Imaging and archiving system"
+      },
+      "mainProcurementCategory": "goods",
+      "description": "The National Library of Scotland (‘the Library’) is looking for a suitably qualified, experienced and knowledgeable Supplier to supply, deliver, install, support and maintain a film scanner able to create digital copies of original films in 16mm, standard 8mm, super 8mm and 9.5mm film gauges. We also request an option for 35mm film gauges.\nThe equipment must demonstrate the ability to handle film gently, including where due to age and condition the film is warped, brittle, or where perforations are damaged.\nThe system must be able to handle capture and synchronisation of optical and magnetic sound with film.\nIt is anticipated that one (1) film scanner and supporting software and hardware as required will be purchased following successful award of the contract.\nThe digitisation system will be operated at the Library’s Kelvin Hall premises in Glasgow.",
+      "value": {
+        "amount": 150000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "This is an open procurement with 70% weighting on Quality and 30% on Price. The three highest scoring compliant Tenderers (plus any Tenderers scoring within 2 score points of the third highest scoring Tenderer) will be required to host a demonstration visit to allow the Evaluation Panel to assess the proposed solution in operation. All demonstration visits will be required to take place within the UK or Ireland, and should take no longer than 2 hours.\nFindings from the demonstrations will be used to verify the written responses and will form part of the overall Quality score. Scores from written responses may be adjusted accordingly where applicable.\nThe winning Tenderer's solution must be able to be installed and fully operational before 31 March 2027.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Technical Properties",
+                "type": "quality",
+                "description": "70"
+              },
+              {
+                "name": "Operational Ergonomics and Safety",
+                "type": "quality",
+                "description": "10"
+              },
+              {
+                "name": "Delivery and Installation",
+                "type": "quality",
+                "description": "10"
+              },
+              {
+                "name": "Support and Maintenance",
+                "type": "quality",
+                "description": "5"
+              },
+              {
+                "name": "Fair Work First",
+                "type": "quality",
+                "description": "5"
+              },
+              {
+                "type": "price",
+                "description": "30"
+              }
+            ]
+          },
+          "value": {
+            "amount": 150000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "startDate": "2026-10-16T00:00:00+01:00",
+            "endDate": "2030-03-31T23:59:59+01:00"
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "2x 24 months depending on performance, requirement, and budget availability."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "92100000",
+              "description": "Motion picture and video services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM82"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Glasgow (Kelvin Hall)"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.publiccontractsscotland.gov.uk/",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "The relevant selection criteria will be included in the SPD module.",
+            "appliesTo": [
+              "supplier"
+            ]
+          },
+          {
+            "type": "technical",
+            "description": "The relevant selection criteria will be included in the SPD module.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        }
+      ],
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-08-17T11:00:00+01:00"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 90
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-08-17T12:00:00+01:00"
+      },
+      "bidOpening": {
+        "date": "2026-08-17T12:00:00+01:00",
+        "address": {
+          "streetAddress": "Edinburgh, Scotland"
+        },
+        "description": "Ines Byrne\nRosa Mak\nNeil Brown"
+      },
+      "hasRecurrence": false,
+      "contractTerms": {
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      }
+    },
+    "parties": [
+      {
+        "name": "National Library of Scotland",
+        "id": "GB-FTS-9417",
+        "identifier": {
+          "legalName": "National Library of Scotland"
+        },
+        "address": {
+          "streetAddress": "George IV Bridge",
+          "locality": "Edinburgh",
+          "region": "UKM",
+          "postalCode": "EH1 1EW",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer",
+          "centralPurchasingBody"
+        ],
+        "details": {
+          "url": "http://www.nls.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA11622",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "08",
+              "description": "Recreation, culture and religion"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Edinburgh Sheriff Court",
+        "id": "GB-FTS-1033",
+        "identifier": {
+          "legalName": "Edinburgh Sheriff Court"
+        },
+        "address": {
+          "locality": "Edinburgh",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-9417",
+      "name": "National Library of Scotland"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000832737"
+      }
+    ],
+    "language": "en"
+  }
+}
