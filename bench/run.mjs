@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 
 import { generateStructured } from '../src/core/gateway/index.js';
 import { TENDER_SCHEMA, TENDER_SYSTEM, tenderSemantics, buildTenderPrompt, DEFAULT_PROFILE } from '../src/core/tender/index.js';
 import { scoreTask, summarise, toMarkdown } from './score.js';
+import { releaseToText } from './ocds-text.js';
 
 const argv = (k, d) => (process.argv.includes(`--${k}`) ? process.argv[process.argv.indexOf(`--${k}`) + 1] : d);
 const models = argv('models', 'gemini-3.8-flash,gemini-3.5-flash-lite').split(',');
@@ -26,7 +27,8 @@ async function runOne(model, task) {
   try {
     const r = await generateStructured({
       fetch, model, apiKey: keyFor(model), system: TENDER_SYSTEM,
-      prompt: buildTenderPrompt({ ...task, profile: DEFAULT_PROFILE, today }),
+      // Re-render from the stored release so renderer fixes apply without re-collecting.
+      prompt: buildTenderPrompt({ ...task, text: task.release ? releaseToText(task.release) : task.text, profile: DEFAULT_PROFILE, today }),
       schema: TENDER_SCHEMA, semantic: (d) => tenderSemantics(d, { today }),
       signal: AbortSignal.timeout(90_000),
     });

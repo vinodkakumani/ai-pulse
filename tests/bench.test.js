@@ -45,7 +45,7 @@ test('releaseToText renders a readable notice with UK money/dates and distractor
     buyer: { name: 'Cabinet Office' },
     parties: [{ name: 'Cabinet Office', roles: ['buyer'], address: { locality: 'London', postalCode: 'SW1A 2AS', countryName: 'United Kingdom' } }],
     tender: {
-      title: 'Data platform', description: 'Build it.', value: { amount: 1200000, currency: 'GBP' },
+      title: 'Data platform', description: 'Build it. D&amp;B score needed.', lots: [{ id: '1', contractPeriod: { durationInDays: 1080 } }], value: { amount: 1200000, currency: 'GBP' },
       classification: { id: '72000000', description: 'IT services' },
       tenderPeriod: { endDate: '2027-01-30T12:00:00+00:00' }, contractPeriod: { startDate: '2027-04-01T00:00:00+01:00', endDate: '2030-03-31T23:59:59+01:00' },
       selectionCriteria: { criteria: [{ type: 'economic', description: 'Turnover of £2m' }] },
@@ -53,7 +53,9 @@ test('releaseToText renders a readable notice with UK money/dates and distractor
   });
   assert.match(t, /£1,200,000 excluding VAT/);
   assert.match(t, /Tender submission deadline\n30 January 2027, 12:00pm/);
-  assert.match(t, /Contract dates \(estimated\)\n1 April 2027 to 31 March 2030/);
+  assert.match(t, /Contract term \(estimated\)\n1 April 2027 to 31 March 2030/);
+  assert.match(t, /## Lots\nLot 1\nContract term \(estimated\): 3 years/);
+  assert.match(t, /D&B score/);
   assert.match(t, /- economic: Turnover of £2m/);
   assert.match(t, /Cabinet Office\nLondon, SW1A 2AS, United Kingdom/);
 });

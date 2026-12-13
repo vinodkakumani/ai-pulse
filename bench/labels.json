@@ -1,0 +1,78 @@
+{
+  "103079-2026": {
+    "verdict": "consider",
+    "why": "£1.25m SaaS CRM/MIS: in range and in our build/host lane, but the buyer wants an existing SaaS product, which we'd need to partner for."
+  },
+  "105838-2026": {
+    "verdict": "bid",
+    "why": "Retail data management, analytics and automation is our data-platform core. 2-year term, no hard pass/fail barriers listed."
+  },
+  "106518-2026": {
+    "verdict": "skip",
+    "why": "Off-the-shelf leisure management product, PCI DSS required (not held), and closes 18 Dec, 5 days out."
+  },
+  "106733-2026": {
+    "verdict": "skip",
+    "why": "Mobile voice and data network services, £50m: telecoms, not IT services, and 12× our biggest contract."
+  },
+  "109031-2026": {
+    "verdict": "skip",
+    "why": "Packaged timetabling platform (a product we don't have), closes 18 Dec, 5 days out."
+  },
+  "111530-2026": {
+    "verdict": "skip",
+    "why": "Data-centre power, cooling, fire and BMS maintenance is facilities/M&E work, not IT services."
+  },
+  "114851-2026": {
+    "verdict": "skip",
+    "why": "Hard fail: turnover must be at least £15m (ours is £4m); £88m contract."
+  },
+  "116251-2026": {
+    "verdict": "consider",
+    "why": "£100k events management system: small and in our software lane, but the buyer probably wants a packaged product; financial check only."
+  },
+  "116914-2026": {
+    "verdict": "consider",
+    "why": "Hosted HR software with migration/integration: implementation fits us, but the core is a product we'd have to partner for."
+  },
+  "108678-2026": {
+    "verdict": "skip",
+    "why": "Place marketing and promotion, not IT."
+  },
+  "110343-2026": {
+    "verdict": "skip",
+    "why": "Destination marketing and convention bureau, not IT."
+  },
+  "116721-2026": {
+    "verdict": "skip",
+    "why": "Psychological first aid and counselling: clinical/care service."
+  },
+  "117010-2026": {
+    "verdict": "skip",
+    "why": "Clinical telemedicine services (excluded: clinical)."
+  },
+  "117195-2026": {
+    "verdict": "skip",
+    "why": "Hands-on mobile phone repair training: not our service."
+  },
+  "117275-2026": {
+    "verdict": "skip",
+    "why": "Cladding and fire-stopping construction works (excluded: construction)."
+  },
+  "117375-2026": {
+    "verdict": "skip",
+    "why": "GP primary care services (excluded: clinical)."
+  },
+  "117384-2026": {
+    "verdict": "skip",
+    "why": "Insurance cover, not IT."
+  },
+  "117434-2026": {
+    "verdict": "skip",
+    "why": "Technical accounting advice, not IT."
+  },
+  "117656-2026": {
+    "verdict": "skip",
+    "why": "Gas heating installation, Gas Safe required (excluded: construction/trades)."
+  }
+}

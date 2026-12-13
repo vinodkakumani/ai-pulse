@@ -13,6 +13,14 @@ const when = (iso) => {
   return /T00:00:00/.test(iso) ? date : `${date}, ${time}`;
 };
 const addr = (a = {}) => [a.streetAddress, a.locality, a.region, a.postalCode, a.countryName].filter(Boolean).join(', ');
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const decode = (s) => s.replace(/&(#\d+|\w+);/g, (m, e) => (e[0] === '#' ? String.fromCodePoint(+e.slice(1)) : ENT[e] ?? m));
+const period = (p) => {
+  if (!p) return null;
+  if (p.startDate) return `${when(p.startDate)} to ${when(p.endDate) ?? 'not stated'}`;
+  if (p.durationInDays) return p.durationInDays % 360 === 0 ? `${p.durationInDays / 360} years` : `${p.durationInDays} days`;
+  return null;
+};
 const line = (label, v) => (v == null || v === '' ? null : `${label}\n${v}`);
 
 export function releaseToText(r) {
@@ -21,12 +29,12 @@ export function releaseToText(r) {
   const cpvs = [t.classification, ...(t.additionalClassifications ?? []), ...(t.items ?? []).flatMap((i) => [i.classification, ...(i.additionalClassifications ?? [])])]
     .filter((c) => c?.id).map((c) => `${c.id}${c.description ? ` - ${c.description}` : ''}`);
   const places = [...new Set((t.items ?? []).flatMap((i) => (i.deliveryAddresses ?? []).map((a) => a.region ?? addr(a))).filter(Boolean))];
-  const criteria = (t.selectionCriteria?.criteria ?? []).map((c) => `- ${[c.type, c.description].filter(Boolean).join(': ')}`);
+  const criteria = (t.selectionCriteria?.criteria ?? []).filter((c) => c.description?.trim() && c.description.trim() !== '-').map((c) => `- ${[c.type, c.description].filter(Boolean).join(': ')}`);
   const lots = (t.lots ?? []).map((l, i) => [
     `Lot ${l.id ?? i + 1}${l.title ? `. ${l.title}` : ''}`,
     l.description,
     money(l.value) && `Value: ${money(l.value)}${l.value?.amountGross ? '' : ' excluding VAT'}`,
-    l.contractPeriod?.startDate && `Contract dates (estimated): ${when(l.contractPeriod.startDate)} to ${when(l.contractPeriod.endDate) ?? 'not stated'}`,
+    period(l.contractPeriod) && `Contract term (estimated): ${period(l.contractPeriod)}`,
   ].filter(Boolean).join('\n'));
 
   return [
@@ -41,10 +49,10 @@ export function releaseToText(r) {
     line('Common procurement vocabulary (CPV)', cpvs.join('\n')),
     line('Place of performance', places.join('; ')),
     lots.length ? `## Lots\n${lots.join('\n\n')}` : null,
-    line('Contract dates (estimated)', t.contractPeriod?.startDate && `${when(t.contractPeriod.startDate)} to ${when(t.contractPeriod.endDate) ?? 'not stated'}`),
+    line('Contract term (estimated)', period(t.contractPeriod)),
     line('Conditions of participation', criteria.join('\n') || null),
     line('Tender submission deadline', when(t.tenderPeriod?.endDate)),
     line('Submission address', t.submissionMethodDetails ?? t.submissionTerms?.description ?? null),
     line('Enquiry deadline', when(t.enquiryPeriod?.endDate)),
-  ].filter(Boolean).join('\n\n');
+  ].filter(Boolean).join('\n\n').replace(/&(#\d+|\w+);/g, (m) => decode(m));
 }
