@@ -15,6 +15,8 @@ function extractPage() {
   return { url: location.href, title: document.title, text };
 }
 
+const REOPEN = "Tender Scout can't read this tab. Chrome only lets it read the tab you opened it on, and that access ends when the page changes. Close this panel, then click the Tender Scout icon while the notice is open and press Analyse again.";
+
 async function readActiveTab() {
   // ?tab=<id> pins a tab when the panel is opened as a page (tests and the demo recorder).
   const pinned = Number(new URLSearchParams(location.search).get('tab'));
@@ -28,11 +30,11 @@ async function readActiveTab() {
     // Without the "tabs" permission we can't see this tab's URL, so ask once for https pages in general;
     // the Analyse click is the user gesture Chrome needs for the prompt.
     const granted = await chrome.permissions.request({ origins: ['https://*/*'] });
-    if (!granted) throw new Error('Tender Scout needs permission to read this page. Click the Tender Scout toolbar icon while the notice is open, then Analyse.');
+    if (!granted) throw new Error(REOPEN);
     try {
       return await run();
     } catch {
-      throw new Error('This page can\'t be read (it may be a Chrome or PDF page). Open the notice web page and click Analyse.');
+      throw new Error(`${REOPEN} If it still fails, this page can't be read (Chrome pages and PDFs can't): open the notice's web page instead.`);
     }
   }
 }
