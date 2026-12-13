@@ -1,11 +1,12 @@
 // Builds the baseline task set from live Find a Tender notices (run where the site is reachable,
-// e.g. your Mac; the cloud sandbox is blocked). Gold fields come from the notice's own OCDS data,
-// so they are the buyer's published values, not model output. Verdict labels are added by hand
+// e.g. your Mac; the cloud sandbox is blocked). The notice HTML pages refuse scripted clients (403),
+// so the input text is rendered from the notice's OCDS release (bench/ocds-text.js), which is what
+// those pages are generated from. Gold fields are taken from the same release's structured fields. Verdict labels are added by hand
 // afterwards (bench/labels.json), against the default bidder profile.
 //
 //   node bench/collect.mjs [--it 14] [--other 6] [--days 10]
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { htmlToText } from './html-text.js';
+import { releaseToText } from './ocds-text.js';
 
 const arg = (k, d) => (process.argv.includes(`--${k}`) ? +process.argv[process.argv.indexOf(`--${k}`) + 1] : d);
 const WANT_IT = arg('it', 14), WANT_OTHER = arg('other', 6), DAYS = arg('days', 10);
@@ -52,13 +53,16 @@ const spread = (arr, n) => {
   for (const r of arr) if (out.length < n && !seenBuyer.has(r.buyer?.name)) { seenBuyer.add(r.buyer?.name); out.push(r); }
   return out;
 };
-const chosen = [...spread(it, WANT_IT), ...spread(other, WANT_OTHER)];
+// Total value: the tender's own, else a single lot's. Multi-lot notices without a total stay null (unscored).
+const total = (t) => (t.value?.amount != null ? t.value : t.lots?.length === 1 && t.lots[0].value?.amount != null ? t.lots[0].value : null);
+// Prefer notices that state a value, so the value/currency fields get scored on most tasks.
+const byValue = (a, b) => (total(b.tender) ? 1 : 0) - (total(a.tender) ? 1 : 0);
+const chosen = [...spread(it.sort(byValue), WANT_IT), ...spread(other.sort(byValue), WANT_OTHER)];
 mkdirSync(new URL('./tasks/', import.meta.url), { recursive: true });
 
 for (const r of chosen) {
   const url = `${BASE}/Notice/${r.id}`;
-  const html = await get(url, 'text');
-  const text = htmlToText(html);
+  const text = releaseToText(r);
   const t = r.tender;
   const task = {
     id: r.id,
@@ -68,15 +72,15 @@ for (const r of chosen) {
     gold: {
       title: t.title,
       buyer: r.buyer?.name ?? null,
-      amount: t.value?.amount ?? t.value?.amountGross ?? null,
-      currency: t.value?.currency ?? null,
+      amount: total(t)?.amount ?? null,
+      currency: total(t)?.currency ?? null,
       deadline: londonDate(t.tenderPeriod?.endDate),
       cpv: t.classification?.id ?? null,
     },
     group: IT_CPV.test(t.classification?.id ?? '') ? 'it' : 'other',
+    release: r, // kept for audit and re-rendering
   };
   writeFileSync(new URL(`./tasks/${r.id}.json`, import.meta.url), JSON.stringify(task, null, 2));
   console.log(`${r.id}  ${task.group.padEnd(5)}  ${t.classification?.id}  ${t.title.slice(0, 70)}  (${text.length} chars)`);
-  await sleep(400);
 }
 console.log(`\n${chosen.length} tasks written to bench/tasks/. Next: label verdicts in bench/labels.json, then run bench/run.mjs.`);
