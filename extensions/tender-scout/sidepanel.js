@@ -23,13 +23,17 @@ async function readActiveTab() {
   const run = () => chrome.scripting.executeScript({ target: { tabId: tab.id }, func: extractPage }).then(([r]) => r.result);
   try {
     return await run();
-  } catch (e) {
-    // activeTab lapses after navigation; ask for this site once (the click is the user gesture).
-    const url = tab.url ?? (await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => location.href }).catch(() => [{}]))[0]?.result;
-    if (!url?.startsWith('https://')) throw new Error('Open a tender notice (an https page) first, then click Analyse.');
-    const origin = `${new URL(url).origin}/*`;
-    if (!(await chrome.permissions.request({ origins: [origin] }))) throw new Error('Permission to read this page was declined.');
-    return run();
+  } catch {
+    // Not a built-in tender site and activeTab has lapsed (e.g. the panel was opened on another tab).
+    // Without the "tabs" permission we can't see this tab's URL, so ask once for https pages in general;
+    // the Analyse click is the user gesture Chrome needs for the prompt.
+    const granted = await chrome.permissions.request({ origins: ['https://*/*'] });
+    if (!granted) throw new Error('Tender Scout needs permission to read this page. Click the Tender Scout toolbar icon while the notice is open, then Analyse.');
+    try {
+      return await run();
+    } catch {
+      throw new Error('This page can\'t be read (it may be a Chrome or PDF page). Open the notice web page and click Analyse.');
+    }
   }
 }
 
