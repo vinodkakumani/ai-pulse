@@ -44,8 +44,8 @@ export const TENDER_SCHEMA = {
       additionalProperties: false,
       required: ['score', 'verdict', 'confidence', 'rationale', 'risks'],
       properties: {
-        score: { type: 'integer', minimum: 0, maximum: 100, description: 'fit with the bidder profile, 0-100' },
-        confidence: { type: 'string', enum: ['high', 'medium', 'low'], description: 'how much of what decides the bid is visible on this page' },
+        score: { type: 'integer', minimum: 0, maximum: 100, description: 'fit with the bidder profile, 0-100. HARD CAP: if requirements_source is not "listed_on_page" or value.amount is null, a "bid" scores at most 75' },
+        confidence: { type: 'string', enum: ['high', 'medium', 'low'], description: '"high" ONLY if requirements_source is "listed_on_page" AND value.amount is set; otherwise medium or low' },
         verdict: { type: 'string', enum: ['bid', 'consider', 'skip'] },
         rationale: { type: 'string', maxLength: 400, description: 'why, citing the profile and the notice, under 400 chars' },
         risks: { type: 'array', maxItems: 5, items: { type: 'string', maxLength: 160 }, description: 'max 5 short risks or blockers' },
@@ -78,7 +78,7 @@ Rules:
 - amount: the total contract value as a plain number in the notice's own currency. Prefer the value excluding VAT. If a range is given, use the upper bound with basis "range_upper".
 - deadline: the date tenders/responses must be submitted by (not the contract start date), as YYYY-MM-DD.
 - eligibility: only pass/fail requirements actually written on this page. If the page says they are in the tender documents (SPD, PSQ, ITT), leave eligibility empty and set requirements_source "in_documents".
-- confidence: "high" only when the pass/fail requirements and the value are both on the page; otherwise "medium" or "low", and keep a "bid" score at 75 or below. Name what must be checked in risks.
+- HARD RULE (replies that break it are rejected): unless the pass/fail requirements are listed on the page AND the value is stated, confidence must be "medium" or "low" and a "bid" must score 75 or less. Decide the score after you have filled value and requirements_source. Name what must be checked in risks.
 - Score fit only against the bidder profile. Be decisive: "bid" (60-100), "consider" (35-80), "skip" (0-50). Name concrete blockers in risks.
 - If the page is not a procurement notice, set is_tender=false, verdict "skip", and keep other fields null/empty where unknown.`;
 
