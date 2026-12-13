@@ -68,7 +68,13 @@ const retryFinal = judge(streams.retry, streams.retry.attempts.at(-1));
 const modelName = (id) => ({ 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'gemini-3.8-flash': 'Gemini 3.8 Flash', 'claude-haiku-5-5': 'Claude Haiku 5.5' })[id] ?? id;
 const sec = (ms) => (ms / 1000).toFixed(1).replace(/\.0$/, '');
 const say = (n) => String(n);
-const ruleSay = (e) => e.replace(/^\$\.?[\w.[\]]*:\s*/, '').replace(/\s*\(.*\)$/, '');
+// Validator messages in plain words, e.g. "$.title: longer than 200 chars (247)".
+function ruleSay(e) {
+  const m = /^\$\.([\w.[\]]+): longer than (\d+) chars \((\d+)\)/.exec(e);
+  if (m) return `the ${m[1].replace(/^fit\./, '')} was ${m[3]} characters, over the schema's ${m[2]}-character limit`;
+  return e.replace(/^\$\.?[\w.[\]]*:\s*/, '').replace(/\s*\(.*\)$/, '');
+}
+const wireNote = (e) => (/longer than|shorter than|at most|at least|pattern/.test(e) ? ' Length limits are checked by Tender Scout itself, not by the API.' : '');
 
 // Narration, one line per segment; numbers come from the recorded replies and the results file.
 const best = results?.summary ? [...results.summary].sort((a, b) => (b.verdictBalanced ?? 0) - (a.verdictBalanced ?? 0)) : [];
@@ -76,8 +82,8 @@ const LINES = {
   title: 'Public bodies in the UK publish thousands of tenders every month. Reading each one to decide whether to bid takes hours. Tender Scout makes that call in seconds, right in Chrome.',
   how: 'It reads the notice you have open, and sends it to Gemini with your company profile and a JSON schema. The reply streams back, is checked against the schema and a set of business rules, and if anything fails, it goes back to the model once, with the exact errors.',
   live: `Here is a real notice from Find a Tender. I open Tender Scout and click Analyse. The answer streams in, field by field.`,
-  verdict: `${liveFinal.verdict === 'bid' ? 'Bid' : liveFinal.verdict === 'skip' ? 'Skip' : 'Consider'}, with a score of ${say(liveFinal.score)} and ${liveFinal.confidence} confidence. The value is not published, so the score is capped and confidence drops. The reply passed the schema on the first try, in ${sec(streams.live.latencyMs ?? 1600)} seconds, for a fraction of a cent.`,
-  retry: `Models do not always get it right. On this notice, the first reply broke a rule: ${ruleSay(retryFirst.errors[0])}. Tender Scout caught it, sent the error back once, and the second reply passed.`,
+  verdict: `${liveFinal.verdict === 'bid' ? 'Bid' : liveFinal.verdict === 'skip' ? 'Skip' : 'Consider'}, with a score of ${say(liveFinal.score)} and ${liveFinal.confidence} confidence. The value isn't published and the requirements are in the tender documents, so it won't claim high confidence. The reply passed every check on the first try, in ${sec(streams.live.latencyMs ?? 1600)} seconds, for a fraction of a cent.`,
+  retry: `Models don't always get it right. On this notice, the first reply broke the schema: ${ruleSay(retryFirst.errors[0])}.${wireNote(retryFirst.errors[0])} It sent the error back once, and the second reply passed.`,
   log: 'The validation log shows both attempts, and the raw JSON is one click away.',
   ...(results && { results: `On ${results.tasks} real tenders, ${best.map((s) => `${modelName(s.model)} returned valid JSON ${s.validRate} percent of the time`).join(', and ')}. ${best[0] ? `${modelName(best[0].model)} picked the right verdict most often, at ${best[0].verdictBalanced} percent balanced accuracy.` : ''}` }),
   settings: 'You bring your own key. It stays in your browser, and goes only to the model provider you pick: Gemini Flash, Flash-Lite, or Claude Haiku. Your company profile decides what counts as a good fit.',
@@ -304,7 +310,7 @@ await hold(3000);
 seg('verdict');
 await moveTo(frame.locator('#verdict'), { dx: 0.3 });
 await glow(frame.locator('#verdict'));
-await caption('The verdict', `${liveFinal.verdict?.[0].toUpperCase()}${liveFinal.verdict?.slice(1)} · ${liveFinal.score} · ${liveFinal.confidence} confidence`, 'Hidden value or requirements lower the score and the confidence, not the verdict.');
+await caption('The verdict', `${liveFinal.verdict?.[0].toUpperCase()}${liveFinal.verdict?.slice(1)} · ${liveFinal.score} · ${liveFinal.confidence} confidence`, 'No published value, requirements in the documents: so not high confidence. Those lower the score and confidence, not the verdict.');
 await sleep(2600);
 await glow(frame.locator('#verdict'), false);
 await moveTo(frame.locator('#status'), { dx: 0.4 });
@@ -324,7 +330,7 @@ await click(frame.locator('#analyse'));
 await frame.locator('#badge:text-matches("retrying")').waitFor({ timeout: 60_000 });
 await moveTo(frame.locator('#status'), { dx: 0.4 });
 await glow(frame.locator('#status'));
-await caption('Attempt 1 failed', 'Sent back with the error', ruleSay(retryFirst.errors[0]));
+await caption('Attempt 1 failed', 'Sent back with the error', retryFirst.errors[0]);
 await waitDone(frame);
 await caption('Attempt 2', 'Valid · fixed on retry', `${retryFinal.errors.length ? 'Still invalid' : 'Passed schema and business rules'}.`);
 await hold(3500);
