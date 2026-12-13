@@ -4,12 +4,16 @@
 // those pages are generated from. Gold fields are taken from the same release's structured fields. Verdict labels are added by hand
 // afterwards (bench/labels.json), against the default bidder profile.
 //
-//   node bench/collect.mjs [--it 14] [--other 6] [--days 60]
-import { writeFileSync, mkdirSync } from 'node:fs';
+//   node bench/collect.mjs [--it 14] [--other 6] [--days 60] [--from-day 0] [--closed]
+// --closed also takes notices whose deadline has passed; each task then carries asOf = its
+// publication date, and the benchmark judges it as of that day. New tasks never repeat an id or
+// a buyer already in bench/tasks, so you can top the set up in several passes.
+import { writeFileSync, mkdirSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { releaseToText } from './ocds-text.js';
 
 const arg = (k, d) => (process.argv.includes(`--${k}`) ? +process.argv[process.argv.indexOf(`--${k}`) + 1] : d);
-const WANT_IT = arg('it', 14), WANT_OTHER = arg('other', 6), DAYS = arg('days', 60);
+const WANT_IT = arg('it', 14), WANT_OTHER = arg('other', 6), DAYS = arg('days', 60), FROM_DAY = arg('from-day', 0);
+const CLOSED = process.argv.includes('--closed');
 const BASE = 'https://www.find-tender.service.gov.uk';
 const UA = { 'user-agent': 'TenderScout-bench/0.1 (research; low volume)' };
 const IT_CPV = /^(72|48|302|324|50312|64212)/; // IT services, software, computer kit, networks, IT maintenance, mobile telecoms
@@ -31,27 +35,30 @@ const londonDate = (iso) => (iso ? iso.slice(0, 10) : null); // FTS timestamps c
 const now = Date.now();
 const it = [], other = [];
 const seen = new Set();
-// The API caps a response at ~50 releases and returns no cursor, so walk back one day at a time.
+const taskDir = new URL('./tasks/', import.meta.url);
+const existing = existsSync(taskDir) ? readdirSync(taskDir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, taskDir), 'utf8'))) : [];
+const haveBuyers = new Set(existing.map((t) => t.gold.buyer));
+for (const t of existing) seen.add(t.id);
+// The API caps a response at 50 releases and returns no cursor; one-day windows stay well under it.
 const iso = (ms) => new Date(ms).toISOString().slice(0, 19);
-for (let day = 0; day < DAYS && (it.length < WANT_IT * 2 || other.length < WANT_OTHER * 2); day++) {
-  for (let h = 0; h < 24; h += 6) { // 6-hour windows keep each response under the cap
-    const to = now - day * 86400_000 - h * 3600_000;
-    const q = new URLSearchParams({ stages: 'tender', limit: '100', updatedFrom: iso(to - 6 * 3600_000), updatedTo: iso(to) });
-    const pkg = await get(`${BASE}/api/1.0/ocdsReleasePackages?${q}`);
-    if ((pkg.releases ?? []).length >= 50) console.warn(`warning: ${pkg.releases.length} releases in one 6h window; some may be missed`);
-    for (const r of pkg.releases ?? []) {
-      if (seen.has(r.id)) continue;
-      seen.add(r.id);
-      const t = r.tender ?? {};
-      const end = t.tenderPeriod?.endDate;
-      if (!end || Date.parse(end) < now + 3 * 86400_000) continue; // still open, so verdicts are meaningful
-      if (!r.tag?.includes('tender')) continue; // original contract notices, not updates
-      (isIT(t) ? it : other).push(r);
-    }
-    await sleep(300);
+for (let day = FROM_DAY; day < DAYS && (it.length < WANT_IT * 3 || other.length < WANT_OTHER * 2); day++) {
+  const to = now - day * 86400_000;
+  const q = new URLSearchParams({ stages: 'tender', limit: '100', updatedFrom: iso(to - 86400_000), updatedTo: iso(to) });
+  const pkg = await get(`${BASE}/api/1.0/ocdsReleasePackages?${q}`);
+  if ((pkg.releases ?? []).length >= 50) console.warn(`warning: ${pkg.releases.length} releases on day -${day}; some may be missed`);
+  for (const r of pkg.releases ?? []) {
+    if (seen.has(r.id)) continue;
+    seen.add(r.id);
+    const t = r.tender ?? {};
+    const end = t.tenderPeriod?.endDate;
+    if (!end || !r.tag?.includes('tender')) continue; // original contract notices with a deadline
+    if (!CLOSED && Date.parse(end) < now + 3 * 86400_000) continue; // open only, unless --closed
+    if (haveBuyers.has(r.buyer?.name)) continue;
+    (isIT(t) ? it : other).push(r);
   }
+  await sleep(600); // stay well clear of the 429 limit
 }
-console.log(`scanned ${seen.size} releases: ${it.length} open IT, ${other.length} open other`);
+console.log(`scanned ${seen.size - existing.length} releases: ${it.length} candidate IT, ${other.length} candidate other`);
 
 // The repo is public: drop personal contact details (names, emails, phones) before saving anything.
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
@@ -75,10 +82,12 @@ const spread = (arr, n) => {
 };
 // Total value: the tender's own, else a single lot's. Multi-lot notices without a total stay null (unscored).
 const total = (t) => (t.value?.amount != null ? t.value : t.lots?.length === 1 && t.lots[0].value?.amount != null ? t.lots[0].value : null);
-// Prefer notices that state a value, so the value/currency fields get scored on most tasks.
-const byValue = (a, b) => (total(b.tender) ? 1 : 0) - (total(a.tender) ? 1 : 0);
-const chosen = [...spread(it.sort(byValue), WANT_IT), ...spread(other.sort(byValue), WANT_OTHER)].map(scrub);
-mkdirSync(new URL('./tasks/', import.meta.url), { recursive: true });
+// Rank: a stated value in a typical SME range first (gives the verdict real bid/consider cases),
+// then any stated value (so value/currency get scored), then the rest.
+const rank = (r) => { const v = total(r.tender); return v && v.currency === 'GBP' && v.amount >= 20_000 && v.amount <= 3_000_000 ? 0 : v ? 1 : 2; };
+const byRank = (a, b) => rank(a) - rank(b);
+const chosen = [...spread(it.sort(byRank), WANT_IT), ...spread(other.sort(byRank), WANT_OTHER)].map(scrub);
+mkdirSync(taskDir, { recursive: true });
 
 for (const r of chosen) {
   const url = `${BASE}/Notice/${r.id}`;
@@ -98,7 +107,9 @@ for (const r of chosen) {
       cpv: t.classification?.id ?? null,
     },
     group: isIT(t) ? 'it' : 'other',
-    collectedAt: new Date(now).toISOString().slice(0, 10), // the benchmark's "today": keeps deadline rules reproducible
+    collectedAt: new Date(now).toISOString().slice(0, 10),
+    // The benchmark's "today" for this task: collection day for open notices, publication day for closed ones.
+    asOf: Date.parse(t.tenderPeriod.endDate) < now ? londonDate(r.date) : new Date(now).toISOString().slice(0, 10),
     release: r, // kept for audit and re-rendering
   };
   writeFileSync(new URL(`./tasks/${r.id}.json`, import.meta.url), JSON.stringify(task, null, 2));

@@ -15,8 +15,10 @@ const concurrency = +argv('concurrency', 3);
 const repeat = +argv('repeat', 1);
 const dir = new URL('./tasks/', import.meta.url);
 const tasks = readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
-// "today" defaults to the collection date, so deadline-dependent verdicts mean the same on every rerun.
-const today = argv('today', tasks.map((t) => t.collectedAt).filter(Boolean).sort()[0] ?? new Date().toISOString().slice(0, 10));
+// Each task is judged as of its own date (asOf, else collectedAt), so deadline rules mean the same on every rerun.
+const todayOverride = argv('today', null);
+const asOf = (t) => todayOverride ?? t.asOf ?? t.collectedAt ?? new Date().toISOString().slice(0, 10);
+const today = todayOverride ?? 'per task (asOf)';
 const labelsPath = new URL('./labels.json', import.meta.url);
 const labels = existsSync(labelsPath) ? JSON.parse(readFileSync(labelsPath, 'utf8')) : {};
 const keyFor = (m) => (m.startsWith('claude-') ? process.env.ANTHROPIC_API_KEY : process.env.GEMINI_API_KEY);
@@ -24,6 +26,7 @@ for (const m of models) if (!keyFor(m)) throw new Error(`Missing API key env var
 if (!tasks.length) throw new Error('No tasks in bench/tasks. Run bench/collect.mjs first.');
 
 async function runOne(model, task) {
+  const today = asOf(task);
   try {
     const r = await generateStructured({
       fetch, model, apiKey: keyFor(model), system: TENDER_SYSTEM,
