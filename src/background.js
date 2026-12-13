@@ -1,9 +1,9 @@
 import { buildDigest } from './core/pipeline.js';
 import { fetchHostedDigest } from './core/hosted.js';
 import { DEFAULTS, DIGEST_SCHEMA, HOSTED_DIGEST_URL } from './core/config.js';
-import { HOSTED_POLL_MINUTES, nextRunAt, retryDelayMinutes, isStale } from './core/schedule.js';
+import { nextHostedCheckAt, nextRunAt, retryDelayMinutes, isStale } from './core/schedule.js';
 
-const TICK = 'tick'; // hosted: periodic poll; local: one-shot at the next run hour, re-armed on fire
+const TICK = 'tick'; // one-shot, re-armed on fire. hosted: just after the next server build; local: next run hour
 const RETRY = 'retry'; // backoff after a failed refresh
 const LEGACY_ALARMS = ['daily-digest'];
 let inFlight = null; // collapse concurrent refreshes (alarm + popup click) into one run
@@ -19,8 +19,8 @@ async function schedule() {
   const { mode, runHour } = await getSettings();
   await Promise.all([TICK, ...LEGACY_ALARMS].map((n) => chrome.alarms.clear(n)));
   // Chrome fires a missed alarm once when the computer wakes, so a closed laptop still catches up.
-  if (mode === 'hosted') await chrome.alarms.create(TICK, { delayInMinutes: HOSTED_POLL_MINUTES, periodInMinutes: HOSTED_POLL_MINUTES });
-  else await chrome.alarms.create(TICK, { when: nextRunAt(runHour) });
+  const when = mode === 'hosted' ? nextHostedCheckAt(Date.now(), Math.random() * 10 * 60_000) : nextRunAt(runHour);
+  await chrome.alarms.create(TICK, { when });
 }
 
 async function setBadge(text, color) {
@@ -85,7 +85,7 @@ chrome.runtime.onStartup.addListener(async () => {
 
 chrome.alarms.onAlarm.addListener(async (a) => {
   if (a.name === TICK) {
-    if ((await getSettings()).mode !== 'hosted') await schedule(); // re-arm tomorrow's one-shot first
+    await schedule(); // re-arm the next one-shot first
     refresh('alarm');
   } else if (a.name === RETRY) {
     refresh('retry');

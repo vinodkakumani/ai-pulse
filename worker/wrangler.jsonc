@@ -4,13 +4,14 @@
   "name": "ai-pulse",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  // Hourly at :05 UTC. One Gemini call per tab per run.
-  "triggers": { "crons": ["5 * * * *"] },
+  // Twice a day: 00:30 and 12:30 UTC = 06:00 and 18:00 IST. One Gemini call per tab per run.
+  // Keep in sync with BUILD_TIMES_UTC in src/core/schedule.js (tests/server.test.js checks).
+  "triggers": { "crons": ["30 0,12 * * *"] },
   "kv_namespaces": [
     // Created with `npx wrangler kv namespace create DIGEST`. Not a secret: it only works with this account.
     { "binding": "DIGEST", "id": "e81e89c99464484da11c05b493b7ae44" }
   ],
-  // One call an hour can afford the stronger model. Override per deploy if you like.
+  // Four calls a day can afford the stronger model. Override per deploy if you like.
   "vars": { "GEMINI_MODEL": "gemini-3.8-flash" },
   // Secrets (never in this file): GEMINI_API_KEY, and optionally ADMIN_TOKEN for POST /run.
   "observability": { "enabled": true }

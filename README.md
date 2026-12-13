@@ -18,20 +18,20 @@ AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the Ope
 3. Click **Load unpacked** and select the unzipped folder.
 4. Pin AI Pulse to your toolbar and click it.
 
-Once the shared digest server is live, there's nothing to set up: the extension downloads a digest that's ranked and summarised by Gemini every hour. Until then, or if you'd rather run everything in your own browser, open **Settings** and paste a free Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Without a key, local mode still gives you a top 5 ranked by votes and freshness, but no summaries.
+Once the shared digest server is live, there's nothing to set up: the extension downloads a digest that's ranked and summarised by Gemini twice a day (6 AM and 6 PM IST). Until then, or if you'd rather run everything in your own browser, open **Settings** and paste a free Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Without a key, local mode still gives you a top 5 ranked by votes and freshness, but no summaries.
 
 ## Architecture
 
 ```
             ┌──────────── Cloudflare Worker (worker/) ────────────┐
- cron :05 ─►│ src/core pipeline ─► KV digest:latest (+90d history) │──► GET /digest.json (ETag, CORS)
+ 00:30/12:30 UTC ─►│ src/core pipeline ─► KV digest:latest (+90d history) │──► GET /digest.json (ETag, CORS)
             └──────────────────────────────────────────────────────┘                │
                                                                                      ▼
- extension, hosted mode (default): poll hourly + on popup open, If-None-Match ─► 200 JSON | 304
+ extension, hosted mode (default): check after each build + on popup open, If-None-Match ─► 200 JSON | 304
  extension, local mode: the same src/core pipeline in the service worker, with your own key
 ```
 
-One build an hour serves every user, so nobody needs a key, the stronger model is affordable, and history accumulates for evals. Local mode stays for people who want no server in the loop. The server side is documented in [worker/README.md](worker/README.md).
+Two builds a day serve every user, so nobody needs a key, the stronger model is affordable, and history accumulates for evals. Local mode stays for people who want no server in the loop. The server side is documented in [worker/README.md](worker/README.md).
 
 Refreshes that fail (for example, offline right after the laptop wakes) retry after 1, 5, 15 and then 60 minutes. Local mode's daily run is a one-shot alarm re-armed for the next local run hour, so it stays at 8:00 across DST changes.
 
@@ -52,7 +52,7 @@ Refreshes that fail (for example, offline right after the laptop wakes) retry af
 ```
 
 - **Papers** are ranked separately with a 48-hour half-life and their own Gemini "research editor" prompt. A paper that's both upvoted on Hugging Face and discussed on HN counts once, ranks higher and links to both. Links go to the arXiv abstract page.
-- Hosted mode checks for a new digest every hour and whenever you open the popup. Local mode refreshes once a day at the time you choose (default 8 AM). Either way, a computer that was asleep catches up when it wakes, and the toolbar badge shows when a new digest is ready.
+- Hosted mode checks for a new digest a few minutes after each server build, and when you open the popup if a check was missed. Local mode refreshes once a day at the time you choose (default 8 AM). Either way, a computer that was asleep catches up when it wakes, and the toolbar badge shows when a new digest is ready.
 - **Privacy:** no tracking, no reading of the pages you visit, and nothing leaves your browser except the requests listed in [PRIVACY.md](PRIVACY.md).
 
 ## Develop

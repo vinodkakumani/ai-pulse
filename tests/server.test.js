@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { build, contentEtag, KEY } from '../worker/src/index.js';
 import { fetchHostedDigest, isDigest } from '../src/core/hosted.js';
-import { nextRunAt, lastRunAt, isStale, retryDelayMinutes, HOSTED_POLL_MINUTES } from '../src/core/schedule.js';
+import { nextRunAt, lastRunAt, isStale, retryDelayMinutes, nextHostedCheckAt, lastHostedCheckAt, BUILD_TIMES_UTC } from '../src/core/schedule.js';
 import { parseFeed } from '../src/core/sources/rss.js';
 import { DIGEST_SCHEMA } from '../src/core/config.js';
 
@@ -52,15 +52,15 @@ test('server: builds, stores latest + history, and skips unchanged content', asy
   assert.deepEqual([r2.written, r2.reason], [false, 'unchanged'], 'same picks an hour later = no KV write, clients keep their 304');
 });
 
-test('server: a Gemini outage keeps the previous Gemini-ranked digest for up to 12h', async () => {
+test('server: a Gemini outage keeps the previous Gemini-ranked digest for up to 26h', async () => {
   const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k' };
   await build(env, NOW, net({ gemini: geminiOk }));
   const down = net({ gemini: () => new Response('boom', { status: 500 }) });
   const r = await build(env, NOW + H, down);
   assert.equal(r.written, false);
   assert.match(r.reason, /kept previous/);
-  const late = await build(env, NOW + 13 * H, down);
-  assert.equal(late.written, true, 'after 12h a fresh heuristic digest beats a stale smart one');
+  const late = await build(env, NOW + 27 * H, down);
+  assert.equal(late.written, true, 'after 26h a fresh heuristic digest beats a stale smart one');
 });
 
 test('server: Gemini requests ask for low thinking; a 400 retries without it', async () => {
@@ -141,8 +141,9 @@ test('schedule: staleness and backoff', () => {
   const digest = { schema: DIGEST_SCHEMA, generatedAt: NOW - 2 * H };
   assert.ok(isStale({ digest: null, mode: 'hosted', schema: DIGEST_SCHEMA }));
   assert.ok(isStale({ digest: { ...digest, schema: -1 }, mode: 'hosted', checkedAt: NOW, schema: DIGEST_SCHEMA, now: NOW }));
-  assert.ok(!isStale({ digest, mode: 'hosted', checkedAt: NOW - 5 * 60_000, schema: DIGEST_SCHEMA, now: NOW }));
-  assert.ok(isStale({ digest, mode: 'hosted', checkedAt: NOW - HOSTED_POLL_MINUTES * 60_000, schema: DIGEST_SCHEMA, now: NOW }));
+  // NOW is 08:00 UTC: the last post-build check was 00:35 UTC today
+  assert.ok(!isStale({ digest, mode: 'hosted', checkedAt: Date.parse('2026-12-06T00:40:00Z'), schema: DIGEST_SCHEMA, now: NOW }));
+  assert.ok(isStale({ digest, mode: 'hosted', checkedAt: Date.parse('2026-12-06T00:30:00Z'), schema: DIGEST_SCHEMA, now: NOW }), 'checked before the 00:30 build');
   const at = new Date(2026, 11, 6, 9, 0).getTime();
   assert.ok(isStale({ digest: { ...digest, generatedAt: at - 2 * H }, mode: 'local', runHour: 8, schema: DIGEST_SCHEMA, now: at }), 'missed the 8:00 run');
   assert.ok(!isStale({ digest: { ...digest, generatedAt: at - 30 * 60_000 }, mode: 'local', runHour: 8, schema: DIGEST_SCHEMA, now: at }));
@@ -155,4 +156,48 @@ test('RSS: escaped HTML in descriptions is stripped and links are decoded once',
   const [i] = parseFeed(xml);
   assert.equal(i.desc, 'Hello world');
   assert.equal(i.link, 'https://e.com/a?x=1&amp;y=2', '&amp;amp; is one literal &amp;, not &');
+});
+
+test('hosted checks land just after each server build, in UTC', () => {
+  assert.equal(new Date(nextHostedCheckAt(Date.parse('2026-12-06T08:00:00Z'))).toISOString(), '2026-12-06T12:35:00.000Z');
+  assert.equal(new Date(nextHostedCheckAt(Date.parse('2026-12-06T23:00:00Z'))).toISOString(), '2026-12-07T00:35:00.000Z');
+  assert.equal(new Date(nextHostedCheckAt(Date.parse('2026-12-31T13:00:00Z'))).toISOString(), '2027-01-01T00:35:00.000Z', 'year rollover');
+  assert.equal(new Date(lastHostedCheckAt(Date.parse('2026-12-06T00:10:00Z'))).toISOString(), '2026-12-05T12:35:00.000Z');
+  assert.equal(nextHostedCheckAt(NOW, 60_000) - nextHostedCheckAt(NOW), 60_000, 'jitter is added');
+});
+
+test('worker cron matches the build times clients expect', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const raw = await readFile(new URL('../worker/wrangler.jsonc', import.meta.url), 'utf8');
+  const cfg = JSON.parse(raw.replace(/^\s*\/\/.*$/gm, ''));
+  const expected = BUILD_TIMES_UTC.map(([h, m]) => `${m} ${h} * * *`).sort();
+  const actual = cfg.triggers.crons.flatMap((c) => { const [m, h, ...rest] = c.split(' '); return h.split(',').map((x) => [m, x, ...rest].join(' ')); }).sort();
+  assert.deepEqual(actual, expected);
+});
+
+test('streaming RSS stops after the window and cancels the download', async () => {
+  const day = 24 * H;
+  const item = (i, age) => `<item><title>Post ${i}</title><link>https://e.com/${i}</link><pubDate>${new Date(NOW - age).toUTCString()}</pubDate><content:encoded><![CDATA[${'x'.repeat(5000)}]]></content:encoded></item>`;
+  const xml = `<rss><channel><title>t</title>${[item(1, H), item(2, day), ...Array.from({ length: 40 }, (_, i) => item(i + 3, 10 * day))].join('')}</channel></rss>`;
+  const bytes = new TextEncoder().encode(xml);
+  let off = 0, pulls = 0, cancelled = false;
+  const body = new ReadableStream({
+    pull(c) { pulls++; if (off >= bytes.length) return c.close(); c.enqueue(bytes.subarray(off, (off += 4096))); },
+    cancel() { cancelled = true; },
+  });
+  const { readFeed } = await import('../src/core/sources/rss.js');
+  const out = await readFeed(new Response(body), { cutoff: NOW - 3 * day });
+  assert.deepEqual(out.map((i) => i.title), ['Post 1', 'Post 2']);
+  assert.ok(cancelled, 'rest of the feed is not downloaded');
+  assert.ok(pulls < bytes.length / 4096 / 2, `read ${pulls} of ${Math.ceil(bytes.length / 4096)} chunks`);
+});
+
+test('streaming RSS handles items split across chunks, and multi-byte characters', async () => {
+  const xml = `<rss><channel><item><title>Café — naïve 🤖</title><link>https://e.com/a</link><pubDate>${new Date(NOW).toUTCString()}</pubDate></item></channel></rss>`;
+  const bytes = new TextEncoder().encode(xml);
+  let off = 0;
+  const body = new ReadableStream({ pull(c) { if (off >= bytes.length) return c.close(); c.enqueue(bytes.subarray(off, (off += 7))); } });
+  const { readFeed } = await import('../src/core/sources/rss.js');
+  const [it] = await readFeed(new Response(body), { cutoff: 0 });
+  assert.equal(it.title, 'Café — naïve 🤖');
 });

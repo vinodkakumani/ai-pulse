@@ -1,10 +1,10 @@
-// AI Pulse server: a cron builds the digest once an hour with the same pipeline the extension runs,
+// AI Pulse server: a cron builds the digest twice a day with the same pipeline the extension runs,
 // stores it in KV, and serves it as one small JSON file with a content ETag (unchanged = 304).
 import { buildDigest } from '../../src/core/pipeline.js';
 
 export const KEY = 'digest:latest';
 const HISTORY_TTL_S = 90 * 86400; // keep 90 days of digests for ranking evals
-const KEEP_LLM_DIGEST_MS = 12 * 3600_000; // a Gemini outage shouldn't replace a good digest with a heuristic one
+const KEEP_LLM_DIGEST_MS = 26 * 3600_000; // a Gemini outage shouldn't replace a good digest with a heuristic one (rides out 2 failed runs)
 const DEFAULT_UA = 'AI-Pulse-Bot/1.0 (+https://github.com/vinodkakumani/ai-pulse)';
 
 const CORS = {
@@ -93,7 +93,7 @@ export default {
     if (pathname === '/healthz' && req.method === 'GET') {
       const { metadata } = await env.DIGEST.getWithMetadata(KEY, { type: 'text', cacheTtl: 60 });
       const ageMin = metadata ? Math.round((Date.now() - metadata.generatedAt) / 60_000) : null;
-      // digests only change when content changes, so a quiet hour is normal; > 1 day is not
+      // digests only change when content changes; builds run every 12h, so > 1 day means two missed builds
       return json({ ok: ageMin != null && ageMin < 24 * 60, ageMinutes: ageMin, llm: metadata?.llm ?? null }, ageMin != null && ageMin < 24 * 60 ? 200 : 503);
     }
 

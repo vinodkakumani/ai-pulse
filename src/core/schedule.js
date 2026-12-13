@@ -1,7 +1,33 @@
 // Pure scheduling rules, shared by the background worker and the tests. No chrome.* here.
 
-/** Hosted mode polls this often (the server rebuilds hourly). A 304 is ~200 bytes, and opening the popup also checks. */
-export const HOSTED_POLL_MINUTES = 60;
+/**
+ * The server builds at these UTC times (keep in sync with worker/wrangler.jsonc; a test checks).
+ * Hosted clients check once shortly after each build instead of polling on an interval:
+ * 2 requests a day per install, and opening the popup catches up after a missed check.
+ */
+export const BUILD_TIMES_UTC = Object.freeze([[0, 30], [12, 30]]); // 06:00 and 18:00 IST
+const CHECK_DELAY_MS = 5 * 60_000; // give the build time to finish
+
+function slotsAround(now) {
+  const d = new Date(now);
+  const out = [];
+  for (const dayOffset of [-1, 0, 1]) {
+    for (const [h, m] of BUILD_TIMES_UTC) {
+      out.push(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + dayOffset, h, m) + CHECK_DELAY_MS);
+    }
+  }
+  return out.sort((a, b) => a - b);
+}
+
+/** When a hosted client should next check: just after the next build, plus jitter so installs don't stampede. */
+export function nextHostedCheckAt(now = Date.now(), jitterMs = 0) {
+  return slotsAround(now).find((t) => t > now) + jitterMs;
+}
+
+/** The most recent post-build check time at or before `now`. */
+export function lastHostedCheckAt(now = Date.now()) {
+  return slotsAround(now).filter((t) => t <= now).at(-1);
+}
 
 /** Retry delays after a failed refresh (minutes): fast first, then back off. */
 const RETRY_MINUTES = [1, 5, 15, 60];
@@ -28,11 +54,11 @@ export function lastRunAt(hour, now = new Date()) {
 
 /**
  * Should we refresh now? local: the digest predates the last scheduled run.
- * hosted: we haven't checked the server for a full poll interval (a missed alarm, a sleeping laptop).
+ * hosted: we haven't checked the server since the last build (a missed alarm, a sleeping laptop).
  * Either way, a digest of another schema is always stale.
  */
 export function isStale({ digest, checkedAt = 0, mode, runHour, schema, now = Date.now() }) {
   if (!digest || digest.schema !== schema) return true;
-  if (mode === 'hosted') return now - checkedAt >= HOSTED_POLL_MINUTES * 60_000;
+  if (mode === 'hosted') return checkedAt < lastHostedCheckAt(now);
   return digest.generatedAt < lastRunAt(runHour, new Date(now));
 }
