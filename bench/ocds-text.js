@@ -35,7 +35,7 @@ export function releaseToText(r) {
     `Published ${when(r.date)}`,
     `# ${t.title}`,
     line('Description', t.description),
-    line('Buyer', [buyer.name, addr(buyer.address), buyer.contactPoint?.email].filter(Boolean).join('\n')),
+    line('Buyer', [buyer.name, addr(buyer.address)].filter(Boolean).join('\n')),
     line('Total value (estimated)', money(t.value) && `${money(t.value)} excluding VAT`),
     line('Procedure', t.procurementMethodDetails),
     line('Common procurement vocabulary (CPV)', cpvs.join('\n')),

@@ -27,24 +27,42 @@ async function get(url, as = 'json') {
 
 const londonDate = (iso) => (iso ? iso.slice(0, 10) : null); // FTS timestamps carry the UK offset already
 const now = Date.now();
-const from = new Date(now - DAYS * 86400_000).toISOString().slice(0, 19);
 const it = [], other = [];
-let cursor = null, pages = 0;
-do {
-  const q = new URLSearchParams({ stages: 'tender', limit: '100', updatedFrom: from });
-  if (cursor) q.set('cursor', cursor);
-  const pkg = await get(`${BASE}/api/1.0/ocdsReleasePackages?${q}`);
-  for (const r of pkg.releases ?? []) {
-    const t = r.tender ?? {};
-    const end = t.tenderPeriod?.endDate;
-    if (!end || Date.parse(end) < now + 3 * 86400_000) continue; // still open, so verdicts are meaningful
-    if (!r.tag?.includes('tender')) continue; // original contract notices, not updates
-    const cpv = t.classification?.id ?? '';
-    (IT_CPV.test(cpv) ? it : other).push(r);
+const seen = new Set();
+// The API caps a response at ~50 releases and returns no cursor, so walk back one day at a time.
+const iso = (ms) => new Date(ms).toISOString().slice(0, 19);
+for (let day = 0; day < DAYS && (it.length < WANT_IT * 2 || other.length < WANT_OTHER * 2); day++) {
+  for (let h = 0; h < 24; h += 6) { // 6-hour windows keep each response under the cap
+    const to = now - day * 86400_000 - h * 3600_000;
+    const q = new URLSearchParams({ stages: 'tender', limit: '100', updatedFrom: iso(to - 6 * 3600_000), updatedTo: iso(to) });
+    const pkg = await get(`${BASE}/api/1.0/ocdsReleasePackages?${q}`);
+    if ((pkg.releases ?? []).length >= 50) console.warn(`warning: ${pkg.releases.length} releases in one 6h window; some may be missed`);
+    for (const r of pkg.releases ?? []) {
+      if (seen.has(r.id)) continue;
+      seen.add(r.id);
+      const t = r.tender ?? {};
+      const end = t.tenderPeriod?.endDate;
+      if (!end || Date.parse(end) < now + 3 * 86400_000) continue; // still open, so verdicts are meaningful
+      if (!r.tag?.includes('tender')) continue; // original contract notices, not updates
+      (IT_CPV.test(t.classification?.id ?? '') ? it : other).push(r);
+    }
+    await sleep(300);
   }
-  cursor = pkg.links?.next ? new URL(pkg.links.next).searchParams.get('cursor') : pkg.cursor ?? pkg.nextCursor ?? null;
-  pages++;
-} while (cursor && pages < 15 && (it.length < WANT_IT * 2 || other.length < WANT_OTHER * 2));
+}
+console.log(`scanned ${seen.size} releases: ${it.length} open IT, ${other.length} open other`);
+
+// The repo is public: drop personal contact details (names, emails, phones) before saving anything.
+const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
+const PHONE = /(?<![\d£€$.,/-])(?:\+44\s?(?:\(0\)\s?)?|0)\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}(?!\d)/g; // UK numbers
+const scrub = (v) => {
+  if (Array.isArray(v)) return v.map(scrub);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const [k, x] of Object.entries(v)) if (!['contactPoint', 'email', 'telephone', 'faxNumber'].includes(k)) out[k] = scrub(x);
+    return out;
+  }
+  return typeof v === 'string' ? v.replace(EMAIL, '[email removed]').replace(PHONE, '[phone removed]') : v;
+};
 
 // Spread picks across the window instead of taking one buyer's burst of lots.
 const spread = (arr, n) => {
@@ -57,7 +75,7 @@ const spread = (arr, n) => {
 const total = (t) => (t.value?.amount != null ? t.value : t.lots?.length === 1 && t.lots[0].value?.amount != null ? t.lots[0].value : null);
 // Prefer notices that state a value, so the value/currency fields get scored on most tasks.
 const byValue = (a, b) => (total(b.tender) ? 1 : 0) - (total(a.tender) ? 1 : 0);
-const chosen = [...spread(it.sort(byValue), WANT_IT), ...spread(other.sort(byValue), WANT_OTHER)];
+const chosen = [...spread(it.sort(byValue), WANT_IT), ...spread(other.sort(byValue), WANT_OTHER)].map(scrub);
 mkdirSync(new URL('./tasks/', import.meta.url), { recursive: true });
 
 for (const r of chosen) {
