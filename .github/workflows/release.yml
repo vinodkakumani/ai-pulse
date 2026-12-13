@@ -3,7 +3,10 @@
 #  2. release-please keeps ONE open "chore(main): release x.y.z" PR that bumps
 #     manifest.json + package.json and updates CHANGELOG.md.
 #  3. When main is stable, merge that PR. This workflow then tags vX.Y.Z, creates the
-#     GitHub Release, attaches the tested zip and (if enabled) ships it to the Chrome Web Store.
+#     GitHub Release, attaches the tested zip and (if CWS_ENABLED) ships that exact zip to the
+#     Chrome Web Store via chrome-web-store.yml.
+#  Store releases happen only here, never per push: every upload is a store review, and a new
+#  upload cancels the one in review. Content (the daily digest) ships outside the extension.
 name: Release
 
 on:
@@ -37,16 +40,18 @@ jobs:
     if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    outputs:
-      zip: ${{ steps.build.outputs.zip }}
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
+          fetch-depth: 0 # tags, for the permission diff
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - run: npm test
+      - name: Flag permissions added since the last release
+        run: node scripts/check-permissions.mjs
       - name: Build and verify version matches tag
         id: build
         env:
@@ -57,35 +62,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: gh release upload "$TAG" dist/*.zip dist/*.sha256 --clobber
-      - uses: actions/upload-artifact@v4
-        with:
-          name: release-zip
-          path: dist/*.zip
 
   chrome-web-store:
     needs: [release-please, build]
-    # Off until you set the repository variable CWS_ENABLED=true (after v1 is approved).
-    if: vars.CWS_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: chrome-web-store
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-zip
-          path: dist
-      - name: Upload and submit for review
-        env:
-          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
-          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
-          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
-          CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
-          CWS_PUBLISH_TYPE: ${{ vars.CWS_PUBLISH_TYPE || 'DEFAULT_PUBLISH' }}
-        run: node scripts/cws-publish.mjs dist/*.zip
+    uses: ./.github/workflows/chrome-web-store.yml
+    with:
+      command: publish
+      tag: ${{ needs.release-please.outputs.tag_name }}
+    secrets: inherit
+    permissions:
+      contents: read
+      id-token: write

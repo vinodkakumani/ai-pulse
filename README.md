@@ -43,7 +43,7 @@ AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the Ope
 ## Develop
 
 ```bash
-npm test                           # 16 tests, node:test, no dependencies
+npm test                           # node:test, no dependencies
 GEMINI_API_KEY=... npm run digest  # run the real pipeline in a terminal
 npm run zip                        # build the store package
 ```
@@ -59,14 +59,13 @@ Releases are automated with [release-please](https://github.com/googleapis/relea
 3. When `main` is stable, **merge the release PR**. The workflow then:
    - tags `vX.Y.Z` and creates the GitHub Release
    - runs the tests, builds `ai-pulse-vX.Y.Z.zip` (failing if the versions don't match) and attaches it with a SHA-256 checksum
-   - uploads the zip to the Chrome Web Store and submits it for review, if `CWS_ENABLED=true` (see below)
+   - uploads that exact zip to the Chrome Web Store and submits it for review, if `CWS_ENABLED=true`
 
-CI (`.github/workflows/ci.yml`) runs the tests and builds the zip on every PR and on every push to `main`.
+CI (`.github/workflows/ci.yml`) runs the tests, lints the workflows, flags new permissions and builds the zip on every PR and every push to `main`.
 
-**Chrome Web Store step:** this is off by default. To turn it on:
-- Add repository **variables**: `CWS_ENABLED=true`, `CWS_PUBLISHER_ID`, `CWS_EXTENSION_ID`, and optionally `CWS_PUBLISH_TYPE=STAGED_PUBLISH` so approved versions wait for you to publish them by hand.
-- Add repository **secrets**: `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`. These come from an OAuth client with the `https://www.googleapis.com/auth/chromewebstore` scope; see [Use the Chrome Web Store API](https://developer.chrome.com/docs/webstore/using-api).
-- The job runs in the `chrome-web-store` environment. Add yourself as a required reviewer there if you want to click "approve" before each upload.
+Store uploads happen **only** when a release PR is merged, never per push: each upload is a store review. Batch features into one release PR and merge it when you want users to get them. Content refreshes (the daily digest) don't need a store release.
+
+**Chrome Web Store setup, rollout, rollback:** see [docs/chrome-web-store.md](docs/chrome-web-store.md). Auth is keyless (GitHub OIDC → Workload Identity Federation → service account), with an OAuth refresh-token fallback.
 
 ## Roadmap
 
