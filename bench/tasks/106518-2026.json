@@ -1,0 +1,210 @@
+{
+  "id": "106518-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/106518-2026",
+  "title": "CE-215-25 - Supply, Implementation and Ongoing Support of a Leisure Management System - Find a Tender",
+  "text": "Notice identifier: 106518-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07b83e\n\nPublished 10 November 2026, 10:04am\n\n# CE-215-25 - Supply, Implementation and Ongoing Support of a Leisure Management System\n\nDescription\nSouth Ayrshire Council (the Council) has a requirement for the supply, delivery and ongoing support of an integrated leisure management software system.\n\nBuyer\nSouth Ayrshire Council\nCounty Buildings, Wellington Square, Ayr, UKM94, KA7 1DR, United Kingdom\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72222300 - Information technology services\n48000000 - Software package and information systems\n\nPlace of performance\nUKM94\n\n## Lots\nLot 1\nSouth Ayrshire Council (the Council) has a requirement for the supply, delivery and ongoing support of an integrated leisure management software system.\nContract term (estimated): 5 years\n\nConditions of participation\n- suitability: It is a requirement of this procurement that Tenderers hold, or can commit to obtain, prior to the commencement of any subsequently awarded Contract, the accreditations indicated below:\nISO 27001 Accreditation\nCyber Essential Accreditation\nPayment Card Industry Data Security Standard (PCI DSS) Accreditation\nEvidence for this requirement will be requested at the “Request For Documentation” Stage.\n\nTender submission deadline\n18 December 2026, 12:00pm\n\nSubmission address\nhttps://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+  "gold": {
+    "title": "CE-215-25 - Supply, Implementation and Ongoing Support of a Leisure Management System",
+    "buyer": "South Ayrshire Council",
+    "amount": null,
+    "currency": null,
+    "deadline": "2026-12-18",
+    "cpv": "72222300"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07b83e",
+    "id": "106518-2026",
+    "date": "2026-11-10T10:04:22Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "The buyer is using PCS-Tender to conduct this ITT exercise. The Project code is 31526. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nAs stated within the procurement documents\n(SC Ref:848003)",
+    "initiationType": "tender",
+    "tender": {
+      "id": "CE-215-25",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "CE-215-25 - Supply, Implementation and Ongoing Support of a Leisure Management System",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72222300",
+        "description": "Information technology services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "South Ayrshire Council (the Council) has a requirement for the supply, delivery and ongoing support of an integrated leisure management software system.",
+      "lots": [
+        {
+          "id": "1",
+          "description": "South Ayrshire Council (the Council) has a requirement for the supply, delivery and ongoing support of an integrated leisure management software system.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Quality",
+                "type": "quality",
+                "description": "65"
+              },
+              {
+                "type": "price",
+                "description": "35"
+              }
+            ]
+          },
+          "contractPeriod": {
+            "durationInDays": 1800
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "Five (5) years with the option to extend for a further two (2) periods of up to twelve (12) months, at the sole discretion of the Council. 5 years (+1)(+1)"
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "48000000",
+              "description": "Software package and information systems"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM94"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "It is a requirement of this procurement that Tenderers hold, or can commit to obtain, prior to the commencement of any subsequently awarded Contract, the accreditations indicated below:\nISO 27001 Accreditation\nCyber Essential Accreditation\nPayment Card Industry Data Security Standard (PCI DSS) Accreditation\nEvidence for this requirement will be requested at the “Request For Documentation” Stage.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "contractTerms": {
+        "performanceTerms": "During the period of the Contract Agreement, the Service Provider shall monitor and measure their performance against the Key Performance Indicators (KPIs). The KPIs shall make up the Balanced Scorecard and will be used to score the Service Provider’s performance.  The Council’s Contract Administrator and other relevant stakeholder shall score the Service Provider’s against the expected results. This shall take place using the Public Contracts Scotland – Tender, Contract and Supplier Management portal yearly, half yearly or monthly depending on the overall risk status of the contract.  The risk status shall be confirmed at Contract Award. Regular meetings will be held between the Service Provider and the Council to deal with issues arising in the routine management of the Contract, to discuss changes in the way that the Contract is executed and/or to discuss performance or any other ad-hoc reasons.",
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "otherRequirements": {
+        "requiresStaffNamesAndQualifications": true
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-12-18T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 120
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-12-18T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2026-12-18T12:00:00Z"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "South Ayrshire Council",
+        "id": "GB-FTS-4854",
+        "identifier": {
+          "legalName": "South Ayrshire Council"
+        },
+        "address": {
+          "streetAddress": "County Buildings, Wellington Square",
+          "locality": "Ayr",
+          "region": "UKM94",
+          "postalCode": "KA7 1DR",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer",
+          "centralPurchasingBody"
+        ],
+        "details": {
+          "url": "http://www.south-ayrshire.gov.uk/procurement/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00405",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AUTHORITY",
+              "description": "Regional or local authority"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "01",
+              "description": "General public services"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Ayr Sheriff Court",
+        "id": "GB-FTS-11690",
+        "identifier": {
+          "legalName": "Ayr Sheriff Court"
+        },
+        "address": {
+          "locality": "Ayr",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-4854",
+      "name": "South Ayrshire Council"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000848003"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

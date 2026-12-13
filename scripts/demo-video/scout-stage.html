@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tender Scout demo stage</title>
+<!-- Title, how-it-works, results and end cards for the Tender Scout demo. record-scout.mjs opens
+     this with ?scene=<name>&data=<json>; the results table comes from the benchmark results file. -->
+<style>
+  :root { --accent: #5c7cfa; --accent-soft: rgba(92, 124, 250, .16); --fg: #eef1f6; --muted: #9aa2b0; --line: rgba(255,255,255,.09);
+    --bid: #51cf66; --consider: #fcc419; --skip: #ff8787; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg);
+    background: radial-gradient(1200px 800px at 18% 12%, #16204a 0%, transparent 60%), radial-gradient(900px 700px at 90% 100%, #0f1a2e 0%, transparent 60%), #0c0e13;
+    display: grid; place-items: center; -webkit-font-smoothing: antialiased;
+  }
+  .scene { display: none; text-align: center; }
+  .scene.on { display: block; }
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .15s } .d2 { animation-delay: .45s } .d3 { animation-delay: .8s } .d4 { animation-delay: 1.15s } .d5 { animation-delay: 1.5s } .d6 { animation-delay: 1.85s } .d7 { animation-delay: 2.2s } .d8 { animation-delay: 2.55s }
+  .logo { display: inline-flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .logo img { width: 84px; height: 84px; border-radius: 20px; }
+  .ver { font-weight: 500; color: var(--muted); }
+  h1 { font-size: 88px; line-height: 1.05; letter-spacing: -.035em; font-weight: 750; margin-top: 46px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h2 { font-size: 62px; letter-spacing: -.03em; font-weight: 720; }
+  .sub { margin-top: 28px; font-size: 32px; color: var(--muted); }
+  .eyebrow { font-size: 22px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* how it works */
+  .flow { display: grid; grid-template-columns: 300px 60px 330px 60px 330px 60px 330px; align-items: stretch; margin-top: 64px; text-align: left; }
+  .step { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.035); }
+  .step.hi { border: 1.5px solid var(--accent); background: linear-gradient(180deg, rgba(92,124,250,.14), rgba(92,124,250,.03)); }
+  .step h3 { font-size: 28px; margin-bottom: 12px; letter-spacing: -.01em; }
+  .step p { font-size: 21px; line-height: 1.5; color: #cfd5df; }
+  .step .n { font: 600 18px "JetBrains Mono", ui-monospace, monospace; color: var(--accent); margin-bottom: 10px; }
+  .arrow { align-self: center; height: 2px; background: linear-gradient(90deg, transparent, var(--accent)); margin: 0 10px; position: relative; transform-origin: left; transform: scaleX(0); animation: grow .6s ease-out forwards; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -7px; border: 8px solid transparent; border-left: 12px solid var(--accent); border-right: 0; }
+  @keyframes grow { to { transform: scaleX(1); } }
+  .loop { margin: 34px auto 0; width: fit-content; padding: 14px 26px; border: 1px dashed var(--accent); border-radius: 14px; font-size: 24px; color: #dfe4ec; }
+  .foot { margin-top: 48px; font-size: 28px; color: var(--muted); }
+  .foot b { color: var(--fg); }
+
+  /* results */
+  table { margin: 54px auto 0; border-collapse: collapse; font-size: 27px; text-align: right; }
+  th, td { padding: 18px 26px; border-bottom: 1px solid var(--line); }
+  th { font-size: 19px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  th:first-child, td:first-child { text-align: left; }
+  td:first-child { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 25px; }
+  td b { color: var(--bid); font-weight: 700; }
+  .note { margin-top: 34px; font-size: 22px; color: var(--muted); line-height: 1.6; }
+
+  .links { margin-top: 54px; display: grid; gap: 16px; font: 500 28px "JetBrains Mono", ui-monospace, monospace; color: var(--fg); }
+  .links span { color: var(--muted); }
+  .credit { margin-top: 56px; font-size: 24px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="scene" id="title">
+  <div class="logo rise d1"><img src="../../extensions/tender-scout/icons/icon128.png" alt="" />Tender Scout <span class="ver" data-version></span></div>
+  <h1 class="rise d2">Bid or no-bid on a public tender.<br /><em>In seconds, not hours.</em></h1>
+  <p class="sub rise d3">A Chrome side panel for UK IT services firms. Structured, validated answers from Gemini.</p>
+</section>
+
+<section class="scene" id="how">
+  <p class="eyebrow rise d1">How it works</p>
+  <h2 class="rise d1">Every answer is checked before you see it</h2>
+  <div class="flow">
+    <div class="step rise d2"><div class="n">1 · READ</div><h3>The notice you have open</h3><p>Page text plus your company profile. Nothing else leaves the browser.</p></div>
+    <div class="arrow" style="animation-delay:.9s"></div>
+    <div class="step rise d3"><div class="n">2 · STREAM</div><h3>Gemini, JSON mode</h3><p>A JSON Schema goes with the request. Fields render as the reply streams in.</p></div>
+    <div class="arrow" style="animation-delay:1.4s"></div>
+    <div class="step hi rise d4"><div class="n">3 · VALIDATE</div><h3>Schema + business rules</h3><p>Types, enums, dates, lengths, and rules like “a bid must score 60 or more”.</p></div>
+    <div class="arrow" style="animation-delay:1.9s"></div>
+    <div class="step rise d5"><div class="n">4 · RETRY ONCE</div><h3>With the exact errors</h3><p>If anything fails, the reply goes back once with what was wrong. Then it is shown, marked valid or not.</p></div>
+  </div>
+  <p class="foot rise d7">Zero dependencies. <b>Bring your own key.</b> Gemini Flash, Flash-Lite, or Claude Haiku.</p>
+</section>
+
+<section class="scene" id="results">
+  <p class="eyebrow rise d1">Baseline benchmark</p>
+  <h2 class="rise d1"><span data-ntasks></span> real UK tenders, two models</h2>
+  <table class="rise d3"><thead><tr><th>Model</th><th>Completed</th><th>Valid JSON</th><th>Valid 1st try</th><th>Fields right</th><th>Verdict (balanced)</th><th>Latency p50</th><th>Cost / tender</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="note rise d5">Same gateway as the extension: streaming, schema validation, one retry with the errors.<br />Verdicts scored against hand labels. Full table: <span class="mono">bench/RESULTS.md</span></p>
+</section>
+
+<section class="scene" id="end">
+  <div class="logo rise d1"><img src="../../extensions/tender-scout/icons/icon128.png" alt="" />Tender Scout</div>
+  <h1 class="rise d2">Read less. <em>Bid smarter.</em></h1>
+  <div class="links rise d3">
+    <div><span>Open source ·</span> github.com/vinodkakumani/ai-pulse</div>
+  </div>
+  <p class="credit rise d4">Built for EAG4 · The School of AI</p>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById(q.get('scene') || 'title').classList.add('on');
+  const data = JSON.parse(q.get('data') || '{}');
+  for (const el of document.querySelectorAll('[data-version]')) el.textContent = data.version ?? '';
+  for (const el of document.querySelectorAll('[data-ntasks]')) el.textContent = data.tasks ?? '';
+  const pct = (v) => (v == null ? '–' : `${v}%`);
+  document.getElementById('rows').innerHTML = (data.summary ?? []).map((s) => `<tr>
+    <td>${s.model}</td><td>${s.n}/${s.attempted}</td><td><b>${pct(s.validRate)}</b></td><td>${pct(s.firstTryRate)}</td>
+    <td>${pct(s.fieldAccuracy)}</td><td>${pct(s.verdictBalanced)}</td><td>${s.latencyP50 == null ? '–' : (s.latencyP50 / 1000).toFixed(1) + ' s'}</td>
+    <td>$${s.costPerTask?.toFixed(4) ?? '–'}</td></tr>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+{
+  "id": "117434-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/117434-2026",
+  "title": "FTS061 Technical Accounting Advice and Support Framework - Find a Tender",
+  "text": "Notice identifier: 117434-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07d023\n\nPublished 11 December 2026, 10:04am\n\n# FTS061 Technical Accounting Advice and Support Framework\n\nDescription\nHIE is looking to procure a supplier to supplement our internal knowledge with specialist technical accounting advice and, when needed, get on-site support in Inverness to prepare and review HIE’s annual accounts.\nAlthough HIE will be the primary user, the Framework will also be available for use by:\n· Wave Energy Scotland Limited (WES)\n· Orkney Research Innovation Campus  LLP (ORIC)\n· HIE Caithness and Sutherland\n· HIE Orkney\n· HIE Ventures Ltd (HIEVL)\n· Cairngorm Mountain (Scotland) Ltd (CMSL)\n· any other Contracting Authority wholly or partly under the control of, or funded by HIE, at any point during the term of this Framework (subject to case-by-case approval by HIE).\nThe Framework will be non-exclusive, HIE reserves the right, in certain circumstances, to procure services out with the Framework, where required.\n\nBuyer\nHighlands and Islands Enterprise\nAn Lòchran, 10 Inverness Campus, Inverness, UKM6, IV2 5NA, United Kingdom\n\nTotal value (estimated)\n£200,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n79200000 - Accounting, auditing and fiscal services\n79210000 - Accounting and auditing services\n79211000 - Accounting services\n79212500 - Accounting review services\n66171000 - Financial consultancy services\n79211200 - Compilation of financial statements services\n79412000 - Financial management consultancy services\n\nPlace of performance\nUKM\n\n## Lots\nLot 1\nThe framework will be let from 1 April 2027 for a period of 3 years, unless terminated in accordance with the provisions of the Framework Agreement, with HIE having the option to extend for a further period or periods together no exceeding 1 year. Additional information: Economic operators may be excluded from this competition if they are in any of the situations referred to in Regulation 58 of the Public Contracts (Scotland) Regulations 2015.\nValue: £200,000 excluding VAT\nContract term (estimated): 4 years\n\nTender submission deadline\n26 January 2027, 12:00pm\n\nSubmission address\nhttp://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "FTS061 Technical Accounting Advice and Support Framework",
+    "buyer": "Highlands and Islands Enterprise",
+    "amount": 200000,
+    "currency": "GBP",
+    "deadline": "2027-01-26",
+    "cpv": "79200000"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07d023",
+    "id": "117434-2026",
+    "date": "2026-12-11T10:04:24Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "AWARD CRITERIA SCORING – Due to system restrictions in terms of characters permitted for this Section, full details of the scoring methodologies are contained within the Invitation to Tender, including the minimum quality threshold requirement.\nIn order to participate, bidders should register, for free, on the Public Contracts Scotland (PCS) website(www.publiccontractsscotland.gov.uk) and record their interest in this contract and download and complete all relevant documentation.\nSubmissions should be made using the PCS Postbox facility only. Email or hard copies will not be accepted. The submission must be received by the published deadline. Late tenders will not be accepted and HIE will reject any submissions received after the deadline.\nPCS also gives suppliers access to an on-line Question & Answer facility which allows queries to be submitted (anonymously), and answers published and shared with all potential bidders.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=847681.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=849286.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nRefer to tender documents\n(SC Ref:849286)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=849286",
+    "initiationType": "tender",
+    "tender": {
+      "id": "FTS061",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "FTS061 Technical Accounting Advice and Support Framework",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "79200000",
+        "description": "Accounting, auditing and fiscal services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "HIE is looking to procure a supplier to supplement our internal knowledge with specialist technical accounting advice and, when needed, get on-site support in Inverness to prepare and review HIE’s annual accounts.\nAlthough HIE will be the primary user, the Framework will also be available for use by:\n· Wave Energy Scotland Limited (WES)\n· Orkney Research Innovation Campus  LLP (ORIC)\n· HIE Caithness and Sutherland\n· HIE Orkney\n· HIE Ventures Ltd (HIEVL)\n· Cairngorm Mountain (Scotland) Ltd (CMSL)\n· any other Contracting Authority wholly or partly under the control of, or funded by HIE, at any point during the term of this Framework (subject to case-by-case approval by HIE).\nThe Framework will be non-exclusive, HIE reserves the right, in certain circumstances, to procure services out with the Framework, where required.",
+      "value": {
+        "amount": 200000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "The framework will be let from 1 April 2027 for a period of 3 years, unless terminated in accordance with the provisions of the Framework Agreement, with HIE having the option to extend for a further period or periods together no exceeding 1 year. Additional information: Economic operators may be excluded from this competition if they are in any of the situations referred to in Regulation 58 of the Public Contracts (Scotland) Regulations 2015.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Prompt Payment Standard Clause",
+                "type": "quality",
+                "description": "pass/fail"
+              },
+              {
+                "name": "Cyber Security",
+                "type": "quality",
+                "description": "Pass/Fail"
+              },
+              {
+                "name": "Community Benefits",
+                "type": "quality",
+                "description": "pass/fail"
+              },
+              {
+                "name": "Management and Delivery Methodology",
+                "type": "quality",
+                "description": "30%"
+              },
+              {
+                "name": "Management and Delivery Team",
+                "type": "quality",
+                "description": "25%"
+              },
+              {
+                "name": "Fair Work Practices",
+                "type": "quality",
+                "description": "5%"
+              },
+              {
+                "type": "price",
+                "description": "40%"
+              }
+            ]
+          },
+          "value": {
+            "amount": 200000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 1440
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "It is anticipated that the framework will be let from 1 April 2027 for a period of 3 years, unless terminated in accordance with the provisions of the Framework Agreement, with HIE having the option to extend for a further period or periods together no exceeding 1 year"
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": true,
+          "options": {
+            "description": "Due to character limits, please refer to the Framework/Call-off contract modifications section of the Invitation to Tender document."
+          },
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "79210000",
+              "description": "Accounting and auditing services"
+            },
+            {
+              "scheme": "CPV",
+              "id": "79211000",
+              "description": "Accounting services"
+            },
+            {
+              "scheme": "CPV",
+              "id": "79212500",
+              "description": "Accounting review services"
+            },
+            {
+              "scheme": "CPV",
+              "id": "66171000",
+              "description": "Financial consultancy services"
+            },
+            {
+              "scheme": "CPV",
+              "id": "79211200",
+              "description": "Compilation of financial statements services"
+            },
+            {
+              "scheme": "CPV",
+              "id": "79412000",
+              "description": "Financial management consultancy services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "minimum": "4B.5 It is a requirement of this Framework that bidders hold, or can commit to obtain prior to the commencement of any subsequently awarded Framework, the types and levels of insurance indicated below:\nProfessional Risk Indemnity Insurance = GBP 250,000 in aggregate\nEmployers (Compulsory) Liability Insurance = GBP 5M for each and every claim - see http://www.hse.gov.uk/pubns/hse40.pdf for more information\nPublic Liability Insurance = GBP 250,000 in aggregate\n4B.6 (not scored)\nHIE as a public body must comply with HMRC IR35 provisions. Therefore, where you are bidding as a personal service company (PSC) or will be using a personal service company to provide services under the Framework please identify these PSC (s) in your response to 4B.6."
+          }
+        ]
+      },
+      "contractTerms": {
+        "performanceTerms": "Refer to the Invitation to Tender and Appendix A Scope of Requirements.",
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "otherRequirements": {
+        "requiresStaffNamesAndQualifications": true
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "techniques": {
+        "hasFrameworkAgreement": true,
+        "frameworkAgreement": {
+          "maximumParticipants": 1
+        }
+      },
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-26T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 90
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2027-01-26T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-01-26T12:00:00Z"
+      },
+      "hasRecurrence": true,
+      "recurrence": {
+        "description": "HIE reserves the right to re-tender for these services upon termination of the framework agreement or towards the end of the framework agreement, including any extension period."
+      }
+    },
+    "parties": [
+      {
+        "name": "Highlands and Islands Enterprise",
+        "id": "GB-FTS-1479",
+        "identifier": {
+          "legalName": "Highlands and Islands Enterprise"
+        },
+        "address": {
+          "streetAddress": "An Lòchran, 10 Inverness Campus",
+          "locality": "Inverness",
+          "region": "UKM6",
+          "postalCode": "IV2 5NA",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.hie.co.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00313",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AGENCY",
+              "description": "Regional or local agency/office"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "04",
+              "description": "Economic affairs"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Wave Energy Scotland Limited",
+        "id": "GB-FTS-6933",
+        "identifier": {
+          "legalName": "Wave Energy Scotland Limited"
+        },
+        "address": {
+          "streetAddress": "An Lòchran, 10 Inverness Campus",
+          "locality": "Inverness",
+          "region": "UKM",
+          "postalCode": "IV2 5NA",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.waveenergyscotland.co.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA24283"
+        }
+      },
+      {
+        "name": "Orkney Research and Innovation Campus LLP",
+        "id": "GB-FTS-65704",
+        "identifier": {
+          "legalName": "Orkney Research and Innovation Campus LLP"
+        },
+        "address": {
+          "streetAddress": "The Robert Rendall Building, Franklin Road",
+          "locality": "Stromness",
+          "region": "UK",
+          "postalCode": "KW16 3AN",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.orkneycampus.co.uk/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA30475"
+        }
+      },
+      {
+        "name": "Cairngorm Mountain (Scotland) Ltd",
+        "id": "GB-FTS-65703",
+        "identifier": {
+          "legalName": "Cairngorm Mountain (Scotland) Ltd"
+        },
+        "address": {
+          "streetAddress": "Cairngorm Mountain, Cairngorm Ski Area",
+          "locality": "Aviemore",
+          "region": "UKM62",
+          "postalCode": "PH22 1RB",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.cairngormmountain.co.uk/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA30513"
+        }
+      },
+      {
+        "name": "HIE Ventures Ltd.",
+        "id": "GB-FTS-169806",
+        "identifier": {
+          "legalName": "HIE Ventures Ltd."
+        },
+        "address": {
+          "streetAddress": "Ord House Cradlehall Business Park,Caulfield Road North",
+          "locality": "Inverness",
+          "region": "UKM62",
+          "postalCode": "IV2 5GH",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.hie.co.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA30513"
+        }
+      },
+      {
+        "name": "HIE Orkney",
+        "id": "GB-FTS-189103",
+        "identifier": {
+          "legalName": "HIE Orkney"
+        },
+        "address": {
+          "streetAddress": "An Lochran, 10 Inverness Campus",
+          "locality": "Inverness",
+          "region": "UKM62",
+          "postalCode": "IV12 5BU",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.hie.co.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA30513"
+        }
+      },
+      {
+        "name": "HIE Caithness and Sutherland",
+        "id": "GB-FTS-189104",
+        "identifier": {
+          "legalName": "HIE Caithness and Sutherland"
+        },
+        "address": {
+          "streetAddress": "An Lochran, 10 Inverness Campus",
+          "locality": "Inverness",
+          "region": "UKM62",
+          "postalCode": "IV2 5NA",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.hie.co.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA30513"
+        }
+      },
+      {
+        "name": "Inverness Sheriff Court and Justice of the Peace Court",
+        "id": "GB-FTS-1262",
+        "identifier": {
+          "legalName": "Inverness Sheriff Court and Justice of the Peace Court"
+        },
+        "address": {
+          "streetAddress": "The Inverness Justice Centre, Longman Road",
+          "locality": "Inverness",
+          "postalCode": "IV1 1AH",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ],
+        "details": {
+          "url": "https://www.scotcourts.gov.uk/the-courts/court-locations/inverness-sheriff-court-and-justice-of-the-peace-court"
+        }
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-1479",
+      "name": "Highlands and Islands Enterprise"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000849286"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

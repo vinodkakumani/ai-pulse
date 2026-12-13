@@ -1,0 +1,231 @@
+{
+  "id": "117656-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/117656-2026",
+  "title": "Heating Installation Services to Domestic Properties, Labour Only and Gas Servicing throughout Fife - Find a Tender",
+  "text": "Notice identifier: 117656-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07d0ac\n\nPublished 11 December 2026, 1:53pm\n\n# Heating Installation Services to Domestic Properties, Labour Only and Gas Servicing throughout Fife\n\nDescription\nFife Council requires a Framework for Heating Installation Services to Domestic Properties including labour only Elements and Gas\nServicing\n\nBuyer\nFife Council\nFife House, North Street, Glenrothes, UKM72, KY7 5LT, United Kingdom\n\nTotal value (estimated)\n£14,000,000 excluding VAT\n\nProcedure\nRestricted procedure\n\nCommon procurement vocabulary (CPV)\n45331100 - Central-heating installation work\n45333000 - Gas-fitting installation work\n\nPlace of performance\nUKM72\n\n## Lots\nLot 1\nFife Council is seeking to establish a multi-supplier Framework Agreement for the provision of Heating Installation Services throughout Fife.\nThe Framework Agreement will support Fife Council's Building Services in delivering planned heating installation and replacement programmes within domestic properties, supplementing the Council's directly employed workforce.\nThe scope of works will include, but is not limited to:\nComplete and partial gas central heating installations and replacements.\nBoiler-only replacements.\nRadiator installations and replacements.\nAssociated gas and electrical installation works.\nSystem flushing, cleaning and inhibitor treatment.\nInstallation of carbon monoxide detection systems.\nTesting, commissioning and certification.\nAssociated builderswork, making good and ancillary works.\nLabour-only heating installation works and other instructed works.\nThe Framework Agreement will be procured through a two-stage Restricted Procedure.\nStage 1 will involve assessment of applicants through the Single Procurement Document (SPD), including their economic and financial standing and technical and professional ability.\nFollowing completion of Stage 1, the Council intends to invite the five highest-ranked qualifying applicants to participate in Stage 2, subject to the shortlisting arrangements detailed in the procurement documentation.\nStage 2 will involve the submission and evaluation of tenders against the published award criteria.\nThe detailed specification, pricing schedules and contractual requirements will be issued to shortlisted applicants as part of the Stage 2 Invitation to Tender. Additional information: CW0356 will follow a two-stage Restricted Procedure. Applicants must submit an SPD at Stage 1 in accordance with the SPD Guidance. The Council intends to invite the five highest-ranked qualifying applicants to Stage 2, including any tied at fifth place. Shortlisted applicants will receive the Invitation to Tender. Clarifications must be submitted through PCS.\nValue: £14,000,000 excluding VAT\nContract term (estimated): 2 years\n\nConditions of participation\n- suitability: Applicants must demonstrate that all gas installation works will be undertaken by appropriately qualified and Gas Safe registered businesses and personnel.\nAll associated electrical installation works must be undertaken by suitably qualified and competent personnel, with the relevant business holding NICEIC or SELECT registration, or an equivalent recognised accreditation.\nWhere specialist works are undertaken by subcontractors, applicants must demonstrate that the relevant subcontractors hold the necessary registrations, accreditations and competencies.\nSupporting evidence must be provided upon request.\n\nTender submission deadline\n22 January 2027, 12:00pm\n\nSubmission address\nhttp://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "Heating Installation Services to Domestic Properties, Labour Only and Gas Servicing throughout Fife",
+    "buyer": "Fife Council",
+    "amount": 14000000,
+    "currency": "GBP",
+    "deadline": "2027-01-22",
+    "cpv": "45331100"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07d0ac",
+    "id": "117656-2026",
+    "date": "2026-12-11T13:53:19Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "This procurement will be conducted using a two-stage Restricted Procedure.\nApplicants must complete and submit the Single Procurement Document (SPD) in accordance with the accompanying SPD Guidance document.\nThe Council intends to invite the five highest-ranked qualifying applicants to Stage 2, subject to the published shortlisting and equal-scoring arrangements.\nApplicants should refer to the SPD Guidance for full details of the selection criteria, minimum requirements, evaluation methodology and submission instructions.\nAll clarification requests must be submitted through Public Contracts Scotland.                                                     Important: Serious Organised Crime\nFife Council's TN1 V2.5.docx specifically instructs officers to include the Council's SOC statement within the Contract Notice's Additional Information section.\nThis covers:\nProportionate supplier checks.\nPotential information sharing with Police Scotland.\nThe applicable SOC declaration requirements.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=850882.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nA sub-contract clause has been included in this contract. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2363\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nTenderers shall provide a Community Benefits delivery plan/ methodology as part of their tender submission, fully describing how they would intend to:-\nEngage with the targeted unemployed persons and demonstrate an understanding of their employment-related needs;\nEngage with or provide the employability services required to support the    targeted unemployed persons;\nWork with their sub-sub-contractors and suppliers who will provide the training placement and employment opportunities;\nEnsure that each employed individual has a high quality experience maximising their chances of gaining and sustaining longer term future employment, describing the likely various stages of involvement and support to be given.\n(SC Ref:850882)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=850882",
+    "initiationType": "tender",
+    "tender": {
+      "id": "CW0356",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Heating Installation Services to Domestic Properties, Labour Only and Gas Servicing throughout Fife",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "45331100",
+        "description": "Central-heating installation work"
+      },
+      "mainProcurementCategory": "works",
+      "description": "Fife Council requires a Framework for Heating Installation Services to Domestic Properties including labour only Elements and Gas\nServicing",
+      "value": {
+        "amount": 14000000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "Fife Council is seeking to establish a multi-supplier Framework Agreement for the provision of Heating Installation Services throughout Fife.\nThe Framework Agreement will support Fife Council's Building Services in delivering planned heating installation and replacement programmes within domestic properties, supplementing the Council's directly employed workforce.\nThe scope of works will include, but is not limited to:\nComplete and partial gas central heating installations and replacements.\nBoiler-only replacements.\nRadiator installations and replacements.\nAssociated gas and electrical installation works.\nSystem flushing, cleaning and inhibitor treatment.\nInstallation of carbon monoxide detection systems.\nTesting, commissioning and certification.\nAssociated builderswork, making good and ancillary works.\nLabour-only heating installation works and other instructed works.\nThe Framework Agreement will be procured through a two-stage Restricted Procedure.\nStage 1 will involve assessment of applicants through the Single Procurement Document (SPD), including their economic and financial standing and technical and professional ability.\nFollowing completion of Stage 1, the Council intends to invite the five highest-ranked qualifying applicants to participate in Stage 2, subject to the shortlisting arrangements detailed in the procurement documentation.\nStage 2 will involve the submission and evaluation of tenders against the published award criteria.\nThe detailed specification, pricing schedules and contractual requirements will be issued to shortlisted applicants as part of the Stage 2 Invitation to Tender. Additional information: CW0356 will follow a two-stage Restricted Procedure. Applicants must submit an SPD at Stage 1 in accordance with the SPD Guidance. The Council intends to invite the five highest-ranked qualifying applicants to Stage 2, including any tied at fifth place. Shortlisted applicants will receive the Invitation to Tender. Clarifications must be submitted through PCS.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Quality",
+                "type": "quality",
+                "description": "40"
+              },
+              {
+                "type": "price",
+                "description": "60"
+              }
+            ]
+          },
+          "value": {
+            "amount": 14000000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 720
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "Optional 2 year extension"
+          },
+          "secondStage": {
+            "minimumCandidates": 5,
+            "maximumCandidates": 5
+          },
+          "selectionCriteria": {
+            "description": "he Council intends to invite the five highest-ranked applicants who satisfy the mandatory exclusion and selection requirements to participate in Stage 2 of the Restricted Procedure.\nApplicants will be ranked according to their scores against the published technical and professional ability selection criteria, as detailed in the SPD Guidance document.\nWhere applicants achieve equal scores at fifth position, all applicants achieving that score may be invited to participate in Stage 2, subject to satisfying the mandatory selection requirements."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "45333000",
+              "description": "Gas-fitting installation work"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM72"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Fife wide"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+      "communication": {
+        "atypicalToolUrl": "http://www.publiccontractsscotland.gov.uk"
+      },
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "Applicants must demonstrate that all gas installation works will be undertaken by appropriately qualified and Gas Safe registered businesses and personnel.\nAll associated electrical installation works must be undertaken by suitably qualified and competent personnel, with the relevant business holding NICEIC or SELECT registration, or an equivalent recognised accreditation.\nWhere specialist works are undertaken by subcontractors, applicants must demonstrate that the relevant subcontractors hold the necessary registrations, accreditations and competencies.\nSupporting evidence must be provided upon request.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "contractTerms": {
+        "performanceTerms": "The successful contractors will be required to comply with the terms and conditions of the Framework Agreement and associated call-off contracts, including all applicable health and safety legislation, technical specifications, Gas Safe registration requirements, NICEIC/SELECT or equivalent electrical accreditation, insurance requirements and relevant statutory obligations.\nContractors will also be required to comply with the Council's requirements relating to quality assurance, programme delivery, environmental management, Fair Work First, supply chain management and prompt payment, as applicable.\nFull contract performance requirements will be detailed within the Stage 2 Invitation to Tender documentation.",
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "procurementMethod": "selective",
+      "procurementMethodDetails": "Restricted procedure",
+      "techniques": {
+        "hasFrameworkAgreement": true,
+        "frameworkAgreement": {
+          "maximumParticipants": 3
+        }
+      },
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-22T12:00:00Z"
+      },
+      "secondStage": {
+        "invitationDate": "2027-03-12T00:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 180
+        }
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "Fife Council",
+        "id": "GB-FTS-2273",
+        "identifier": {
+          "legalName": "Fife Council"
+        },
+        "address": {
+          "streetAddress": "Fife House, North Street",
+          "locality": "Glenrothes",
+          "region": "UKM72",
+          "postalCode": "KY7 5LT",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.fife.gov.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00187",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AUTHORITY",
+              "description": "Regional or local authority"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "01",
+              "description": "General public services"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Kirkcaldy Sheriff Court",
+        "id": "GB-FTS-71528",
+        "identifier": {
+          "legalName": "Kirkcaldy Sheriff Court"
+        },
+        "address": {
+          "streetAddress": "Whytescausway",
+          "locality": "Kirkcaldy",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-2273",
+      "name": "Fife Council"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000850882"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

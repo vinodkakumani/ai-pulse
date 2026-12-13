@@ -1,0 +1,204 @@
+{
+  "id": "117195-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/117195-2026",
+  "title": "Training for Mobile Device Repair, Digital Forensics - Find a Tender",
+  "text": "Notice identifier: 117195-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07cfab\n\nPublished 10 December 2026, 2:56pm\n\n# Training for Mobile Device Repair, Digital Forensics\n\nDescription\nThe Scottish Police Authority (“the Authority”) has a requirement for training for a number of its Digital Forensics Examiners on mobile phone repair. Full details are in the Invitation to Tender Document in the Attachments section of the PCST project.\n\nBuyer\nScottish Police Authority\n2 French Street, Dalmarnock, Glasgow, UKM, G40 4EH, United Kingdom\n\nTotal value (estimated)\n£150,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n71900000 - Laboratory services\n\nPlace of performance\nUKM\n\n## Lots\nLot 1\nAn FTS Open Tender. Full details are in the Invitation to Tender Document in the Attachments section of the PCST project and the Word Version of the Contract Notice attached therein. Additional information: Full details are in the Invitation to Tender Document in the Attachments section of the PCST project and the Word Version of the Contract Notice attached therein.\nValue: £150,000 excluding VAT\nContract term (estimated): 2 years\n\nConditions of participation\n- suitability: Full details (without Character limits) are in the  Word Version of the Contract Notice attached in the Attachments Section of the PCST project but include:-\nSPD Question 4A.1 Trade Registers\nIt is a requirement of this tender that if the Tenderer is UK based they must hold a valid registration with Companies House. Where the Tenderer is UK based but not registered at Companies House they must be able to verify to the SPA’s satisfaction that they are trading from the address provided in the tender and under the company name given.\nTenderers within the UK must confirm if they are registered under Companies House within this question.\nIf the Tenderer is based outwith the UK they must be enrolled in the relevant professional or trade register appropriate to their country as described in Schedule 5 of the Public Contracts (Scotland) Regulations 2015.\n\nTender submission deadline\n12 January 2027, 12:00pm\n\nSubmission address\nhttps://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+  "gold": {
+    "title": "Training for Mobile Device Repair, Digital Forensics",
+    "buyer": "Scottish Police Authority",
+    "amount": 150000,
+    "currency": "GBP",
+    "deadline": "2027-01-12",
+    "cpv": "71900000"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07cfab",
+    "id": "117195-2026",
+    "date": "2026-12-10T14:56:17Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "Full details (without Character limits) are in the  Word Version of the Contract Notice attached in the Attachments Section of the PCST project.\nThe buyer is using PCS-Tender to conduct this ITT exercise. The Project code is 33307. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\n(SC Ref:850798)",
+    "initiationType": "tender",
+    "tender": {
+      "id": "Reference number: PROC 26-3612",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Training for Mobile Device Repair, Digital Forensics",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "71900000",
+        "description": "Laboratory services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "The Scottish Police Authority (“the Authority”) has a requirement for training for a number of its Digital Forensics Examiners on mobile phone repair. Full details are in the Invitation to Tender Document in the Attachments section of the PCST project.",
+      "value": {
+        "amount": 150000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "An FTS Open Tender. Full details are in the Invitation to Tender Document in the Attachments section of the PCST project and the Word Version of the Contract Notice attached therein. Additional information: Full details are in the Invitation to Tender Document in the Attachments section of the PCST project and the Word Version of the Contract Notice attached therein.",
+          "value": {
+            "amount": 150000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 720
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "3 periods of up to 1 year duration (up to 5 year total contract length)"
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "deliveryAddresses": [
+            {
+              "region": "UKM"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Scotland Wide"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.publictendersscotland.publiccontractsscotland.gov.uk/esop/pts-host/public/pts/web/login.html",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "Full details (without Character limits) are in the  Word Version of the Contract Notice attached in the Attachments Section of the PCST project but include:-\nSPD Question 4A.1 Trade Registers\nIt is a requirement of this tender that if the Tenderer is UK based they must hold a valid registration with Companies House. Where the Tenderer is UK based but not registered at Companies House they must be able to verify to the SPA’s satisfaction that they are trading from the address provided in the tender and under the company name given.\nTenderers within the UK must confirm if they are registered under Companies House within this question.\nIf the Tenderer is based outwith the UK they must be enrolled in the relevant professional or trade register appropriate to their country as described in Schedule 5 of the Public Contracts (Scotland) Regulations 2015.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "contractTerms": {
+        "performanceTerms": "Full details (without Character limits) are in the  Word Version of the Contract Notice attached in the Attachments Section of the PCST project.",
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-12T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 180
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2027-01-12T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-01-12T12:00:00Z",
+        "address": {
+          "streetAddress": "Glasgow, Scotland"
+        },
+        "description": "Bids will be opened by a member of the Procurement team only after the Time Limit for receipt of Tenders."
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "Scottish Police Authority",
+        "id": "GB-FTS-163120",
+        "identifier": {
+          "legalName": "Scottish Police Authority"
+        },
+        "address": {
+          "streetAddress": "2 French Street, Dalmarnock",
+          "locality": "Glasgow",
+          "region": "UKM",
+          "postalCode": "G40 4EH",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.spa.police.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA19762",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "03",
+              "description": "Public order and safety"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Court of Session",
+        "id": "GB-FTS-12375",
+        "identifier": {
+          "legalName": "Court of Session"
+        },
+        "address": {
+          "locality": "Edinburgh",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ],
+        "details": {
+          "url": "https://www.scotcourts.gov.uk/"
+        }
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-163120",
+      "name": "Scottish Police Authority"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000850798"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "083956-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/083956-2026",
+  "title": "Digital Consent and Sharing Decision Making Solution - Find a Tender",
+  "text": "Notice identifier: 083956-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-06f26b\n\nPublished 4 September 2026, 2:51pm\n\n# Digital Consent and Sharing Decision Making Solution\n\nDescription\nInvitation to Tender for the Provision of a Digital Consent and Sharing Decision Making Solution.\n\nBuyer\nSouth Tees Hospitals NHS Foundation Trust\nThe James Cook University Hospital, Marton Road, Middlesbrough, UKC1, TS4 3BW, United Kingdom\n\nTotal value (estimated)\n£135,018 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72222300 - Information technology services\n48814400 - Clinical information system\n\nPlace of performance\nUKC1\n\n## Lots\nLot 1\nInvitation to Tender for the Provision of a Digital Consent and Sharing Decision Making Solution. Contract commencement date January 2027. <br/>Contract Duration 36 months (with the option of 2 x 12 month extension periods)\nValue: £112,515 excluding VAT\nContract term (estimated): 4 January 2027 to 3 January 2030, 11:59pm\n\nTender submission deadline\n29 September 2026, 1:00am\n\nSubmission address\nhttps://atamis-1928.my.site.com/s/Welcome",
+  "gold": {
+    "title": "Digital Consent and Sharing Decision Making Solution",
+    "buyer": "South Tees Hospitals NHS Foundation Trust",
+    "amount": 135018,
+    "currency": "GBP",
+    "deadline": "2026-09-29",
+    "cpv": "72222300"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-09-04",
+  "release": {
+    "ocid": "ocds-h6vhtk-06f26b",
+    "id": "083956-2026",
+    "date": "2026-09-04T14:51:10+01:00",
+    "tag": [
+      "tender"
+    ],
+    "initiationType": "tender",
+    "tender": {
+      "id": "C464968",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Digital Consent and Sharing Decision Making Solution",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72222300",
+        "description": "Information technology services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Invitation to Tender for the Provision of a Digital Consent and Sharing Decision Making Solution.",
+      "value": {
+        "amount": 135018,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "Invitation to Tender for the Provision of a Digital Consent and Sharing Decision Making Solution. Contract commencement date January 2027. <br/>Contract Duration 36 months (with the option of 2 x 12 month extension periods)",
+          "value": {
+            "amount": 112515,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "startDate": "2027-01-04T00:00:00Z",
+            "endDate": "2030-01-03T23:59:59Z"
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "The option of 2 x 12 month extension periods."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": true,
+          "options": {
+            "description": "The option of 2 x 12 month extension periods."
+          },
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "48814400",
+              "description": "Clinical information system"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKC1"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "University Hospital Tees (South Tees Hospitals NHS Foundation Trust and North Tees and Hartlepool NHS Foundation Trust)"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission",
+        "written"
+      ],
+      "submissionMethodDetails": "https://atamis-1928.my.site.com/s/Welcome",
+      "communication": {
+        "atypicalToolUrl": "https://atamis-1928.my.site.com/s/Welcome"
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-09-29"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2027-01-27T23:59:59Z"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-09-04T15:00:00+01:00"
+      },
+      "bidOpening": {
+        "date": "2026-09-04T15:00:00+01:00"
+      },
+      "hasRecurrence": true
+    },
+    "parties": [
+      {
+        "name": "South Tees Hospitals NHS Foundation Trust",
+        "id": "GB-FTS-45020",
+        "identifier": {
+          "legalName": "South Tees Hospitals NHS Foundation Trust"
+        },
+        "address": {
+          "streetAddress": "The James Cook University Hospital, Marton Road",
+          "locality": "Middlesbrough",
+          "region": "UKC1",
+          "postalCode": "TS4 3BW",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.southtees.nhs.uk",
+          "buyerProfile": "https://www.southtees.nhs.uk",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "07",
+              "description": "Health"
+            }
+          ]
+        }
+      },
+      {
+        "name": "South Tees Hospitals NHS Foundation Trust",
+        "id": "GB-FTS-142334",
+        "identifier": {
+          "legalName": "South Tees Hospitals NHS Foundation Trust"
+        },
+        "address": {
+          "streetAddress": "2 Eggleston Court",
+          "locality": "Middlesbrough",
+          "postalCode": "TS2 1RU",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ],
+        "details": {
+          "url": "https://www.southtees.nhs.uk/"
+        }
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-45020",
+      "name": "South Tees Hospitals NHS Foundation Trust"
+    },
+    "language": "en"
+  }
+}

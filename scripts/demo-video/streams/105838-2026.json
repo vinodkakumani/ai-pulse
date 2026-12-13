@@ -1,0 +1,93 @@
+{
+  "task": "105838-2026",
+  "model": "gemini-3.5-flash-lite",
+  "today": "2026-12-13",
+  "capturedAt": "2026-12-13T16:52:33.779Z",
+  "ok": true,
+  "retried": false,
+  "ttftMs": 759,
+  "latencyMs": 1620,
+  "usage": {
+    "input": 869,
+    "output": 345
+  },
+  "costUsd": 0.0011232,
+  "verdict": {
+    "score": 70,
+    "confidence": "medium",
+    "verdict": "bid",
+    "rationale": "The requirement for data platforms and software development aligns closely with core IT services strengths. However, contract value and specific eligibility criteria are not stated in the notice.",
+    "risks": [
+      "Contract value not stated",
+      "Eligibility criteria located in tender documents",
+      "Exact scope of POS integration needs verification"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "chunks": [
+        {
+          "t": 759,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"{\\n  \\\"is_tender\\\": true\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 9,\"totalTokenCount\": 878,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 812,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \",\\n  \\\"notice_type\\\": \\\"tender\\\",\\n  \\\"title\\\": \\\"Retail Data Management, Analytics and Automation\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 33,\"totalTokenCount\": 902,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 867,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\",\\n  \\\"buyer\\\": {\\n    \\\"name\\\": \\\"London Luton Airport Operations Limited\\\",\\n    \\\"country\\\":\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 57,\"totalTokenCount\": 926,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 948,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" \\\"GB\\\"\\n  },\\n  \\\"reference\\\": \\\"105838-2026\\\",\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 81,\"totalTokenCount\": 950,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1005,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\n  \\\"value\\\": {\\n    \\\"amount\\\": null,\\n    \\\"currency\\\": null,\\n    \\\"basis\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 105,\"totalTokenCount\": 974,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1092,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\": \\\"unknown\\\"\\n  },\\n  \\\"deadline\\\": \\\"2027-01-08\\\",\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 129,\"totalTokenCount\": 998,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1171,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\n  \\\"location\\\": \\\"UKH21\\\",\\n  \\\"cpv_codes\\\": [\\n    \\\"7\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 153,\"totalTokenCount\": 1022,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1222,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"2000000\\\",\\n    \\\"48000000\\\"\\n  ],\\n  \\\"eligibility\\\": [],\\n  \\\"requirements_source\\\": \\\"in_documents\\\",\\n  \\\"summary\\\": \\\"London Luton Airport\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 204,\"totalTokenCount\": 1073,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1285,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" requires an automated, scalable sales and analytics solution for Duty Free and terminal retail, integrating with multiple POS systems to provide reporting\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 228,\"totalTokenCount\": 1097,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1341,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" and insights.\\\",\\n  \\\"fit\\\": {\\n    \\\"score\\\": 70,\\n    \\\"confidence\\\": \\\"medium\\\",\\n    \\\"\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 257,\"totalTokenCount\": 1126,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1422,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"verdict\\\": \\\"bid\\\",\\n    \\\"rationale\\\": \\\"The requirement for data platforms and software development aligns closely with core\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 282,\"totalTokenCount\": 1151,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1480,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" IT services strengths. However, contract value and specific eligibility criteria are not stated in the notice.\\\",\\n    \\\"risks\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 306,\"totalTokenCount\": 1175,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1541,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\": [\\n      \\\"Contract value not stated\\\",\\n      \\\"Eligibility criteria located in tender documents\\\",\\n      \\\"Exact\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 330,\"totalTokenCount\": 1199,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1608,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" scope of POS integration needs verification\\\"\\n    ]\\n  }\\n}\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 345,\"totalTokenCount\": 1214,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        },
+        {
+          "t": 1613,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3vHrRQNOybU+CHq1rDo2Zp2mCqH6xhyR0ERR/vcpksLxW810ZROtgAyVNgQWzq9jNJfPnovIwoFiMlNa0nnii9zGHmB4cEvOyrjAB2CXaFyZyZKtb3GKBk2+P9GeQ+Ye51UTTfo7Z2YV57cbNoJ+A7pHmh9h4NEh8K3yIAoDKfif+FDIjWNRy1rKqorXjgTM0VqUxhMPH1a08Af2E8=\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 869,\"candidatesTokenCount\": 345,\"totalTokenCount\": 1214,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 869}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"UM0ea6v1FuKm0r4P6pKmoAE\"}\r\n\r\n"
+        }
+      ]
+    }
+  ]
+}

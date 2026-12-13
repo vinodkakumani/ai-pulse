@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tender Scout settings</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <style>
+    body { max-width: 640px; margin: 32px auto; padding: 0 20px; }
+    label { display: block; font-weight: 600; margin: 18px 0 6px; }
+    input, textarea { width: 100%; font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+    textarea { min-height: 140px; resize: vertical; }
+    .hint { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Tender Scout settings</h1>
+  <p class="muted">Keys stay in this browser (chrome.storage.local) and are sent only to the model provider you pick.</p>
+
+  <label for="model">Model</label>
+  <select id="model"></select>
+
+  <label for="gemini">Gemini API key</label>
+  <input id="gemini" type="password" autocomplete="off" placeholder="AIza…">
+  <p class="hint">From Google AI Studio. Used for Gemini Flash and Flash-Lite.</p>
+
+  <label for="anthropic">Anthropic API key (optional)</label>
+  <input id="anthropic" type="password" autocomplete="off" placeholder="sk-ant-…">
+  <p class="hint">Only needed for Claude Haiku.</p>
+
+  <label for="profile">Your company profile</label>
+  <textarea id="profile"></textarea>
+  <p class="hint">What you do, size, certifications, typical contract value, what you never bid for. Fit scores are judged against this.</p>
+
+  <div class="row"><button id="save" class="primary">Save</button><span id="saved" class="muted" hidden>Saved</span></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

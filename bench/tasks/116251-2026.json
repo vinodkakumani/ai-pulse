@@ -1,0 +1,200 @@
+{
+  "id": "116251-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/116251-2026",
+  "title": "Hospitality and Events Management System - Find a Tender",
+  "text": "Notice identifier: 116251-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07cdb6\n\nPublished 8 December 2026, 3:50pm\n\n# Hospitality and Events Management System\n\nDescription\nHospitality and Events Management System\n\nBuyer\nHistoric Environment Scotland\nLongmore House, Salisbury Place, Edinburgh, UKM75, EH9 1SH, United Kingdom\n\nTotal value (estimated)\n£100,000 excluding VAT\n\nProcedure\nRestricted procedure\n\nCommon procurement vocabulary (CPV)\n72000000 - IT services: consulting, software development, Internet and support\n\nPlace of performance\nUKM75\n\n## Lots\nLot 1\nHistoric Environment Scotland (HES) is seeking a cloud-based SaaS (Software as a Service) platform solution to manage the customer journey for commercial venue hire, private events, community bookings and weddings at selected sites. The events system should manage initial enquiries through to planning stages, hold floor plan/visuals, financials, centralised calendar, take payments and post event feedback. Following implementation ongoing hosting, support and maintenance will then be required.\nValue: £100,000 excluding VAT\nContract term (estimated): 1 year\n\nConditions of participation\n- economic: HES use Scotbis, an independent provider of business credit reports, to assess the financial standing of tenderers. The overall aim of this assessment is to ensure, as far as possible, that any potential Supplier will not have financial difficulties that endanger their ability to perform the Contract. If financial information cannot be gained from that source Historic Environment Scotland will request that you provide full audited accounts for the last full financial year. If Suppliers cannot provide any of the assurances as detailed above, and it is determined by HES that your financial strength is not adequate, then your company may not pass the financial evaluation. If you can provide the assurances as detailed above, HES may explore these options with you before determining whether your company can be taken forward in this procurement exercise. Bank details may also be sought to support the above.\n\nTender submission deadline\n19 January 2027, 12:00pm\n\nSubmission address\nhttps://www.publiccontractsscotland.gov.uk/",
+  "gold": {
+    "title": "Hospitality and Events Management System",
+    "buyer": "Historic Environment Scotland",
+    "amount": 100000,
+    "currency": "GBP",
+    "deadline": "2027-01-19",
+    "cpv": "72000000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07cdb6",
+    "id": "116251-2026",
+    "date": "2026-12-08T15:50:15Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "NOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=849919.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nCommunity benefits will be included within the quality schedule at stage two of this procurement process.\n(SC Ref:849919)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=849919",
+    "initiationType": "tender",
+    "tender": {
+      "id": "HES/C/4375",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Hospitality and Events Management System",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72000000",
+        "description": "IT services: consulting, software development, Internet and support"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Hospitality and Events Management System",
+      "value": {
+        "amount": 100000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "Historic Environment Scotland (HES) is seeking a cloud-based SaaS (Software as a Service) platform solution to manage the customer journey for commercial venue hire, private events, community bookings and weddings at selected sites. The events system should manage initial enquiries through to planning stages, hold floor plan/visuals, financials, centralised calendar, take payments and post event feedback. Following implementation ongoing hosting, support and maintenance will then be required.",
+          "value": {
+            "amount": 100000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 360
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "HES will have the option to extend the contract beyond the initial twelve month term for two further one year periods (1+1+1 contract) giving a maximum possible contract length of three years."
+          },
+          "secondStage": {
+            "minimumCandidates": 5,
+            "maximumCandidates": 5
+          },
+          "selectionCriteria": {
+            "description": "Suppliers will be selected based on their response to the SPD. There is a weighted question which will be scored. The top 5 candidates will be taken forward to the next stage. HES reserves the right to invite more than this number depending on the range of submissions received."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": true,
+          "options": {
+            "description": "The Contracting Authority reserves the right to request additional deliveries by the Successful Tenderer, either intended as partial replacement of supplies or installations or as extensions of existing supplies and installations. The Contracting Authority may at it's sole discretion exercise this option."
+          },
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "deliveryAddresses": [
+            {
+              "region": "UKM75"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.publiccontractsscotland.gov.uk/",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "economic",
+            "description": "HES use Scotbis, an independent provider of business credit reports, to assess the financial standing of tenderers. The overall aim of this assessment is to ensure, as far as possible, that any potential Supplier will not have financial difficulties that endanger their ability to perform the Contract. If financial information cannot be gained from that source Historic Environment Scotland will request that you provide full audited accounts for the last full financial year. If Suppliers cannot provide any of the assurances as detailed above, and it is determined by HES that your financial strength is not adequate, then your company may not pass the financial evaluation. If you can provide the assurances as detailed above, HES may explore these options with you before determining whether your company can be taken forward in this procurement exercise. Bank details may also be sought to support the above.",
+            "minimum": "Professional Indemnity Insurance - 5 million GBP\nPublic and Products Liability - 10 million GBP\nEmployers Liability - 5 million GBP\nCyber Insurance - for such amount as the Supplier, acting reasonably, considers appropriate having regard to the Supplier's obligations and potential liability under the Contract.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "procurementMethod": "selective",
+      "procurementMethodDetails": "Restricted procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-19T12:00:00Z"
+      },
+      "secondStage": {
+        "invitationDate": "2027-02-05T00:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 150
+        }
+      },
+      "hasRecurrence": true,
+      "contractTerms": {
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "recurrence": {
+        "description": "Three years from contract award, subject to continued requirement and available budget."
+      }
+    },
+    "parties": [
+      {
+        "name": "Historic Environment Scotland",
+        "id": "GB-FTS-1169",
+        "identifier": {
+          "legalName": "Historic Environment Scotland"
+        },
+        "address": {
+          "streetAddress": "Longmore House, Salisbury Place",
+          "locality": "Edinburgh",
+          "region": "UKM75",
+          "postalCode": "EH9 1SH",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer",
+          "centralPurchasingBody"
+        ],
+        "details": {
+          "url": "http://historicenvironment.scot",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00164",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "NATIONAL_AGENCY",
+              "description": "National or federal agency/office"
+            },
+            {
+              "scheme": "COFOG",
+              "description": "Tourism, heritage, conservation, built environment"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Edinburgh Sheriff Court",
+        "id": "GB-FTS-1033",
+        "identifier": {
+          "legalName": "Edinburgh Sheriff Court"
+        },
+        "address": {
+          "locality": "Edinburgh",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-1169",
+      "name": "Historic Environment Scotland"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000849919"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

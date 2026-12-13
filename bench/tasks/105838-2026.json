@@ -1,0 +1,188 @@
+{
+  "id": "105838-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/105838-2026",
+  "title": "Retail Data Management, Analytics and Automation - Find a Tender",
+  "text": "Notice identifier: 105838-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07b6cb\n\nPublished 6 November 2026, 3:17pm\n\n# Retail Data Management, Analytics and Automation\n\nDescription\nLondon Luton Airport Operations Limited (“LLA”) is voluntarily advertising this opportunity through Find a Tender solely to enhance the profile and visibility of the opportunity. LLA does not consider to be subject to the Procurement Act 2023 and publication of this notice does not constitute an acceptance that the Procurement Act 2023 applies to LLA or to this procurement.\nThis tender is for an automated, scalable sales and analytics solution for Duty Free and terminal retail, integrating with multiple POS systems to provide accurate reporting and actionable insights.\n\nBuyer\nLondon Luton Airport Operations Limited\nPercival House, Percival Way, Luton, UK, LU2 9NU, United Kingdom\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72000000 - IT services: consulting, software development, Internet and support\n48000000 - Software package and information systems\n\nPlace of performance\nUKH21\n\n## Lots\nLot 1\nAn automated, scalable sales and analytics solution for Duty Free and terminal retail, integrating with multiple POS systems to provide accurate reporting and actionable insights.\nContract term (estimated): 2 years\n\nTender submission deadline\n8 January 2027, 12:00pm\n\nSubmission address\nhttps://london-luton.ukp.app.jaggaer.com/go/29502076019E2741C182",
+  "gold": {
+    "title": "Retail Data Management, Analytics and Automation",
+    "buyer": "London Luton Airport Operations Limited",
+    "amount": null,
+    "currency": null,
+    "deadline": "2027-01-08",
+    "cpv": "72000000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07b6cb",
+    "id": "105838-2026",
+    "date": "2026-11-06T15:17:51Z",
+    "tag": [
+      "tender"
+    ],
+    "initiationType": "tender",
+    "tender": {
+      "id": "L26004",
+      "legalBasis": {
+        "id": "32014L0025",
+        "scheme": "CELEX"
+      },
+      "title": "Retail Data Management, Analytics and Automation",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72000000",
+        "description": "IT services: consulting, software development, Internet and support"
+      },
+      "mainProcurementCategory": "services",
+      "description": "London Luton Airport Operations Limited (“LLA”) is voluntarily advertising this opportunity through Find a Tender solely to enhance the profile and visibility of the opportunity. LLA does not consider to be subject to the Procurement Act 2023 and publication of this notice does not constitute an acceptance that the Procurement Act 2023 applies to LLA or to this procurement.\nThis tender is for an automated, scalable sales and analytics solution for Duty Free and terminal retail, integrating with multiple POS systems to provide accurate reporting and actionable insights.",
+      "lots": [
+        {
+          "id": "1",
+          "description": "An automated, scalable sales and analytics solution for Duty Free and terminal retail, integrating with multiple POS systems to provide accurate reporting and actionable insights.",
+          "contractPeriod": {
+            "durationInDays": 720
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "There is an option to extend for an additional 12 months."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "48000000",
+              "description": "Software package and information systems"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKH21"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission",
+        "written"
+      ],
+      "submissionMethodDetails": "https://london-luton.ukp.app.jaggaer.com/go/29502076019E2741C182",
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "otherRequirements": {
+        "reductionCriteria": "Please see tender documents for full details."
+      },
+      "submissionTerms": {
+        "depositsGuarantees": "No",
+        "languages": [
+          "en"
+        ]
+      },
+      "contractTerms": {
+        "performanceTerms": "Please see tender documents for full details.",
+        "electronicInvoicingPolicy": "allowed"
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "techniques": {
+        "hasFrameworkAgreement": true,
+        "frameworkAgreement": {
+          "maximumParticipants": 1
+        }
+      },
+      "tenderPeriod": {
+        "endDate": "2027-01-08T12:00:00Z"
+      },
+      "awardPeriod": {
+        "startDate": "2027-01-08T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-01-08T12:00:00Z"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "London Luton Airport Operations Limited",
+        "id": "GB-FTS-18824",
+        "identifier": {
+          "legalName": "London Luton Airport Operations Limited"
+        },
+        "address": {
+          "streetAddress": "Percival House, Percival Way",
+          "locality": "Luton",
+          "region": "UK",
+          "postalCode": "LU2 9NU",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://london-luton.ukp.app.jaggaer.com/esop/ogc-host/public/london_luton_airport_operations/web/login.html?_ncp=1726217150488.823877-1LLA",
+          "classifications": [
+            {
+              "scheme": "TED_CE_ACTIVITY",
+              "id": "AIRPORT_RELATED_ACTIVITIES",
+              "description": "Airport-related activities"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Not applicable",
+        "id": "GB-FTS-3332",
+        "identifier": {
+          "legalName": "Not applicable"
+        },
+        "address": {
+          "locality": "Not applicable",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody",
+          "mediationBody"
+        ]
+      },
+      {
+        "name": "Not applicable",
+        "id": "GB-FTS-188241",
+        "identifier": {
+          "legalName": "Not applicable"
+        },
+        "address": {
+          "locality": "Not applicable",
+          "postalCode": "No",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewContactPoint"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-18824",
+      "name": "London Luton Airport Operations Limited"
+    },
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

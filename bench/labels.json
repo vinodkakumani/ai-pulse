@@ -1,0 +1,134 @@
+{
+  "103079-2026": {
+    "verdict": "consider",
+    "why": "£1.25m SaaS CRM/MIS: in range and in our build/host lane, but the buyer wants an existing SaaS product, which we'd need to partner for."
+  },
+  "105838-2026": {
+    "verdict": "bid",
+    "why": "Retail data management, analytics and automation is our data-platform core. 2-year term, no hard pass/fail barriers listed."
+  },
+  "106518-2026": {
+    "verdict": "skip",
+    "why": "Off-the-shelf leisure management product, PCI DSS required (not held), and closes 18 Dec, 5 days out."
+  },
+  "106733-2026": {
+    "verdict": "skip",
+    "why": "Mobile voice and data network services, £50m: telecoms, not IT services, and 12× our biggest contract."
+  },
+  "109031-2026": {
+    "verdict": "skip",
+    "why": "Packaged timetabling platform (a product we don't have), closes 18 Dec, 5 days out."
+  },
+  "111530-2026": {
+    "verdict": "skip",
+    "why": "Data-centre power, cooling, fire and BMS maintenance is facilities/M&E work, not IT services."
+  },
+  "114851-2026": {
+    "verdict": "skip",
+    "why": "Hard fail: turnover must be at least £15m (ours is £4m); £88m contract."
+  },
+  "116251-2026": {
+    "verdict": "consider",
+    "why": "£100k events management system: small and in our software lane, but the buyer probably wants a packaged product; financial check only."
+  },
+  "116914-2026": {
+    "verdict": "consider",
+    "why": "Hosted HR software with migration/integration: implementation fits us, but the core is a product we'd have to partner for."
+  },
+  "108678-2026": {
+    "verdict": "skip",
+    "why": "Place marketing and promotion, not IT."
+  },
+  "110343-2026": {
+    "verdict": "skip",
+    "why": "Destination marketing and convention bureau, not IT."
+  },
+  "116721-2026": {
+    "verdict": "skip",
+    "why": "Psychological first aid and counselling: clinical/care service."
+  },
+  "117010-2026": {
+    "verdict": "skip",
+    "why": "Clinical telemedicine services (excluded: clinical)."
+  },
+  "117195-2026": {
+    "verdict": "skip",
+    "why": "Hands-on mobile phone repair training: not our service."
+  },
+  "117275-2026": {
+    "verdict": "skip",
+    "why": "Cladding and fire-stopping construction works (excluded: construction)."
+  },
+  "117375-2026": {
+    "verdict": "skip",
+    "why": "GP primary care services (excluded: clinical)."
+  },
+  "117384-2026": {
+    "verdict": "skip",
+    "why": "Insurance cover, not IT."
+  },
+  "117434-2026": {
+    "verdict": "skip",
+    "why": "Technical accounting advice, not IT."
+  },
+  "117656-2026": {
+    "verdict": "skip",
+    "why": "Gas heating installation, Gas Safe required (excluded: construction/trades)."
+  },
+  "104444-2026": {
+    "verdict": "consider",
+    "why": "£65k cyber-resilience pilot for manufacturing SMEs: we hold ISO 27001/CE+, but OT/industrial cyber advisory isn't a listed strength."
+  },
+  "108745-2026": {
+    "verdict": "consider",
+    "why": "£250k lab information management system: in range, but the buyer wants a LIMS product; we'd implement/partner."
+  },
+  "058324-2026": {
+    "verdict": "skip",
+    "why": "EV charge-point operator concession: infrastructure operation, not IT services."
+  },
+  "062884-2026": {
+    "verdict": "skip",
+    "why": "£3m SaaS workforce-management framework: product-led and twice our typical top contract."
+  },
+  "066896-2026": {
+    "verdict": "consider",
+    "why": "£160k AI insight/knowledge repository: fits data + software, but asks for a platform provider and £2m cyber / £5m EL insurance."
+  },
+  "067528-2026": {
+    "verdict": "skip",
+    "why": "Film scanner equipment: hardware supply (excluded)."
+  },
+  "073604-2026": {
+    "verdict": "skip",
+    "why": "Clinical EPR product, and judged on publication day it closes the next day."
+  },
+  "079024-2026": {
+    "verdict": "skip",
+    "why": "IDOX licence renewal: incumbent vendor's product, one day to deadline."
+  },
+  "082222-2026": {
+    "verdict": "skip",
+    "why": "£29m customer engagement platform framework: far above our size."
+  },
+  "083956-2026": {
+    "verdict": "consider",
+    "why": "£135k digital consent solution for an NHS trust: buildable, but likely wants an existing clinical product."
+  },
+  "085492-2026": {
+    "verdict": "consider",
+    "why": "£243k learning management system replacement: implementation fits, LMS product needed."
+  },
+  "091992-2026": {
+    "verdict": "bid",
+    "why": "£200k data platform consultancy over 18 months: exactly our data-platform service, no hard barriers."
+  },
+  "093954-2026": {
+    "verdict": "skip",
+    "why": "Equipment asset tracking for clinical kit: tags/hardware-led, 90-day term."
+  },
+  "101965-2026": {
+    "verdict": "skip",
+    "why": "£20m on-bus display hardware: hardware supply, far too big."
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "079024-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/079024-2026",
+  "title": "IDOX License renewal - Find a Tender",
+  "text": "Notice identifier: 079024-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-06e7b7\n\nPublished 19 August 2026, 2:03pm\n\n# IDOX License renewal\n\nDescription\nSoftware as a service\n\nBuyer\nGloucestershire County Council\nShire Hall, Westgate Street, Gloucester, UK, GL12TG, United Kingdom\n\nProcedure\nRestricted procedure\n\nCommon procurement vocabulary (CPV)\n72260000 - Software-related services\n\nPlace of performance\nUK\n\n## Lots\nLot 1\nsoftware as a service\nValue: £70,000 excluding VAT\nContract term (estimated): 3 years\n\nTender submission deadline\n20 August 2026, 1:00am",
+  "gold": {
+    "title": "IDOX License renewal",
+    "buyer": "Gloucestershire County Council",
+    "amount": 70000,
+    "currency": "GBP",
+    "deadline": "2026-08-20",
+    "cpv": "72260000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-08-19",
+  "release": {
+    "ocid": "ocds-h6vhtk-06e7b7",
+    "id": "079024-2026",
+    "date": "2026-08-19T14:03:27+01:00",
+    "tag": [
+      "tender"
+    ],
+    "initiationType": "tender",
+    "tender": {
+      "id": "ocds-h6vhtk-06e7b7",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "IDOX License renewal",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72260000",
+        "description": "Software-related services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Software as a service",
+      "lots": [
+        {
+          "id": "1",
+          "description": "software as a service",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "type": "price"
+              }
+            ]
+          },
+          "value": {
+            "amount": 70000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 1080
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "deliveryAddresses": [
+            {
+              "region": "UK"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "participationFees": [
+        {
+          "id": "1",
+          "type": [
+            "document"
+          ]
+        }
+      ],
+      "submissionMethod": [
+        "written"
+      ],
+      "procurementMethod": "selective",
+      "procurementMethodDetails": "Restricted procedure",
+      "tenderPeriod": {
+        "endDate": "2026-08-20"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ]
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "Gloucestershire County Council",
+        "id": "GB-FTS-185932",
+        "identifier": {
+          "legalName": "Gloucestershire County Council",
+          "id": "PZHT-7473-ZVPN",
+          "schemeEntered": "Public Services"
+        },
+        "address": {
+          "streetAddress": "Shire Hall, Westgate Street",
+          "locality": "Gloucester",
+          "region": "UK",
+          "postalCode": "GL12TG",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.gloucestershire.gov.uk",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AUTHORITY",
+              "description": "Regional or local authority"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "01",
+              "description": "General public services"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Gloucestershire County Council",
+        "id": "GB-FTS-3499",
+        "identifier": {
+          "legalName": "Gloucestershire County Council"
+        },
+        "address": {
+          "locality": "Gloucester",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-185932",
+      "name": "Gloucestershire County Council"
+    },
+    "language": "en"
+  }
+}

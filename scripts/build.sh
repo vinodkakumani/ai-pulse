@@ -21,7 +21,7 @@ fi
 rm -rf dist && mkdir -p dist
 ZIP="dist/ai-pulse-v${MANIFEST_VERSION}.zip"
 # -X: no extra file attributes, so the same sources give the same zip
-zip -qrX "$ZIP" manifest.json icons src -x '*.DS_Store'
+zip -qrX "$ZIP" manifest.json icons src -x '*.DS_Store' 'src/core/tender/*'  # tender core ships only in Tender Scout
 (cd dist && sha256sum "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
 echo "built $ZIP ($(wc -c < "$ZIP") bytes)"
 [[ -n "${GITHUB_OUTPUT:-}" ]] && echo "zip=$ZIP" >> "$GITHUB_OUTPUT"

@@ -5,3 +5,7 @@ dist/
 video/
 .wrangler/
 .dev.vars
+extensions/tender-scout/core/
+bench/.cache/
+.env
+.env.*

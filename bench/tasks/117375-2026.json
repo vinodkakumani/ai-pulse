@@ -1,0 +1,183 @@
+{
+  "id": "117375-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/117375-2026",
+  "title": "Primary Care Tender BHH ED - Find a Tender",
+  "text": "Notice identifier: 117375-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07d007\n\nPublished 11 December 2026, 8:08am\n\n# Primary Care Tender BHH ED\n\nDescription\nThis is a competitive process for Primary Care Services (GP) for Birmingham Heartlands Hospital. The full details of the service can be found within the service specification on the tender portal (Atamis) ref number C462825. Estimated dates for this contract are from 01.04.27 to 31.03.2029 with a possible extension of 2 years. (1+1).\n\nBuyer\nUniversity Hospitals Birmingham NHS Foundation Trust\nMindelsohn Way, Birmingham, UKG3, B15 2WB, United Kingdom\n\nTotal value (estimated)\n£3,652,900.16 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n85121100 - General-practitioner services\n\nPlace of performance\nUK\n\n## Lots\nLot 1\nAll information can be found within tender documents on Atamis. Additional information: All information available via the tender portal\nValue: £3,652,900.16 excluding VAT\nContract term (estimated): 2 years\n\nTender submission deadline\n12 January 2027, 12:00pm\n\nSubmission address\nhttps://atamis-1928.my.site.com/s/Welcome",
+  "gold": {
+    "title": "Primary Care Tender BHH ED",
+    "buyer": "University Hospitals Birmingham NHS Foundation Trust",
+    "amount": 3652900.16,
+    "currency": "GBP",
+    "deadline": "2027-01-12",
+    "cpv": "85121100"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07d007",
+    "id": "117375-2026",
+    "date": "2026-12-11T08:08:05Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "his is a Provider Selection Regime (PSR) Contract Notice. The awarding of this contract is subject to the Health Care Services (Provider Selection Regime) Regulations 2023. For the avoidance of doubt, the provisions of the Public Contracts Regulations 2015 do not apply to this award.<br/><br/>All procurement documents can be found on the portal and should be submitted via Atamis. All contract award criteria and assessment criteria can be found on the tender documents.",
+    "initiationType": "tender",
+    "tender": {
+      "id": "C462825",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Primary Care Tender BHH ED",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "85121100",
+        "description": "General-practitioner services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "This is a competitive process for Primary Care Services (GP) for Birmingham Heartlands Hospital. The full details of the service can be found within the service specification on the tender portal (Atamis) ref number C462825. Estimated dates for this contract are from 01.04.27 to 31.03.2029 with a possible extension of 2 years. (1+1).",
+      "value": {
+        "amount": 3652900.16,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "All information can be found within tender documents on Atamis. Additional information: All information available via the tender portal",
+          "value": {
+            "amount": 3652900.16,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 720
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "deliveryAddresses": [
+            {
+              "region": "UK"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission",
+        "written"
+      ],
+      "submissionMethodDetails": "https://atamis-1928.my.site.com/s/Welcome",
+      "communication": {
+        "atypicalToolUrl": "https://atamis-1928.my.site.com/s/Welcome"
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "tenderPeriod": {
+        "endDate": "2027-01-12T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2027-11-05T23:59:59Z"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-12-11T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2026-12-11T12:00:00Z"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "University Hospitals Birmingham NHS Foundation Trust",
+        "id": "GB-FTS-154",
+        "identifier": {
+          "legalName": "University Hospitals Birmingham NHS Foundation Trust"
+        },
+        "address": {
+          "streetAddress": "Mindelsohn Way",
+          "locality": "Birmingham",
+          "region": "UKG3",
+          "postalCode": "B15 2WB",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.uhb.nhs.uk/",
+          "buyerProfile": "https://www.uhb.nhs.uk/",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "07",
+              "description": "Health"
+            }
+          ]
+        }
+      },
+      {
+        "name": "University Hospitals Birmingham NHS Foundation Trust",
+        "id": "GB-FTS-81506",
+        "identifier": {
+          "legalName": "University Hospitals Birmingham NHS Foundation Trust"
+        },
+        "address": {
+          "streetAddress": "Queen Elizabeth Hospital Birmingham Mindelsohn Way Edgbaston",
+          "locality": "Birmingham",
+          "postalCode": "B15 2GW",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ],
+        "details": {
+          "url": "https://www.uhb.nhs.uk/"
+        }
+      },
+      {
+        "name": "University Hospitals Birmingham NHS Foundation Trust",
+        "id": "GB-FTS-183652",
+        "identifier": {
+          "legalName": "University Hospitals Birmingham NHS Foundation Trust"
+        },
+        "address": {
+          "streetAddress": "Queen Elizabeth Hospital Birmingham, Mindelsohn Way Edgbaston,",
+          "locality": "Birmingham",
+          "postalCode": "B15 2GW",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "mediationBody"
+        ],
+        "details": {
+          "url": "https://www.uhb.nhs.uk/"
+        }
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-154",
+      "name": "University Hospitals Birmingham NHS Foundation Trust"
+    },
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

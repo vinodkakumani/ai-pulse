@@ -1,0 +1,190 @@
+{
+  "id": "109031-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/109031-2026",
+  "title": "TIMETABLING SYSTEM - Find a Tender",
+  "text": "Notice identifier: 109031-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07bdfb\n\nPublished 17 November 2026, 4:51pm\n\n# TIMETABLING SYSTEM\n\nDescription\nThis is an invitation to tender for the provision, implementation and ongoing support of a platform solution for the University of Aberdeen to manage its operational services of teaching timetabling, examination scheduling, central teaching space management and room booking.\n\nBuyer\nUniversity of Aberdeen\nUniversity Office, King's College, Aberdeen, UKM50, AB24 3FX, United Kingdom\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n48000000 - Software package and information systems\n48000000 - Software package and information systems\n\nPlace of performance\nUKM50\n\n## Lots\nLot 1\nThis is an invitation to tender for the provision, implementation and ongoing support of a platform solution for the University of Aberdeen to manage its operational services of teaching timetabling, examination scheduling, central teaching space management and room booking.\nThe successful solution must provide a reliable operational platform while enabling future improvements in academic planning, automation, user experience, accessibility and management information. Our aim is to create a single institutional view of timetabling and room booking activity, while supporting a range of ownership models. The solution should reduce the University’s reliance on bespoke systems and manual administrative processes\nContract term (estimated): 5 years\n\nTender submission deadline\n18 December 2026, 12:00pm\n\nSubmission address\nhttp://www.publictendersscotland.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "TIMETABLING SYSTEM",
+    "buyer": "University of Aberdeen",
+    "amount": null,
+    "currency": null,
+    "deadline": "2026-12-18",
+    "cpv": "48000000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07bdfb",
+    "id": "109031-2026",
+    "date": "2026-11-17T16:51:42Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "The buyer is using PCS-Tender to conduct this ITT exercise. The Project code is 33195. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\n(SC Ref:848630)",
+    "initiationType": "tender",
+    "tender": {
+      "id": "AU26/13",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "TIMETABLING SYSTEM",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "48000000",
+        "description": "Software package and information systems"
+      },
+      "mainProcurementCategory": "goods",
+      "description": "This is an invitation to tender for the provision, implementation and ongoing support of a platform solution for the University of Aberdeen to manage its operational services of teaching timetabling, examination scheduling, central teaching space management and room booking.",
+      "lots": [
+        {
+          "id": "1",
+          "description": "This is an invitation to tender for the provision, implementation and ongoing support of a platform solution for the University of Aberdeen to manage its operational services of teaching timetabling, examination scheduling, central teaching space management and room booking.\nThe successful solution must provide a reliable operational platform while enabling future improvements in academic planning, automation, user experience, accessibility and management information. Our aim is to create a single institutional view of timetabling and room booking activity, while supporting a range of ownership models. The solution should reduce the University’s reliance on bespoke systems and manual administrative processes",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Technical",
+                "type": "quality",
+                "description": "80"
+              },
+              {
+                "type": "price",
+                "description": "20"
+              }
+            ]
+          },
+          "contractPeriod": {
+            "durationInDays": 1800
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "10 x optional extensions of 1 year each"
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "48000000",
+              "description": "Software package and information systems"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM50"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publictendersscotland.publiccontractsscotland.gov.uk",
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        }
+      ],
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-12-18T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 120
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-12-18T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2026-12-18T12:00:00Z"
+      },
+      "hasRecurrence": false,
+      "contractTerms": {
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      }
+    },
+    "parties": [
+      {
+        "name": "University of Aberdeen",
+        "id": "GB-FTS-5545",
+        "identifier": {
+          "legalName": "University of Aberdeen"
+        },
+        "address": {
+          "streetAddress": "University Office, King's College",
+          "locality": "Aberdeen",
+          "region": "UKM50",
+          "postalCode": "AB24 3FX",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.abdn.ac.uk/procurement",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00102",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "09",
+              "description": "Education"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Aberdeen Sheriff Court",
+        "id": "GB-FTS-5546",
+        "identifier": {
+          "legalName": "Aberdeen Sheriff Court"
+        },
+        "address": {
+          "locality": "Aberdeen",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-5545",
+      "name": "University of Aberdeen"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000848630"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

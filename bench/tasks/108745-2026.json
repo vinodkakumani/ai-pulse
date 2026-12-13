@@ -1,0 +1,219 @@
+{
+  "id": "108745-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/108745-2026",
+  "title": "CeTPD Laboratory Information Management System - Find a Tender",
+  "text": "Notice identifier: 108745-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07bd50\n\nPublished 17 November 2026, 9:29am\n\n# CeTPD Laboratory Information Management System\n\nDescription\nThe Centre for Targeted Protein Degradation (CeTPD) is an academic research center focused on translational chemical biology, currently housing ~60 researchers and technicians across disciplines and experience levels (undergraduate, post graduate students, post-docs, (senior) staff scientists, Principal Investigators). The requirement is a software solution, for all research staff, that provides Laboratory Information Management System (LIMs) capability. This broadly includes scientist electronic lab notebook (across disciplines), reagent inventory and management, compound inventory and management and ideally some capability for processed data databasing and rudimentary visualisation.\nWe are seeking to procure a secure, cloud-based design and Laboratory Information Management System to support collaborative drug discovery workflows.\nThe solution is expected to deliver;\n- An integrated platform for electronic lab notebooks, reagent inventory management, compound registration and management and ideally data visualisation.\n- The system must accommodate the needs of scientists in both chemical and biological sciences and their respective workflows.\n- The system must accommodate that Users may require access relevant to both chemical biological sciences workflows within the same user area.\n- Seamless integration with existing computational workflows\n- Seamless integration with third-party applications and/or databases\n- A secure, stable and scalable cloud deployment which\nComplies with the University and collaborator cybersecurity, information governance and GDPR requirements\nMeets with strict performance, reliability and governance standards\nMeets with the functional and non-functional requirements of the CeTPD (as outlined below)\n- Improved operational efficiency, regulatory compliance, and scalability to support future growth and evolving scientific needs\n\nBuyer\nUniversity of Dundee\nProcurement, 3rd Floor, Tower Building, Nethergate, Dundee, UKM71, DD1 4HN, United Kingdom\n\nTotal value (estimated)\n£250,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72322000 - Data management services\n\nPlace of performance\nUKM71\n\n## Lots\nLot 1\nThe Centre for Targeted Protein Degradation (CeTPD) is an academic research center focused on translational chemical biology, currently housing ~60 researchers and technicians across disciplines and experience levels (undergraduate, post graduate students, post-docs, (senior) staff scientists, Principal Investigators). The requirement is a software solution, for all research staff, that provides Laboratory Information Management System (LIMs) capability. This broadly includes scientist electronic lab notebook (across disciplines), reagent inventory and management, compound inventory and management and ideally some capability for processed data databasing and rudimentary visualisation.\nWe are seeking to procure a secure, cloud-based design and Laboratory Information Management System to support collaborative drug discovery workflows.\nThe solution is expected to deliver;\n- An integrated platform for electronic lab notebooks, reagent inventory management, compound registration and management and ideally data visualisation.\n- The system must accommodate the needs of scientists in both chemical and biological sciences and their respective workflows.\n- The system must accommodate that Users may require access relevant to both chemical biological sciences workflows within the same user area.\n- Seamless integration with existing computational workflows\n- Seamless integration with third-party applications and/or databases\n- A secure, stable and scalable cloud deployment which\nComplies with the University and collaborator cybersecurity, information governance and GDPR requirements\nMeets with strict performance, reliability and governance standards\nMeets with the functional and non-functional requirements of the CeTPD (as outlined below)\n- Improved operational efficiency, regulatory compliance, and scalability to support future growth and evolving scientific needs\nValue: £250,000 excluding VAT\nContract term (estimated): 4 years\n\nTender submission deadline\n11 December 2026, 12:00pm\n\nSubmission address\nhttps://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "CeTPD Laboratory Information Management System",
+    "buyer": "University of Dundee",
+    "amount": 250000,
+    "currency": "GBP",
+    "deadline": "2026-12-11",
+    "cpv": "72322000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-11-17",
+  "release": {
+    "ocid": "ocds-h6vhtk-07bd50",
+    "id": "108745-2026",
+    "date": "2026-11-17T09:29:50Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "NOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=848549.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:848549)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=848549",
+    "initiationType": "tender",
+    "tender": {
+      "id": "UoD-SYS186-TC-2026",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "CeTPD Laboratory Information Management System",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72322000",
+        "description": "Data management services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "The Centre for Targeted Protein Degradation (CeTPD) is an academic research center focused on translational chemical biology, currently housing ~60 researchers and technicians across disciplines and experience levels (undergraduate, post graduate students, post-docs, (senior) staff scientists, Principal Investigators). The requirement is a software solution, for all research staff, that provides Laboratory Information Management System (LIMs) capability. This broadly includes scientist electronic lab notebook (across disciplines), reagent inventory and management, compound inventory and management and ideally some capability for processed data databasing and rudimentary visualisation.\nWe are seeking to procure a secure, cloud-based design and Laboratory Information Management System to support collaborative drug discovery workflows.\nThe solution is expected to deliver;\n- An integrated platform for electronic lab notebooks, reagent inventory management, compound registration and management and ideally data visualisation.\n- The system must accommodate the needs of scientists in both chemical and biological sciences and their respective workflows.\n- The system must accommodate that Users may require access relevant to both chemical biological sciences workflows within the same user area.\n- Seamless integration with existing computational workflows\n- Seamless integration with third-party applications and/or databases\n- A secure, stable and scalable cloud deployment which\nComplies with the University and collaborator cybersecurity, information governance and GDPR requirements\nMeets with strict performance, reliability and governance standards\nMeets with the functional and non-functional requirements of the CeTPD (as outlined below)\n- Improved operational efficiency, regulatory compliance, and scalability to support future growth and evolving scientific needs",
+      "value": {
+        "amount": 250000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "The Centre for Targeted Protein Degradation (CeTPD) is an academic research center focused on translational chemical biology, currently housing ~60 researchers and technicians across disciplines and experience levels (undergraduate, post graduate students, post-docs, (senior) staff scientists, Principal Investigators). The requirement is a software solution, for all research staff, that provides Laboratory Information Management System (LIMs) capability. This broadly includes scientist electronic lab notebook (across disciplines), reagent inventory and management, compound inventory and management and ideally some capability for processed data databasing and rudimentary visualisation.\nWe are seeking to procure a secure, cloud-based design and Laboratory Information Management System to support collaborative drug discovery workflows.\nThe solution is expected to deliver;\n- An integrated platform for electronic lab notebooks, reagent inventory management, compound registration and management and ideally data visualisation.\n- The system must accommodate the needs of scientists in both chemical and biological sciences and their respective workflows.\n- The system must accommodate that Users may require access relevant to both chemical biological sciences workflows within the same user area.\n- Seamless integration with existing computational workflows\n- Seamless integration with third-party applications and/or databases\n- A secure, stable and scalable cloud deployment which\nComplies with the University and collaborator cybersecurity, information governance and GDPR requirements\nMeets with strict performance, reliability and governance standards\nMeets with the functional and non-functional requirements of the CeTPD (as outlined below)\n- Improved operational efficiency, regulatory compliance, and scalability to support future growth and evolving scientific needs",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Quality",
+                "type": "quality",
+                "description": "60"
+              },
+              {
+                "type": "price",
+                "description": "40"
+              }
+            ]
+          },
+          "value": {
+            "amount": 250000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 1440
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "deliveryAddresses": [
+            {
+              "region": "UKM71"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Dundee"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission",
+        "written"
+      ],
+      "submissionMethodDetails": "https://www.publiccontractsscotland.gov.uk",
+      "communication": {
+        "atypicalToolUrl": "https://www.publiccontractsscotland.gov.uk"
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "otherRequirements": {
+        "requiresStaffNamesAndQualifications": true
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-12-11T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2027-08-27T23:59:59+01:00"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-12-14T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2026-12-14T12:00:00Z"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "University of Dundee",
+        "id": "GB-FTS-25511",
+        "identifier": {
+          "legalName": "University of Dundee"
+        },
+        "address": {
+          "streetAddress": "Procurement, 3rd Floor, Tower Building, Nethergate",
+          "locality": "Dundee",
+          "region": "UKM71",
+          "postalCode": "DD1 4HN",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.dundee.ac.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00105",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "09",
+              "description": "Education"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Dundee Sheriff Court",
+        "id": "GB-FTS-9263",
+        "identifier": {
+          "legalName": "Dundee Sheriff Court"
+        },
+        "address": {
+          "streetAddress": "Sheriff Court House, 6 West Bell Street",
+          "locality": "Dundee",
+          "postalCode": "DD1 9AD",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody",
+          "reviewContactPoint"
+        ],
+        "additionalContactPoints": [
+          {}
+        ]
+      },
+      {
+        "name": "University of Dundee",
+        "id": "GB-FTS-178057",
+        "identifier": {
+          "legalName": "University of Dundee"
+        },
+        "address": {
+          "streetAddress": "Tower Building",
+          "locality": "Dundee",
+          "postalCode": "DD1 4HN",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "mediationBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-25511",
+      "name": "University of Dundee"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000848549"
+      }
+    ],
+    "language": "en"
+  }
+}

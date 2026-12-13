@@ -1,0 +1,284 @@
+{
+  "id": "103079-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/103079-2026",
+  "title": "Provision of a Multi-Authority Employability, Case Management and Employer Relationship Management Solution: Integrated Management Information System for Employability and Skills across the Edinburgh and South East Scotland City Regional Deal Area - Find a Tender",
+  "text": "Notice identifier: 103079-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-0777dd\n\nPublished 30 October 2026, 11:06am\n\n# Provision of a Multi-Authority Employability, Case Management and Employer Relationship Management Solution: Integrated Management Information System for Employability and Skills across the Edinburgh and South East Scotland City Regional Deal Area\n\nDescription\nCapital City Partnership is seeking to appoint a supplier to provide, implement, host, support, maintain and develop a regional Software as a Service Customer Relationship Management and Management Information System. The solution will support employability, skills and related community-based service delivery across multiple organisations and local authority areas within the Edinburgh and South East Scotland region.\n\nBuyer\nCapital City Partnership\nFoxglove Offices, 14 Links Place, Edinburgh, UKM75, EH6 7ZE, United Kingdom\n\nTotal value (estimated)\n£1,250,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72268000 - Software supply services\n48445000 - Customer Relation Management software package\n72267100 - Maintenance of information technology software\n72416000 - Application service providers\n72260000 - Software-related services\n72250000 - System and support services\n\nPlace of performance\nUKM7; UKM73; UKM78; UKM75; UKM91; UKM72\n\n## Lots\nLot 1\nCapital City Partnership (CCP) is seeking to appoint a supplier to provide, implement, host, support, maintain and develop a regional Software as a Service Customer Relationship Management and Management Information System supporting employability, skills and related community-based service delivery.\nThe solution will support participant and case management, referrals, action planning, interventions, outcome recording, employer engagement, vacancy management, programme and project management, reporting and management information, document management, configurable forms and workflows, user and organisation management, audit and compliance, data exchange, accessibility, data portability and public-facing functionality.\nThe solution must operate securely across multiple organisations and support appropriate role-based access, organisational permissions and information-governance controls. The supplier will provide cloud hosting, infrastructure, resilience, business continuity, backup and recovery, disaster recovery, monitoring, maintenance, software updates, technical support, service management and ongoing product development.\nThe current service supports approximately 1,000 active users across approximately 110 participating organisations and six local-authority areas. Current volumes are provided for information and pricing purposes and do not constitute guaranteed minimum or maximum usage.\nThe solution must be established, mature and already operational within live customer environments. CCP is not seeking the development of a bespoke platform. The solution must be configurable, scalable and capable of accommodating changes to users, organisations, programmes, geographic areas, data volumes, reporting requirements, integrations and functionality throughout the Contract Term.\nThe successful supplier will be responsible for mobilisation, implementation, transition, data migration where required, testing, training, go-live support and continuity of service. The supplier will also provide ongoing support, maintenance, service management, product development, continuous improvement and exit and transition assistance.\nThe Contract will have an initial term of four years. CCP may extend the Contract by up to four successive periods of up to one year each, giving a maximum potential Contract Term of eight years. Full details of the requirements, current operating environment, functional requirements, technical requirements, pricing arrangements, evaluation methodology and contractual terms are contained in the procurement documents.\nValue: £1,250,000 excluding VAT\nContract term (estimated): 8 years\n\nConditions of participation\n- suitability: No minimum requirements apply under this subsection.\n- economic: The relevant selection criteria will be included in the SPD module\n- technical: No minimum requirements apply under this subsection.\n\nTender submission deadline\n11 January 2027, 12:00pm\n\nSubmission address\nhttp://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "Provision of a Multi-Authority Employability, Case Management and Employer Relationship Management Solution: Integrated Management Information System for Employability and Skills across the Edinburgh and South East Scotland City Regional Deal Area",
+    "buyer": "Capital City Partnership",
+    "amount": 1250000,
+    "currency": "GBP",
+    "deadline": "2027-01-11",
+    "cpv": "72268000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-0777dd",
+    "id": "103079-2026",
+    "date": "2026-10-30T11:06:54Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "NOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=846997.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:846997)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=846997",
+    "initiationType": "tender",
+    "tender": {
+      "id": "CCP-CRM-MIS-2026",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Provision of a Multi-Authority Employability, Case Management and Employer Relationship Management Solution: Integrated Management Information System for Employability and Skills across the Edinburgh and South East Scotland City Regional Deal Area",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72268000",
+        "description": "Software supply services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Capital City Partnership is seeking to appoint a supplier to provide, implement, host, support, maintain and develop a regional Software as a Service Customer Relationship Management and Management Information System. The solution will support employability, skills and related community-based service delivery across multiple organisations and local authority areas within the Edinburgh and South East Scotland region.",
+      "value": {
+        "amount": 1250000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "Capital City Partnership (CCP) is seeking to appoint a supplier to provide, implement, host, support, maintain and develop a regional Software as a Service Customer Relationship Management and Management Information System supporting employability, skills and related community-based service delivery.\nThe solution will support participant and case management, referrals, action planning, interventions, outcome recording, employer engagement, vacancy management, programme and project management, reporting and management information, document management, configurable forms and workflows, user and organisation management, audit and compliance, data exchange, accessibility, data portability and public-facing functionality.\nThe solution must operate securely across multiple organisations and support appropriate role-based access, organisational permissions and information-governance controls. The supplier will provide cloud hosting, infrastructure, resilience, business continuity, backup and recovery, disaster recovery, monitoring, maintenance, software updates, technical support, service management and ongoing product development.\nThe current service supports approximately 1,000 active users across approximately 110 participating organisations and six local-authority areas. Current volumes are provided for information and pricing purposes and do not constitute guaranteed minimum or maximum usage.\nThe solution must be established, mature and already operational within live customer environments. CCP is not seeking the development of a bespoke platform. The solution must be configurable, scalable and capable of accommodating changes to users, organisations, programmes, geographic areas, data volumes, reporting requirements, integrations and functionality throughout the Contract Term.\nThe successful supplier will be responsible for mobilisation, implementation, transition, data migration where required, testing, training, go-live support and continuity of service. The supplier will also provide ongoing support, maintenance, service management, product development, continuous improvement and exit and transition assistance.\nThe Contract will have an initial term of four years. CCP may extend the Contract by up to four successive periods of up to one year each, giving a maximum potential Contract Term of eight years. Full details of the requirements, current operating environment, functional requirements, technical requirements, pricing arrangements, evaluation methodology and contractual terms are contained in the procurement documents.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Functional Requirements",
+                "type": "quality",
+                "description": "25"
+              },
+              {
+                "name": "Technical Requirements",
+                "type": "quality",
+                "description": "10"
+              },
+              {
+                "name": "Mobilisation and Continuity of Service",
+                "type": "quality",
+                "description": "10"
+              },
+              {
+                "name": "Service Management",
+                "type": "quality",
+                "description": "10"
+              },
+              {
+                "name": "Continuous Improvement, Product Roadmap and Innovation",
+                "type": "quality",
+                "description": "15"
+              },
+              {
+                "type": "price",
+                "description": "30"
+              }
+            ]
+          },
+          "value": {
+            "amount": 1250000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 2880
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "The Contract will have an initial term of four years. CCP may, at its sole discretion and subject to satisfactory performance and continuing business requirements, extend the Contract by up to four successive periods of up to one year each. The maximum potential Contract Term is eight years."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": true,
+          "options": {
+            "description": "CCP may extend the Contract following the initial four-year term by up to four successive periods of up to one year each. The Services may also be varied during the Contract Term through the contractual Change Control procedure to accommodate changes in users, participating organisations, geographic areas, programmes, reporting requirements, integrations, functionality and service-delivery requirements. Any such change will remain subject to the scope and maximum value of the Contract and the applicable procurement rules."
+          },
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "48445000",
+              "description": "Customer Relation Management software package"
+            },
+            {
+              "scheme": "CPV",
+              "id": "72267100",
+              "description": "Maintenance of information technology software"
+            },
+            {
+              "scheme": "CPV",
+              "id": "72416000",
+              "description": "Application service providers"
+            },
+            {
+              "scheme": "CPV",
+              "id": "72260000",
+              "description": "Software-related services"
+            },
+            {
+              "scheme": "CPV",
+              "id": "72250000",
+              "description": "System and support services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM7"
+            },
+            {
+              "region": "UKM73"
+            },
+            {
+              "region": "UKM78"
+            },
+            {
+              "region": "UKM75"
+            },
+            {
+              "region": "UKM91"
+            },
+            {
+              "region": "UKM72"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Edinburgh and South East Scotland Region"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "No minimum requirements apply under this subsection.",
+            "appliesTo": [
+              "supplier"
+            ]
+          },
+          {
+            "type": "economic",
+            "description": "The relevant selection criteria will be included in the SPD module",
+            "appliesTo": [
+              "supplier"
+            ]
+          },
+          {
+            "type": "technical",
+            "description": "No minimum requirements apply under this subsection.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "contractTerms": {
+        "performanceTerms": "Contract performance conditions are set out in the procurement documents, including Appendix F – Software and Software as a Service (SaaS) Services Agreement.",
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-11T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2027-05-11T23:59:59+01:00"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2027-01-11T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-01-11T12:00:00Z",
+        "address": {
+          "streetAddress": "Electronic opening through the Public Contracts Scotland Postbox"
+        },
+        "description": "Tenders will be opened electronically by authorised representatives of Capital City Partnership following expiry of the tender submission deadline. Tender opening will be conducted in accordance with Capital City Partnership’s applicable procurement procedures. Tenderers will not be permitted to attend the opening."
+      },
+      "hasRecurrence": false,
+      "reviewDetails": "An economic operator that suffers, or risks suffering, loss or damage attributable to a breach of duty under the Public Contracts (Scotland) Regulations 2015 may bring proceedings in the Court of Session. Before bringing proceedings, the economic operator must inform Capital City Partnership of the alleged breach and its intention to bring proceedings. Proceedings must be brought within the applicable statutory time limits. A mandatory standstill period will apply before the Contract is entered into."
+    },
+    "parties": [
+      {
+        "name": "Capital City Partnership",
+        "id": "GB-FTS-163859",
+        "identifier": {
+          "legalName": "Capital City Partnership"
+        },
+        "address": {
+          "streetAddress": "Foxglove Offices, 14 Links Place",
+          "locality": "Edinburgh",
+          "region": "UKM75",
+          "postalCode": "EH6 7ZE",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://capitalcitypartnership.co.uk/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA30291",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AGENCY",
+              "description": "Regional or local agency/office"
+            },
+            {
+              "scheme": "COFOG",
+              "description": "Employability"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Court of Session",
+        "id": "GB-FTS-2541",
+        "identifier": {
+          "legalName": "Court of Session"
+        },
+        "address": {
+          "streetAddress": "Parliament House, Parliament Square",
+          "locality": "Edinburgh",
+          "postalCode": "EH1 1RQ",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-163859",
+      "name": "Capital City Partnership"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000843545"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

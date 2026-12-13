@@ -1,0 +1,208 @@
+{
+  "id": "114851-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/114851-2026",
+  "title": "National Screening Services - Find a Tender",
+  "text": "Notice identifier: 114851-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07ca9a\n\nPublished 3 December 2026, 4:33pm\n\n# National Screening Services\n\nDescription\nPSD Scotland intends to procure a National Screening Services contract for the provision of the digital capabilities required to support the continued delivery and transformation of NHS Scotland’s national screening services. The service provider will maintain continuity of nationally critical screening services and establish a future-ready platform capable of supporting evolving screening policy, service and technology requirements.\n\nBuyer\nThe Common Services Agency (more commonly known as Public Services Delivery Scotland) (PSD Scotland)\n1 South Gyle Crescent., Edinburgh, UKM, EH12 9EB, United Kingdom\n\nTotal value (estimated)\n£88,300,000 excluding VAT\n\nProcedure\nCompetitive procedure with negotiation\n\nCommon procurement vocabulary (CPV)\n72000000 - IT services: consulting, software development, Internet and support\n72000000 - IT services: consulting, software development, Internet and support\n48000000 - Software package and information systems\n\nPlace of performance\nUKM\n\n## Lots\nLot 1\nPSD Scotland intends to procure a National Screening Services contract for the provision of the digital capabilities required to support the continued delivery and transformation of NHS Scotland’s national screening services.\nThe service provider will maintain continuity of nationally critical screening services and establish a future-ready platform capable of supporting evolving screening policy, service and technology requirements.\nThe procurement covers the digital services currently supporting the Abdominal Aortic Aneurysm, Bowel, Breast and Cervical screening programmes. While these services are currently delivered through five principal screening systems, the future requirement is being defined around the capabilities required to deliver national screening, rather than like-for-like replacement of the existing applications.\nThe successful supplier will act as the prime contractor, providing a single point of accountability for the contract. The supplier will be expected to coordinate its subcontractors and work effectively with PSD Scotland's and NHS Scotland's retained teams and other internal and external providers.\nThis procurement seeks to ensure the continued delivery of clinically safe, secure and resilient services while modernising the screening technology landscape, reducing technical debt, manual processes and supplier dependency, improving the use of data, and supporting greater interoperability, flexibility, sustainability and long-term public value.\nContract term (estimated): 12 years\n\nConditions of participation\n- economic: List and brief description of selection criteria:\nSPD Question 4B.1.1: Economic Operators are required to provide statement of accounts or extracts relating to their business for the previous 3 financial years.\nEconomic operators are required to demonstrate that annual turnover should be at least 2 times the annual value of the contract. The annual contract value is anticipated to be circa ~ 7.5m GBP. Therefore, annual turnover needs to be at least 15m GBP.\nEconomic operators should be profitable for the last 3 years of the annual turnover at least at the group level.\nPSD may require Economic Operators to provide additional information to demonstrate financial standing.\nAdditional information can include but not limited to:- parent company accounts (if applicable)–- deeds of guarantee banker’s statements and references- accountants’ references- management accounts- financial projections, including cash flow forecasts- details and evidence of previous contracts, including contract values- capital availability- guarantees may be required from parent companies and from banks.\nEconomic Operators who cannot provide suitable evidence of a secure financial standing that satisfies the applicable selection criteria in respect of economic and financial standing will be excluded from the procurement.\nSPD Questions 4B.5.1a, 4B.5.1b and 4B.5.2: Economic Operators must confirm they have or will be able to obtain the required level of insurance listed below.\n- technical: SPD Question 4C.1.2- please refer to the Project Specific Questions within section 3.2 of the NHS Scotland SPD Instructions for full detail of the requirement for this section. The scoring methodology is detailed in section 3.3 of the NHS Scotland SPD Instructions.\nSPD Question 4C.2- Economic Operators must confirm that they are certified under ISO/IEC 27001 and Cyber Essentials Plus issued by IASME- accredited certification body.\nSPD Question 4C.6.1- Economic Operators must confirm the number of UK based staff they have certified and trained on the SaaS technology that they have chosen to use within their tender.\nSPD Question 4C.10- Economic Operators must provide details of the proportion (i.e. percentage) of the contract that it intends to subcontract.\n\nTender submission deadline\n5 January 2027, 5:00pm\n\nSubmission address\nhttps://www.publictendersscotland.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "National Screening Services",
+    "buyer": "The Common Services Agency (more commonly known as Public Services Delivery Scotland) (PSD Scotland)",
+    "amount": 88300000,
+    "currency": "GBP",
+    "deadline": "2027-01-05",
+    "cpv": "72000000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07ca9a",
+    "id": "114851-2026",
+    "date": "2026-12-03T16:33:14Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "The contract value as described in section II.1.5 represents the full contract term including extension periods that may be utilised.\nFull information about the SPD stage is included in the PSD Scotland SPD Instructions, found in the Attachments area of PCS-Tender. All\ndates, timescales and values set out in this notice and the procurement documents are estimates only and therefore subject to change during the tender process, if required.\nThe buyer is using PCS-Tender to conduct this PQQ exercise. The Project code is 33290. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2343\nA sub-contract clause has been included in this contract. For more information see: http://www.publiccontractsscotland.gov.uk/info/InfoCentre.aspx?ID=2363\nCommunity benefits are included in this requirement. For more information see: https://www.gov.scot/policies/public-sector-procurement/community-benefits-in-procurement/\nA summary of the expected community benefits has been provided as follows:\nTo be communicated at ITSIT (Invitation to Submit Initial Tender)stage with Tender documentation\n(SC Ref:849413)",
+    "initiationType": "tender",
+    "tender": {
+      "id": "NP885927",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "National Screening Services",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72000000",
+        "description": "IT services: consulting, software development, Internet and support"
+      },
+      "mainProcurementCategory": "services",
+      "description": "PSD Scotland intends to procure a National Screening Services contract for the provision of the digital capabilities required to support the continued delivery and transformation of NHS Scotland’s national screening services. The service provider will maintain continuity of nationally critical screening services and establish a future-ready platform capable of supporting evolving screening policy, service and technology requirements.",
+      "value": {
+        "amount": 88300000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "PSD Scotland intends to procure a National Screening Services contract for the provision of the digital capabilities required to support the continued delivery and transformation of NHS Scotland’s national screening services.\nThe service provider will maintain continuity of nationally critical screening services and establish a future-ready platform capable of supporting evolving screening policy, service and technology requirements.\nThe procurement covers the digital services currently supporting the Abdominal Aortic Aneurysm, Bowel, Breast and Cervical screening programmes. While these services are currently delivered through five principal screening systems, the future requirement is being defined around the capabilities required to deliver national screening, rather than like-for-like replacement of the existing applications.\nThe successful supplier will act as the prime contractor, providing a single point of accountability for the contract. The supplier will be expected to coordinate its subcontractors and work effectively with PSD Scotland's and NHS Scotland's retained teams and other internal and external providers.\nThis procurement seeks to ensure the continued delivery of clinically safe, secure and resilient services while modernising the screening technology landscape, reducing technical debt, manual processes and supplier dependency, improving the use of data, and supporting greater interoperability, flexibility, sustainability and long-term public value.",
+          "contractPeriod": {
+            "durationInDays": 4320
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "The intention is to award for a 7 year initial term with the option to extend for a further 3 + 2 years (12 years in total)"
+          },
+          "secondStage": {
+            "minimumCandidates": 3,
+            "maximumCandidates": 3
+          },
+          "selectionCriteria": {
+            "description": "The full list of criteria can be found within the PSD Scotland SPD Instructions, saved within the Attachments area of PCS-Tender.\nThe SPD selection process will be carried out in two stages:\nStage One:\nCompliance Check and Exclusion Grounds (Mandatory and Discretionary)(Pass/Fail)– that the Economic Operator has submitted a complete and compliant SPD response; and whether any of the mandatory grounds for exclusion apply to any of the  Economic Operators, or, in the case of the discretionary exclusion grounds, any of the Economic Operators are considered ineligible at the discretion of PSD Scotland, in accordance with Regulation 58 of the Public Contracts (Scotland) Regulations 2015.\nMinimum Requirements (Pass/Fail)- that the Economic Operator meets the requisite economic and financial standing selection criteria deemed appropriate for the Programme set out in the NHS Scotland SPD Instructions; and meets the technical and professional ability selection criteria set out in the NHS Scotland SPD Instructions.\nStage Two:\nProject Specific Questions- Economic operators who pass Stage One will have their response to the Project Specific Questions scored. As set out in the SPD instructions all economic operators are required to submit at least 3 case studies as a mandatory requirement that will be evaluated on a pass/fail basis. Any economic operator that fails to submit a minimum of three case studies meeting the requirements set out in the SPD will be evaluated as a “fail” and will be excluded from the procurement.\nThereafter, there are 6 scored questions that will be scored as per the instructions and criteria as detailed within the SPD.\nThe Project Specific Questions are set out in section 3.2 of PSD Scotland SPD Instructions. The criteria will be applied to all economic operators that pass Stage 1 to reduce the number of economic operators that are invited to submit an initial tender.\nIt is the intention of PSD Scotland that a minimum of three economic operators achieving the highest scores will be invited to submit an initial tender."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "72000000",
+              "description": "IT services: consulting, software development, Internet and support"
+            },
+            {
+              "scheme": "CPV",
+              "id": "48000000",
+              "description": "Software package and information systems"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Scotland"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://www.publictendersscotland.publiccontractsscotland.gov.uk",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "economic",
+            "description": "List and brief description of selection criteria:\nSPD Question 4B.1.1: Economic Operators are required to provide statement of accounts or extracts relating to their business for the previous 3 financial years.\nEconomic operators are required to demonstrate that annual turnover should be at least 2 times the annual value of the contract. The annual contract value is anticipated to be circa ~ 7.5m GBP. Therefore, annual turnover needs to be at least 15m GBP.\nEconomic operators should be profitable for the last 3 years of the annual turnover at least at the group level.\nPSD may require Economic Operators to provide additional information to demonstrate financial standing.\nAdditional information can include but not limited to:- parent company accounts (if applicable)–- deeds of guarantee banker’s statements and references- accountants’ references- management accounts- financial projections, including cash flow forecasts- details and evidence of previous contracts, including contract values- capital availability- guarantees may be required from parent companies and from banks.\nEconomic Operators who cannot provide suitable evidence of a secure financial standing that satisfies the applicable selection criteria in respect of economic and financial standing will be excluded from the procurement.\nSPD Questions 4B.5.1a, 4B.5.1b and 4B.5.2: Economic Operators must confirm they have or will be able to obtain the required level of insurance listed below.",
+            "minimum": "SPD Question 4B.1.1: Economic Operators must demonstrate the following financial capacity over the last 3 years:- turnover in respect of its most recent three full financial years must have been equal to or more than GBP 15m per annum.\nSPD Questions 4B.5.1a, 4B.5.1b and 4B.5.2: Economic Operators must confirm they have or will be able to obtain the required levels of insurance:\n- Employer’s (compulsory) liability insurance = GBP 5 million;\n- Public liability insurance = GBP 10 million;\n- Professional indemnity insurance = GBP 5 million;\n- Product liability insurance = GBP 10 million;\n- Product liability insurance is not less than the sum of GBP 1 million in respect of any one incident",
+            "appliesTo": [
+              "supplier"
+            ]
+          },
+          {
+            "type": "technical",
+            "description": "SPD Question 4C.1.2- please refer to the Project Specific Questions within section 3.2 of the NHS Scotland SPD Instructions for full detail of the requirement for this section. The scoring methodology is detailed in section 3.3 of the NHS Scotland SPD Instructions.\nSPD Question 4C.2- Economic Operators must confirm that they are certified under ISO/IEC 27001 and Cyber Essentials Plus issued by IASME- accredited certification body.\nSPD Question 4C.6.1- Economic Operators must confirm the number of UK based staff they have certified and trained on the SaaS technology that they have chosen to use within their tender.\nSPD Question 4C.10- Economic Operators must provide details of the proportion (i.e. percentage) of the contract that it intends to subcontract.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "procurementMethod": "selective",
+      "procurementMethodDetails": "Competitive procedure with negotiation",
+      "secondStage": {
+        "successiveReduction": true,
+        "noNegotiationNecessary": true,
+        "invitationDate": "2027-02-04T00:00:00Z"
+      },
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-05T17:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 360
+        }
+      },
+      "hasRecurrence": false,
+      "contractTerms": {
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      }
+    },
+    "parties": [
+      {
+        "name": "The Common Services Agency (more commonly known as Public Services Delivery Scotland) (PSD Scotland)",
+        "id": "GB-FTS-179412",
+        "identifier": {
+          "legalName": "The Common Services Agency (more commonly known as Public Services Delivery Scotland) (PSD Scotland)"
+        },
+        "address": {
+          "streetAddress": "1 South Gyle Crescent.",
+          "locality": "Edinburgh",
+          "region": "UKM",
+          "postalCode": "EH12 9EB",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://publicservicesdelivery.scot/about/procurement/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA11883",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "07",
+              "description": "Health"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Edinburgh Sheriff Court",
+        "id": "GB-FTS-1033",
+        "identifier": {
+          "legalName": "Edinburgh Sheriff Court"
+        },
+        "address": {
+          "locality": "Edinburgh",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-179412",
+      "name": "The Common Services Agency (more commonly known as Public Services Delivery Scotland) (PSD Scotland)"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000849413"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

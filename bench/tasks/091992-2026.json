@@ -1,0 +1,191 @@
+{
+  "id": "091992-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/091992-2026",
+  "title": "ICT Data Platform Consultancy Services - Find a Tender",
+  "text": "Notice identifier: 091992-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-077cc1\n\nPublished 29 September 2026, 3:31pm\n\n# ICT Data Platform Consultancy Services\n\nDescription\nAyrshire College is seeking to appoint a suitably qualified and experienced technical specialist partner to support the development of a modern, secure and scalable enterprise data platform capability for Ayrshire College.\n\nBuyer\nAyrshire College\nMain Campus, Hill Street, Kilmarnock, UKM93, KA1 3HY, United Kingdom\n\nTotal value (estimated)\n£200,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72220000 - Systems and technical consultancy services\n72220000 - Systems and technical consultancy services\n\nPlace of performance\nUKM93\n\n## Lots\nLot 1\nAyrshire College is seeking to appoint a suitably qualified and experienced technical specialist partner to support the development of a modern, secure and scalable enterprise data platform capability for Ayrshire College.\nThe engagement will be a staged contract with the main stages 1 to 3, listed below, being guaranteed to the successful contractor with stages 4 and 5 to be actioned only after a review by the college of the outcomes to date and performance of the contractor:\n1.\tMobilisation\n2.\tDiscovery and Assessment\n3.\tTarget Design and Roadmap\n4.\tFoundation and Priority Delivery\n5.\tTransition and Enablement\nIt is envisaged that the first 3 stages will take 6 months to complete with timescales for stages 4 and 5- 12 months. Bidders must provide indicative programme plans for the first 3 stages.\nContract term (estimated): 540 days\n\nTender submission deadline\n11 November 2026, 12:00pm\n\nSubmission address\nhttp://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "ICT Data Platform Consultancy Services",
+    "buyer": "Ayrshire College",
+    "amount": 200000,
+    "currency": "GBP",
+    "deadline": "2026-11-11",
+    "cpv": "72220000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-09-29",
+  "release": {
+    "ocid": "ocds-h6vhtk-077cc1",
+    "id": "091992-2026",
+    "date": "2026-09-29T15:31:49+01:00",
+    "tag": [
+      "tender"
+    ],
+    "description": "NOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=844297.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:844297)",
+    "initiationType": "tender",
+    "tender": {
+      "id": "2026-PS-13",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "ICT Data Platform Consultancy Services",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72220000",
+        "description": "Systems and technical consultancy services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Ayrshire College is seeking to appoint a suitably qualified and experienced technical specialist partner to support the development of a modern, secure and scalable enterprise data platform capability for Ayrshire College.",
+      "value": {
+        "amount": 200000,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "Ayrshire College is seeking to appoint a suitably qualified and experienced technical specialist partner to support the development of a modern, secure and scalable enterprise data platform capability for Ayrshire College.\nThe engagement will be a staged contract with the main stages 1 to 3, listed below, being guaranteed to the successful contractor with stages 4 and 5 to be actioned only after a review by the college of the outcomes to date and performance of the contractor:\n1.\tMobilisation\n2.\tDiscovery and Assessment\n3.\tTarget Design and Roadmap\n4.\tFoundation and Priority Delivery\n5.\tTransition and Enablement\nIt is envisaged that the first 3 stages will take 6 months to complete with timescales for stages 4 and 5- 12 months. Bidders must provide indicative programme plans for the first 3 stages.",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Technical Questions",
+                "type": "quality",
+                "description": "80"
+              },
+              {
+                "type": "price",
+                "description": "20"
+              }
+            ]
+          },
+          "contractPeriod": {
+            "durationInDays": 540
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "72220000",
+              "description": "Systems and technical consultancy services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM93"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Ayrshire College"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-11-11T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 90
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2026-11-11T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2026-11-11T12:00:00Z"
+      },
+      "hasRecurrence": false,
+      "contractTerms": {
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "reviewDetails": "An economic operator that suffers, or risks suffering, loss or damage attributable to a breach of duty under the Public Contracts (Scotland) Regulations 2015 (SSI 2015/446) (as amended) may bring proceedings in the Sheriff Court or Court of Session."
+    },
+    "parties": [
+      {
+        "name": "Ayrshire College",
+        "id": "GB-FTS-41961",
+        "identifier": {
+          "legalName": "Ayrshire College"
+        },
+        "address": {
+          "streetAddress": "Main Campus, Hill Street",
+          "locality": "Kilmarnock",
+          "region": "UKM93",
+          "postalCode": "KA1 3HY",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www1.ayrshire.ac.uk/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00456",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "09",
+              "description": "Education"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Kilmarnock Sheriff Court and Justice of the Peace  Sheriff Court House",
+        "id": "GB-FTS-187107",
+        "identifier": {
+          "legalName": "Kilmarnock Sheriff Court and Justice of the Peace  Sheriff Court House"
+        },
+        "address": {
+          "streetAddress": "St Marnock Street",
+          "locality": "Kilmarnock",
+          "postalCode": "KA1 1ED",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-41961",
+      "name": "Ayrshire College"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000844297"
+      }
+    ],
+    "language": "en"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "id": "108678-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/108678-2026",
+  "title": "Promote Shetland Service 2027–2032 - Find a Tender",
+  "text": "Notice identifier: 108678-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07bd2a\n\nPublished 16 November 2026, 5:12pm\n\n# Promote Shetland Service 2027–2032\n\nDescription\nThe role of Promote Shetland is to provide an effective promotional gateway for Shetland, support collaboration among public, private, community, education and third-sector stakeholders, and protect and develop a strong, authentic and positive place brand for Shetland as a place to live, work, study, visit and invest. Tenderers should take account of Shetland’s island geography, transport links, demographic challenges, economic opportunities and the need for targeted, evidence-led promotion.\n\nBuyer\nShetland Islands Council\n8 North Ness Business Park, Lerwick, Shetland, UKM66, ZE1 0LZ, United Kingdom\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n79342000 - Marketing services\n79342000 - Marketing services\n\nPlace of performance\nUKM66\n\n## Lots\nLot 1\nThe procedure being followed is the Open Procedure in accordance with Regulation 28 of the Public Contracts (Scotland) Regulations 2015\nValue: £1,830,000 excluding VAT\nContract term (estimated): 5 years\n\nConditions of participation\n- economic: Full financial statements (not filing accounts) for the last 3 financial years available; if no accounts are available (eg new company) then a bank reference is required.  Where accounts are not in English, the Tenderer must provide certified extracts in the English language.\nA current bank reference which supports that the company could currently support an annual contract value of at least 219,600 GBP per annum; OR\nA credit rating check report to support a minimum annual value of 219,600 GBP; OR\nAn average minimum general turnover of 146,400 GBP for the last 3 financial years available; OR\nA minimum general turnover of 146,400 GBP for the last financial year available; OR\nA minimum general turnover of 146,400 GBP for the current financial year by supporting verifiable evidence such as an extract from the company's finance and accounting software.\n- technical: 4C1.2 As per the Single Procurment Document (SPD) Provide 2 revelvant examples that demonstrate experience of carrying out the same or similar services over last 3 years.\n\nTender submission deadline\n18 January 2027, 12:00pm\n\nSubmission address\nhttp://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "Promote Shetland Service 2027–2032",
+    "buyer": "Shetland Islands Council",
+    "amount": 1830000,
+    "currency": "GBP",
+    "deadline": "2027-01-18",
+    "cpv": "79342000"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07bd2a",
+    "id": "108678-2026",
+    "date": "2026-11-16T17:12:58Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "Please note that it is an essential requirement of the procurement process that Tenderers fully complete and submit a satisfactory Single\nProcurement Document (SPD) (Scotland) and satisfy all requirements specified or referred to in the Contract Notice.\nThe Council is not and shall not be under any obligation to award a contract and shall be at liberty to abandon the procurement exercise at\nany time including any time after submission and evaluation of Tenders.\nThe Contract shall be subject to Scots Law and the jurisdiction of the Scottish Courts.\nGBP means Great British Pounds.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at\nhttps://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=832471.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at\nhttps://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the\nclosing time to avoid any last minute problems.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=844635.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:844635)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=844635",
+    "initiationType": "tender",
+    "tender": {
+      "id": "ED/07/26",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Promote Shetland Service 2027–2032",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "79342000",
+        "description": "Marketing services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "The role of Promote Shetland is to provide an effective promotional gateway for Shetland, support collaboration among public, private, community, education and third-sector stakeholders, and protect and develop a strong, authentic and positive place brand for Shetland as a place to live, work, study, visit and invest. Tenderers should take account of Shetland’s island geography, transport links, demographic challenges, economic opportunities and the need for targeted, evidence-led promotion.",
+      "lots": [
+        {
+          "id": "1",
+          "description": "The procedure being followed is the Open Procedure in accordance with Regulation 28 of the Public Contracts (Scotland) Regulations 2015",
+          "awardCriteria": {
+            "criteria": [
+              {
+                "name": "Quality Submission",
+                "type": "quality",
+                "description": "60"
+              },
+              {
+                "type": "price",
+                "description": "40"
+              }
+            ]
+          },
+          "value": {
+            "amount": 1830000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 1800
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "79342000",
+              "description": "Marketing services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM66"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "economic",
+            "description": "Full financial statements (not filing accounts) for the last 3 financial years available; if no accounts are available (eg new company) then a bank reference is required.  Where accounts are not in English, the Tenderer must provide certified extracts in the English language.\nA current bank reference which supports that the company could currently support an annual contract value of at least 219,600 GBP per annum; OR\nA credit rating check report to support a minimum annual value of 219,600 GBP; OR\nAn average minimum general turnover of 146,400 GBP for the last 3 financial years available; OR\nA minimum general turnover of 146,400 GBP for the last financial year available; OR\nA minimum general turnover of 146,400 GBP for the current financial year by supporting verifiable evidence such as an extract from the company's finance and accounting software.",
+            "appliesTo": [
+              "supplier"
+            ]
+          },
+          {
+            "type": "technical",
+            "description": "4C1.2 As per the Single Procurment Document (SPD) Provide 2 revelvant examples that demonstrate experience of carrying out the same or similar services over last 3 years.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-18T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 90
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2027-01-18T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-01-18T12:00:00Z",
+        "address": {
+          "streetAddress": "8 North Ness Business Park. Lerwick"
+        }
+      },
+      "hasRecurrence": false,
+      "contractTerms": {
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      }
+    },
+    "parties": [
+      {
+        "name": "Shetland Islands Council",
+        "id": "GB-FTS-71681",
+        "identifier": {
+          "legalName": "Shetland Islands Council"
+        },
+        "address": {
+          "streetAddress": "8 North Ness Business Park",
+          "locality": "Lerwick, Shetland",
+          "region": "UKM66",
+          "postalCode": "ZE1 0LZ",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer",
+          "centralPurchasingBody"
+        ],
+        "details": {
+          "url": "http://www.shetland.gov.uk",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00402",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AUTHORITY",
+              "description": "Regional or local authority"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "01",
+              "description": "General public services"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Lerwick Sheriff Court",
+        "id": "GB-FTS-155485",
+        "identifier": {
+          "legalName": "Lerwick Sheriff Court"
+        },
+        "address": {
+          "streetAddress": "King Erik Street",
+          "locality": "Lerwick",
+          "postalCode": "ZE1 0UD",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-71681",
+      "name": "Shetland Islands Council"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000844635"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

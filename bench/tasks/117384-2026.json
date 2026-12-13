@@ -1,0 +1,201 @@
+{
+  "id": "117384-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/117384-2026",
+  "title": "Provision of Insurance and related Services to - Belfast City Council  (via Insurance Services 3 GCA RM6138 - DPS) - Find a Tender",
+  "text": "Notice identifier: 117384-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07d00c\n\nPublished 11 December 2026, 8:42am\n\n# Provision of Insurance and related Services to - Belfast City Council  (via Insurance Services 3 GCA RM6138 - DPS)\n\nDescription\nProvision of Insurance and related Services to - Belfast City Council (excluding insurance broking services) - (via Insurance Services 3 GCA RM6138 - DPS)\n\nBuyer\nBelfast City Council\n9-21 Adelaide Street, Belfast, UKN06, BT2 8DJ, United Kingdom\n\nTotal value (estimated)\n£675,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n66510000 - Insurance services\n66516000 - Liability insurance services\n66514110 - Motor vehicle insurance services\n\nPlace of performance\nUKN\n\n## Lots\nLot 1. Combined Liability Insurance\nCombined Liability Insurance (via Insurance Services 3 GCA RM6138 via DPS).\n(To include: Waterfront Hall - Hirers' Public Liability; & Belfast Policing & Community Safety Partnership Combined Liability).\nValue: £395,000 excluding VAT\nContract term (estimated): 1 year\n\nLot 2. Motor Fleet Insurance\nMotor Fleet Insurance (via Insurance Services 3 GCA RM6138 via DPS).\nValue: £280,000 excluding VAT\nContract term (estimated): 1 year\n\nTender submission deadline\n22 January 2027, 3:00pm\n\nSubmission address\nhttps://e-sourcingni.bravosolution.co.uk/web/login.shtml",
+  "gold": {
+    "title": "Provision of Insurance and related Services to - Belfast City Council  (via Insurance Services 3 GCA RM6138 - DPS)",
+    "buyer": "Belfast City Council",
+    "amount": 675000,
+    "currency": "GBP",
+    "deadline": "2027-01-22",
+    "cpv": "66510000"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07d00c",
+    "id": "117384-2026",
+    "date": "2026-12-11T08:42:42Z",
+    "tag": [
+      "tender"
+    ],
+    "initiationType": "tender",
+    "tender": {
+      "id": "T2802",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Provision of Insurance and related Services to - Belfast City Council  (via Insurance Services 3 GCA RM6138 - DPS)",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "66510000",
+        "description": "Insurance services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Provision of Insurance and related Services to - Belfast City Council (excluding insurance broking services) - (via Insurance Services 3 GCA RM6138 - DPS)",
+      "value": {
+        "amount": 675000,
+        "currency": "GBP"
+      },
+      "lotDetails": {
+        "maximumLotsBidPerSupplier": null
+      },
+      "lots": [
+        {
+          "id": "1",
+          "title": "Combined Liability Insurance",
+          "description": "Combined Liability Insurance (via Insurance Services 3 GCA RM6138 via DPS).\n(To include: Waterfront Hall - Hirers' Public Liability; & Belfast Policing & Community Safety Partnership Combined Liability).",
+          "value": {
+            "amount": 395000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 360
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        },
+        {
+          "id": "2",
+          "title": "Motor Fleet Insurance",
+          "description": "Motor Fleet Insurance (via Insurance Services 3 GCA RM6138 via DPS).",
+          "value": {
+            "amount": 280000,
+            "currency": "GBP"
+          },
+          "contractPeriod": {
+            "durationInDays": 360
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "66516000",
+              "description": "Liability insurance services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKN"
+            }
+          ],
+          "relatedLot": "1"
+        },
+        {
+          "id": "2",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "66514110",
+              "description": "Motor vehicle insurance services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKN"
+            }
+          ],
+          "relatedLot": "2"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission",
+        "written"
+      ],
+      "submissionMethodDetails": "https://e-sourcingni.bravosolution.co.uk/web/login.shtml",
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "tenderPeriod": {
+        "endDate": "2027-01-22T15:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "endDate": "2027-04-01T23:59:59+01:00"
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2027-01-22T15:05:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-01-22T15:05:00Z"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "Belfast City Council",
+        "id": "GB-FTS-21397",
+        "identifier": {
+          "legalName": "Belfast City Council"
+        },
+        "address": {
+          "streetAddress": "9-21 Adelaide Street",
+          "locality": "Belfast",
+          "region": "UKN06",
+          "postalCode": "BT2 8DJ",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.belfastcity.gov.uk",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "REGIONAL_AUTHORITY",
+              "description": "Regional or local authority"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "01",
+              "description": "General public services"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Royal Courts of Justice",
+        "id": "GB-FTS-7575",
+        "identifier": {
+          "legalName": "Royal Courts of Justice"
+        },
+        "address": {
+          "streetAddress": "Chichester Street",
+          "locality": "Belfast",
+          "postalCode": "BT1 3JF",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-21397",
+      "name": "Belfast City Council"
+    },
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

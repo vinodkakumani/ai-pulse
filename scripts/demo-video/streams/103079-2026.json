@@ -1,0 +1,198 @@
+{
+  "task": "103079-2026",
+  "model": "gemini-3.5-flash-lite",
+  "today": "2026-12-13",
+  "capturedAt": "2026-12-13T16:52:37.666Z",
+  "ok": true,
+  "retried": true,
+  "ttftMs": 753,
+  "latencyMs": 3879,
+  "usage": {
+    "input": 3336,
+    "output": 954
+  },
+  "costUsd": 0.0033858,
+  "verdict": {
+    "score": 75,
+    "confidence": "medium",
+    "verdict": "bid",
+    "rationale": "The procurement is for a SaaS CRM and management information system valued at £1.25m, fitting the bidder's profile well for cloud software and managed services within their typical contract size range.",
+    "risks": [
+      "Selection criteria are in the SPD documents",
+      "Requires an established and operational solution rather than bespoke development",
+      "Complex multi-authority stakeholder environment with 1000 active users"
+    ]
+  },
+  "attempts": [
+    {
+      "status": 200,
+      "chunks": [
+        {
+          "t": 753,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"{\\n  \\\"is_\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 6,\"totalTokenCount\": 1412,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 814,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"tender\\\": true,\\n  \\\"notice_type\\\": \\\"tender\\\",\\n  \\\"title\\\": \\\"Provision of a Multi\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 30,\"totalTokenCount\": 1436,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 870,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"-Authority Employability, Case Management and Employer Relationship Management Solution: Integrated Management Information System for Employability and Skills across the\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 54,\"totalTokenCount\": 1460,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 926,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" Edinburgh and South East Scotland City Regional Deal Area\\\",\\n  \\\"buyer\\\": {\\n    \\\"name\\\": \\\"Capital City\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 78,\"totalTokenCount\": 1484,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 979,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" Partnership\\\",\\n    \\\"country\\\": \\\"GB\\\"\\n  },\\n  \\\"reference\\\": \\\"103079-2\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 105,\"totalTokenCount\": 1511,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1052,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"026\\\",\\n  \\\"value\\\": {\\n    \\\"amount\\\": 1250000,\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 129,\"totalTokenCount\": 1535,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1107,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\n    \\\"currency\\\": \\\"GBP\\\",\\n    \\\"basis\\\": \\\"estimated\\\"\\n  },\\n  \\\"deadline\\\":\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 153,\"totalTokenCount\": 1559,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1163,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" \\\"2027-01-01\\\",\\n  \\\"location\\\": \\\"UKM77; UKM73;\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 181,\"totalTokenCount\": 1587,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1245,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" UKM78; UKM75; UKM91; UKM72\\\",\\n  \\\"cp\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 205,\"totalTokenCount\": 1611,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1298,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"v_codes\\\": [\\n    \\\"72268000\\\",\\n    \\\"4844\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 229,\"totalTokenCount\": 1635,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1353,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"5000\\\",\\n    \\\"72267100\\\",\\n    \\\"7241\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 253,\"totalTokenCount\": 1659,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1413,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"6000\\\",\\n    \\\"72260000\\\",\\n    \\\"72250000\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 281,\"totalTokenCount\": 1687,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1494,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\"\\n  ],\\n  \\\"eligibility\\\": [],\\n  \\\"requirements_source\\\": \\\"in_documents\\\",\\n  \\\"summary\\\": \\\"Capital City Partnership is seeking a supplier to provide, implement, host, support, maintain and develop a regional Software\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 332,\"totalTokenCount\": 1738,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1550,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" as a Service CRM and Management Information System for employability and skills across multiple organisations.\\\",\\n  \\\"fit\\\": {\\n    \\\"score\\\": \"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 360,\"totalTokenCount\": 1766,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1604,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"75,\\n    \\\"confidence\\\": \\\"medium\\\",\\n    \\\"verdict\\\": \\\"bid\\\",\\n    \\\"rationale\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 385,\"totalTokenCount\": 1791,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1657,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\": \\\"The procurement is for a SaaS CRM and management information system valued at £1.25m, fitting the bidder'\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 411,\"totalTokenCount\": 1817,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1743,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"s profile well for cloud software and managed services within their typical contract size range.\\\",\\n    \\\"risks\\\": [\\n      \\\"Selection\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 438,\"totalTokenCount\": 1844,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1797,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" criteria are in the SPD documents\\\",\\n      \\\"Requires an established and operational solution rather than bespoke development\\\",\\n      \\\"Complex\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 463,\"totalTokenCount\": 1869,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1877,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" multi-authority stakeholder environment with 1000 active users\\\"\\n    ]\\n  }\\n}\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 485,\"totalTokenCount\": 1891,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        },
+        {
+          "t": 1882,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqMBCqABAVjVB3tZFIHRJ3vwya7iRRj5VZn+a9c0C1tCWGYgNFa4xs8czdtfk2+AgXlBmpTMTKubTqvgeJeCqDpPHJnyQfug5+rpF1gzHya8xbbTGO5jjvdonrCh1zq1YH5JaCjxzFQaAtbc0oL/yedSuhn4IDqHDLIOUBHM73pvXmUY3efKZzIVV0+Tx5+YD1rU73xRoUlQTbcBtZKASAxsPhZTVg==\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1406,\"candidatesTokenCount\": 485,\"totalTokenCount\": 1891,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1406}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"Us0ea6zBAs71v_gPmq-a-A8\"}\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "chunks": [
+        {
+          "t": 731,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"{\\n  \\\"is_tender\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 7,\"totalTokenCount\": 1937,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 814,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\": true,\\n  \\\"notice_type\\\": \\\"tender\\\",\\n  \\\"title\\\": \\\"Provision of a Multi-\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 31,\"totalTokenCount\": 1961,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 867,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"Authority Employability, Case Management and Employer Relationship Management Solution: Integrated Management Information System\\\",\\n  \\\"buyer\\\": {\\n    \\\"name\\\": \\\"Capital City Partnership\\\",\\n    \\\"country\\\": \\\"GB\\\"\\n  },\\n  \\\"reference\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 79,\"totalTokenCount\": 2009,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 922,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\": \\\"103079-2026\\\",\\n  \\\"value\\\": {\\n    \\\"amount\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 103,\"totalTokenCount\": 2033,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 981,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\": 1250000,\\n    \\\"currency\\\": \\\"GBP\\\",\\n    \\\"basis\\\": \\\"\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 127,\"totalTokenCount\": 2057,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1039,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"estimated\\\"\\n  },\\n  \\\"deadline\\\": \\\"2027-01-11\\\",\\n  \"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 151,\"totalTokenCount\": 2081,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1103,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\\"location\\\": \\\"UKM77; UKM73; UKM78; UKM75; UKM91\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 179,\"totalTokenCount\": 2109,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1163,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"; UKM72\\\",\\n  \\\"cpv_codes\\\": [\\n    \\\"722680\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 203,\"totalTokenCount\": 2133,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1244,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"00\\\",\\n    \\\"48445000\\\",\\n    \\\"722671\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 227,\"totalTokenCount\": 2157,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1300,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"00\\\",\\n    \\\"72416000\\\",\\n    \\\"722600\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 251,\"totalTokenCount\": 2181,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1409,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"00\\\",\\n    \\\"72250000\\\"\\n  ],\\n  \\\"eligibility\\\":\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 275,\"totalTokenCount\": 2205,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1466,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" [],\\n  \\\"requirements_source\\\": \\\"in_documents\\\",\\n  \\\"summary\\\": \\\"Capital City Partnership is seeking\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 299,\"totalTokenCount\": 2229,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1545,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" a supplier to provide, implement, host, support, maintain and develop a regional Software as a Service CRM and Management Information System for employability and skills\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 328,\"totalTokenCount\": 2258,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1627,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" across multiple organisations.\\\",\\n  \\\"fit\\\": {\\n    \\\"score\\\": 75,\\n    \\\"confidence\\\":\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 352,\"totalTokenCount\": 2282,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1711,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" \\\"medium\\\",\\n    \\\"verdict\\\": \\\"bid\\\",\\n    \\\"rationale\\\": \\\"The procurement is for a\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 376,\"totalTokenCount\": 2306,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1767,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" SaaS CRM and management information system valued at £1.25m, fitting the bidder's profile well for cloud software and managed services within\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 405,\"totalTokenCount\": 2335,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1829,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" their typical contract size range.\\\",\\n    \\\"risks\\\": [\\n      \\\"Selection criteria are in the SPD documents\\\",\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 429,\"totalTokenCount\": 2359,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1909,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\n      \\\"Requires an established and operational solution rather than bespoke development\\\",\\n      \\\"Complex multi-authority stakeholder environment with\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 453,\"totalTokenCount\": 2383,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1988,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" 1000 active users\\\"\\n    ]\\n  }\\n}\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 469,\"totalTokenCount\": 2399,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        },
+        {
+          "t": 1994,
+          "text": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3tteoY0rxn03RRxmMipg+1HZPaYgn4rXI1+xfSz11B3ck7/3CxkHRSIWH9mRL9aoyGruiqaIVStcjohACeGeD2nZn+SNU+C+WjoJmesJy8Im64nF/pqGwH/rgd+j7++ajzYwdU67IBU/TCdgSBT5jYSDTaaTmmLYHlvdMvPQLoxDS3okubxjGyMUpPhjuLg+cJql4m7Ref0azU2MUo=\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 1930,\"candidatesTokenCount\": 469,\"totalTokenCount\": 2399,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 1930}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"U80ea9LTOPep4t4Pnqzq4AE\"}\r\n\r\n"
+        }
+      ]
+    }
+  ]
+}

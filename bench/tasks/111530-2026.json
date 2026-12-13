@@ -1,0 +1,212 @@
+{
+  "id": "111530-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/111530-2026",
+  "title": "Managed Maintenance Service for Data Centres - Find a Tender",
+  "text": "Notice identifier: 111530-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07c349\n\nPublished 25 November 2026, 11:27am\n\n# Managed Maintenance Service for Data Centres\n\nDescription\nThe University is seeking to procure an ongoing managed maintenance service for its two Data Centres located at Butts Wynd (St Andrews) and Eden Campus (Guardbridge) that ensures all the individual services (power, cooling, fire, security, BMS) are working together as one holistic system.\n\nBuyer\nUniversity of St Andrews\nWalter Bower House, Eden Campus, Guardbridge, UKM72, KY16 0US, United Kingdom\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n50312300 - Maintenance and repair of data network equipment\n50312300 - Maintenance and repair of data network equipment\n\nPlace of performance\nUKM72\n\n## Lots\nLot 1\nThe University is seeking to procure an ongoing managed maintenance service for its two Data Centres located at Butts Wynd (St Andrews) and Eden Campus (Guardbridge) that ensures all the individual services (power, cooling, fire, security, BMS) are working together as one holistic system.\nThe Managed Maintenance Service will commence on 1st April 2027 for the Butts Wynd data Centre. The Eden Campus Data Centre is currently being operated under a Design, Build, Maintain & Operate warranty period during its 1st year in operation and as such this Data Centre’s maintenance service support will start on 1st August 2027.\nThe Butts Wynd Data Centre incorporates 24 server cabinets and is connected to two of the University’s separately routed fibre network installations. The Eden Campus Data Centre incorporates 8 Cabinets. The Data Centres operate based on TIA ‘tier III’ principles and are an essential business critical facility, providing high-quality accommodation for the University’s main servers and storage systems and it is essential that it is kept functional, highly available and secure at all times. Additional information: All tenders for the University of St Andrews are administered through our eTendering System (InTend).To Express an Interest please go to our tender website at https://intendhost.co.uk/universityofstandrews\nPlease note that 'Notes of Interest' placed via PCS (Public Contracts Scotland) are not automatically accepted\nContract term (estimated): 3 years\n\nConditions of participation\n- suitability: Please see Tender Documents for full details.\n\nTender submission deadline\n11 January 2027, 12:00pm\n\nSubmission address\nhttps://in-tendhost.co.uk/universityofstandrews",
+  "gold": {
+    "title": "Managed Maintenance Service for Data Centres",
+    "buyer": "University of St Andrews",
+    "amount": null,
+    "currency": null,
+    "deadline": "2027-01-11",
+    "cpv": "50312300"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07c349",
+    "id": "111530-2026",
+    "date": "2026-11-25T11:27:31Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "All tenders for the University of St Andrews are administered through our eTendering System (InTend).To Express an Interest please go to our tender website at https://intendhost.co.uk/universityofstandrews\nPlease note that 'Notes of Interest' placed via PCS (Public Contracts Scotland) are not automatically accepted.\nTenderers are asked to provide names of certain staff that would be involved in contract delivery.  See the Tender documents for further information.\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=848745.\n(SC Ref:848745)",
+    "initiationType": "tender",
+    "tender": {
+      "id": "ocds-h6vhtk-07c349",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Managed Maintenance Service for Data Centres",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "50312300",
+        "description": "Maintenance and repair of data network equipment"
+      },
+      "mainProcurementCategory": "services",
+      "description": "The University is seeking to procure an ongoing managed maintenance service for its two Data Centres located at Butts Wynd (St Andrews) and Eden Campus (Guardbridge) that ensures all the individual services (power, cooling, fire, security, BMS) are working together as one holistic system.",
+      "lots": [
+        {
+          "id": "1",
+          "description": "The University is seeking to procure an ongoing managed maintenance service for its two Data Centres located at Butts Wynd (St Andrews) and Eden Campus (Guardbridge) that ensures all the individual services (power, cooling, fire, security, BMS) are working together as one holistic system.\nThe Managed Maintenance Service will commence on 1st April 2027 for the Butts Wynd data Centre. The Eden Campus Data Centre is currently being operated under a Design, Build, Maintain & Operate warranty period during its 1st year in operation and as such this Data Centre’s maintenance service support will start on 1st August 2027.\nThe Butts Wynd Data Centre incorporates 24 server cabinets and is connected to two of the University’s separately routed fibre network installations. The Eden Campus Data Centre incorporates 8 Cabinets. The Data Centres operate based on TIA ‘tier III’ principles and are an essential business critical facility, providing high-quality accommodation for the University’s main servers and storage systems and it is essential that it is kept functional, highly available and secure at all times. Additional information: All tenders for the University of St Andrews are administered through our eTendering System (InTend).To Express an Interest please go to our tender website at https://intendhost.co.uk/universityofstandrews\nPlease note that 'Notes of Interest' placed via PCS (Public Contracts Scotland) are not automatically accepted",
+          "contractPeriod": {
+            "durationInDays": 1080
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "2 x 12 months"
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "50312300",
+              "description": "Maintenance and repair of data network equipment"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM72"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "The Butts Wynd Data Centre (BWDC) is located in the centre of St Andrews.  The Eden Campus Data Centre (ECDC) is located in Guardbridge 5 miles from St Andrews was commissioned in 2026."
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "participationFees": [
+        {
+          "id": "1",
+          "type": [
+            "document"
+          ]
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://in-tendhost.co.uk/universityofstandrews",
+      "communication": {
+        "atypicalToolUrl": "https://in-tendhost.co.uk/universityofstandrews"
+      },
+      "selectionCriteria": {
+        "criteria": [
+          {
+            "type": "suitability",
+            "description": "Please see Tender Documents for full details.",
+            "appliesTo": [
+              "supplier"
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        }
+      ],
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-11T12:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 90
+        }
+      },
+      "awardPeriod": {
+        "startDate": "2027-01-11T12:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-01-11T12:00:00Z",
+        "address": {
+          "streetAddress": "Procurement - University of St Andrews"
+        },
+        "description": "Appointed Procurement Staff."
+      },
+      "hasRecurrence": true,
+      "contractTerms": {
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "reviewDetails": "The University of St Andrews will incorporate a minimum of 10 calendar day standstill period at the point of information on the award of the contract being communicated to tenderers. This period allows unsuccessful tenderers to seek further debriefing from the contracting authority before the contract is entered into. Applicants have 2 working days from the notification of the award decision to request additional debriefing and that information has to be provided a minimum of 3 working days before the expiry of the standstill period. Such additional information should be requested from The University of St Andrews.\nIf an appeal regarding the award of contract has not been successfully resolved The Public Contracts (Scotland) Regulations 2012 provide for aggrieved parties who have been harmed or are at risk of harm by a breach of the rule to take action in the Sheriff Court or Court of Session.\nThe anticipated review body in such cases would be:\nDundee Sheriff Court\n6 West Bell Street\nDundee\nDD1 9AD\nTelephone: [phone removed]\nAnyone bringing court proceedings against the University of St Andrews must inform the University of St Andrews in advance of the alleged breach and its intention to bring proceedings. Any such action must be brought within 15 days of the date on which a decision is sent to them or published to challenge that decision.\nProceedings seeking an ineffectiveness order must be brought within 30 days of the publication of the contract award notice in the OJEU, or 30 days from the date of a decision letter to all tenderers concerned, and any candidates concerned, containing a summary of the reason for the recipient being unsuccessful, otherwise 6 months from the date of entering into the contract or concluding the framework agreement.\nWhere a contract has not been entered into the Court may, by interim order, suspend the procurement procedure. The court may also set aside a decision or actions taken by the University or order it to amend and document; and/or award damages. However, by express requirement the court may decide not to grant an interim order when the negative consequences of such an order are likely to outweigh the benefits, having regard to a number of considerations.\nIf the contract has been entered into the Court may, depending on the nature of the breach: make an ineffectiveness order; impose a financial penalty; shorten the duration of the contract; make any other order considered appropriate to address the consequences of ineffectiveness or shortening the duration or the contract; award damages.",
+      "recurrence": {
+        "description": "It is likely the University will continue to have similar requirements.  If so, any relevant procurement will be advertised approx. 6 months prior to any new contract requirement."
+      }
+    },
+    "parties": [
+      {
+        "name": "University of St Andrews",
+        "id": "GB-FTS-1904",
+        "identifier": {
+          "legalName": "University of St Andrews"
+        },
+        "address": {
+          "streetAddress": "Walter Bower House, Eden Campus",
+          "locality": "Guardbridge",
+          "region": "UKM72",
+          "postalCode": "KY16 0US",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "http://www.st-andrews.ac.uk/staf/procurement/",
+          "buyerProfile": "https://www.publiccontractsscotland.gov.uk/search/Search_AuthProfile.aspx?ID=AA00111",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "09",
+              "description": "Education"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Dundee Sheriff Court",
+        "id": "GB-FTS-1026",
+        "identifier": {
+          "legalName": "Dundee Sheriff Court"
+        },
+        "address": {
+          "streetAddress": "6 West Bell Street",
+          "locality": "Dundee",
+          "postalCode": "DD1 9AD",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-1904",
+      "name": "University of St Andrews"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000848745"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

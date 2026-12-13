@@ -1,0 +1,168 @@
+{
+  "id": "085492-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/085492-2026",
+  "title": "CAWT PEACEPLUS - Replacement of Virtual Recovery College Learning Management System for Mental Health Education - Find a Tender",
+  "text": "Notice identifier: 085492-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-06f5e2\n\nPublished 9 September 2026, 3:46pm\n\n# CAWT PEACEPLUS - Replacement of Virtual Recovery College Learning Management System for Mental Health Education\n\nDescription\nCo-operation and Working Together (CAWT) comprises the Northern Ireland (NI) Strategic Planning and Performance Group (SPPG), the NI Public Health Agency (PHA), the Western Health and Social Care Trust (WHSCT), the Southern Health and Social Care Trust (SHSCT) and the Health Services Executive (HSE) in the Republic of Ireland. The CAWT Community Connections and Wellbeing Project Board has a requirement for an off the shelf Learning Management System (LMS) for community learning and specifically for people living with mental health conditions, their carers as well as Health and Social Care staff, including the development of bespoke learning content. \nPlease refer to the full suite of tender documents for further information on the service requirements.\nThis tender has been published on the eTendersNI.gov.uk website, and all tender documentation is available at the following link:\nhttps://etendersni.gov.uk/epps/cft/prepareViewCfTWS.do?resourceId=6374846\n\nBuyer\nRegional Business Services Organisation, Procurement and Logistics Service\n77 Boucher Crescent, Belfast, UKN0, BT126HU, United Kingdom\n\nTotal value (estimated)\n£243,478 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n72268000 - Software supply services\n80000000 - Education and training services\n85000000 - Health and social work services\n\nPlace of performance\nUKN\n\n## Lots\nLot 1\nCo-operation and Working Together (CAWT) comprises the Northern Ireland (NI) Strategic Planning and Performance Group (SPPG), the NI Public Health Agency (PHA), the Western Health and Social Care Trust (WHSCT), the Southern Health and Social Care Trust (SHSCT) and the Health Services Executive (HSE) in the Republic of Ireland. The CAWT Community Connections and Wellbeing Project Board has a requirement for an off the shelf Learning Management System (LMS) for community learning and specifically for people living with mental health conditions, their carers as well as Health and Social Care staff, including the development of bespoke learning content. \nPlease refer to the full suite of tender documents for further information on the service requirements. Additional information: The estimated value stated in Section II.1.5 includes the contract period from the commencement date specified in the Contract Award Letter until 31st March 2029, and the optional extension period(s) of up to 2 years ( 2 x 12 Months). \nThe duration stated at Section II.2.7 represents the approximate duration of the Initial Contract Period in months.\nThe estimated value does not represent a guarantee of expenditure, service uptake, or minimum demand.\nContract term (estimated): 870 days\n\nTender submission deadline\n9 October 2026, 3:00pm\n\nSubmission address\nhttps://etendersni.gov.uk/epps",
+  "gold": {
+    "title": "CAWT PEACEPLUS - Replacement of Virtual Recovery College Learning Management System for Mental Health Education",
+    "buyer": "Regional Business Services Organisation, Procurement and Logistics Service",
+    "amount": 243478,
+    "currency": "GBP",
+    "deadline": "2026-10-09",
+    "cpv": "72268000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "asOf": "2026-09-09",
+  "release": {
+    "ocid": "ocds-h6vhtk-06f5e2",
+    "id": "085492-2026",
+    "date": "2026-09-09T15:46:42+01:00",
+    "tag": [
+      "tender"
+    ],
+    "initiationType": "tender",
+    "tender": {
+      "id": "ocds-h6vhtk-06f5e2",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "CAWT PEACEPLUS - Replacement of Virtual Recovery College Learning Management System for Mental Health Education",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72268000",
+        "description": "Software supply services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "Co-operation and Working Together (CAWT) comprises the Northern Ireland (NI) Strategic Planning and Performance Group (SPPG), the NI Public Health Agency (PHA), the Western Health and Social Care Trust (WHSCT), the Southern Health and Social Care Trust (SHSCT) and the Health Services Executive (HSE) in the Republic of Ireland. The CAWT Community Connections and Wellbeing Project Board has a requirement for an off the shelf Learning Management System (LMS) for community learning and specifically for people living with mental health conditions, their carers as well as Health and Social Care staff, including the development of bespoke learning content. \nPlease refer to the full suite of tender documents for further information on the service requirements.\nThis tender has been published on the eTendersNI.gov.uk website, and all tender documentation is available at the following link:\nhttps://etendersni.gov.uk/epps/cft/prepareViewCfTWS.do?resourceId=6374846",
+      "value": {
+        "amount": 243478,
+        "currency": "GBP"
+      },
+      "lots": [
+        {
+          "id": "1",
+          "description": "Co-operation and Working Together (CAWT) comprises the Northern Ireland (NI) Strategic Planning and Performance Group (SPPG), the NI Public Health Agency (PHA), the Western Health and Social Care Trust (WHSCT), the Southern Health and Social Care Trust (SHSCT) and the Health Services Executive (HSE) in the Republic of Ireland. The CAWT Community Connections and Wellbeing Project Board has a requirement for an off the shelf Learning Management System (LMS) for community learning and specifically for people living with mental health conditions, their carers as well as Health and Social Care staff, including the development of bespoke learning content. \nPlease refer to the full suite of tender documents for further information on the service requirements. Additional information: The estimated value stated in Section II.1.5 includes the contract period from the commencement date specified in the Contract Award Letter until 31st March 2029, and the optional extension period(s) of up to 2 years ( 2 x 12 Months). \nThe duration stated at Section II.2.7 represents the approximate duration of the Initial Contract Period in months.\nThe estimated value does not represent a guarantee of expenditure, service uptake, or minimum demand.",
+          "contractPeriod": {
+            "durationInDays": 870
+          },
+          "hasRenewal": false,
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": true,
+          "options": {
+            "description": "Optional extension period(s) of up to 2 years ( 2 x 12 Months) as stated in Procurement Documents."
+          },
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "80000000",
+              "description": "Education and training services"
+            },
+            {
+              "scheme": "CPV",
+              "id": "85000000",
+              "description": "Health and social work services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKN"
+            }
+          ],
+          "relatedLot": "1"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission",
+        "written"
+      ],
+      "submissionMethodDetails": "https://etendersni.gov.uk/epps",
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2026-10-09T15:00:00+01:00"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ]
+      },
+      "awardPeriod": {
+        "startDate": "2026-10-09T15:30:00+01:00"
+      },
+      "bidOpening": {
+        "date": "2026-10-09T15:30:00+01:00"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "Regional Business Services Organisation, Procurement and Logistics Service",
+        "id": "GB-FTS-146107",
+        "identifier": {
+          "legalName": "Regional Business Services Organisation, Procurement and Logistics Service",
+          "noIdentifierRationale": "notOnAnyRegister"
+        },
+        "address": {
+          "streetAddress": "77 Boucher Crescent",
+          "locality": "Belfast",
+          "region": "UKN0",
+          "postalCode": "BT126HU",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://etendersni.gov.uk/epps",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "07",
+              "description": "Health"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Royal Courts of Justice - NI",
+        "id": "GB-FTS-185924",
+        "identifier": {
+          "legalName": "Royal Courts of Justice - NI"
+        },
+        "address": {
+          "streetAddress": "91 Chichester Street",
+          "locality": "Belfast",
+          "postalCode": "BT61 7PR",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-146107",
+      "name": "Regional Business Services Organisation, Procurement and Logistics Service"
+    },
+    "language": "en"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "116914-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/116914-2026",
+  "title": "Provision of Hosted Human Resources (HR) Management Software - Find a Tender",
+  "text": "Notice identifier: 116914-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07cf11\n\nPublished 10 December 2026, 10:04am\n\n# Provision of Hosted Human Resources (HR) Management Software\n\nDescription\nng homes invites suitably qualified and experienced suppliers to tender for the provision of a fully hosted Human Resources (HR) Management Software System, including implementation, data migration, integration, training, maintenance and ongoing support.\nThe system must provide comprehensive HR management functionality, with the flexibility to accommodate additional modules and evolving operational requirements.\nThe contract will be for an initial three-year period, with options for up to seven additional annual extensions, providing a maximum duration of ten years. The anticipated go-live date is August 2027.\n\nBuyer\nng homes\nNed Donaldson House, 50 Reidhouse Street, Glasgow, UKM82, G21 4LS, United Kingdom\n\nProcedure\nRestricted procedure\n\nCommon procurement vocabulary (CPV)\n72268000 - Software supply services\n48450000 - Time accounting or human resources software package\n\nPlace of performance\nUKM82\n\n## Lots\nLot 1\nng homes is seeking to appoint a suitably qualified and experienced supplier for the provision, implementation, hosting, maintenance and ongoing support of a comprehensive, fully hosted Human Resources (HR) Management Software System.\nThe proposed solution must provide a modern, secure, integrated and user-friendly platform to support ng homes' HR management functions and operational requirements.\nRefer to Stage 1 Procurement information for software requirements\nContract term (estimated): 3 years\n\nTender submission deadline\n15 January 2027, 12:00pm\n\nSubmission address\nhttp://www.publiccontractsscotland.gov.uk",
+  "gold": {
+    "title": "Provision of Hosted Human Resources (HR) Management Software",
+    "buyer": "ng homes",
+    "amount": null,
+    "currency": null,
+    "deadline": "2027-01-15",
+    "cpv": "72268000"
+  },
+  "group": "it",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07cf11",
+    "id": "116914-2026",
+    "date": "2026-12-10T10:04:30Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "Refer to Stage 1 Procurement Information\nNOTE: To register your interest in this notice and obtain any additional information please visit the Public Contracts Scotland Web Site at https://www.publiccontractsscotland.gov.uk/Search/Search_Switch.aspx?ID=850590.\nThe buyer has indicated that it will accept electronic responses to this notice via the Postbox facility. A user guide is available at https://www.publiccontractsscotland.gov.uk/sitehelp/help_guides.aspx.\nSuppliers are advised to allow adequate time for uploading documents and to dispatch the electronic response well in advance of the closing time to avoid any last minute problems.\n(SC Ref:850590)\nDownload the ESPD document here: https://www.publiccontractsscotland.gov.uk/ESPD/ESPD_Download.aspx?id=850590",
+    "initiationType": "tender",
+    "tender": {
+      "id": "ESP 5062",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Provision of Hosted Human Resources (HR) Management Software",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "72268000",
+        "description": "Software supply services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "ng homes invites suitably qualified and experienced suppliers to tender for the provision of a fully hosted Human Resources (HR) Management Software System, including implementation, data migration, integration, training, maintenance and ongoing support.\nThe system must provide comprehensive HR management functionality, with the flexibility to accommodate additional modules and evolving operational requirements.\nThe contract will be for an initial three-year period, with options for up to seven additional annual extensions, providing a maximum duration of ten years. The anticipated go-live date is August 2027.",
+      "lots": [
+        {
+          "id": "1",
+          "description": "ng homes is seeking to appoint a suitably qualified and experienced supplier for the provision, implementation, hosting, maintenance and ongoing support of a comprehensive, fully hosted Human Resources (HR) Management Software System.\nThe proposed solution must provide a modern, secure, integrated and user-friendly platform to support ng homes' HR management functions and operational requirements.\nRefer to Stage 1 Procurement information for software requirements",
+          "contractPeriod": {
+            "durationInDays": 1080
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "It is anticipated that the contract will be awarded for an initial period of three (3) years, with the option for ng homes to extend the contract annually for up to a further seven (7) years, providing a maximum total contract duration of ten (10) years."
+          },
+          "secondStage": {
+            "minimumCandidates": 5,
+            "maximumCandidates": 5
+          },
+          "selectionCriteria": {
+            "description": "refer to Stage 1 Information"
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "48450000",
+              "description": "Time accounting or human resources software package"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKM82"
+            }
+          ],
+          "deliveryLocation": {
+            "description": "Glasgow"
+          },
+          "relatedLot": "1"
+        }
+      ],
+      "participationFees": [
+        {
+          "id": "1",
+          "type": [
+            "document"
+          ]
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "http://www.publiccontractsscotland.gov.uk",
+      "documents": [
+        {
+          "documentType": "economicSelectionCriteria",
+          "id": "economic"
+        },
+        {
+          "documentType": "technicalSelectionCriteria",
+          "id": "technical"
+        }
+      ],
+      "contractTerms": {
+        "performanceTerms": "Response times and training requirements will be provided at Stage 2 of the procurement",
+        "hasElectronicOrdering": true,
+        "electronicInvoicingPolicy": "allowed",
+        "hasElectronicPayment": true
+      },
+      "procurementMethod": "selective",
+      "procurementMethodDetails": "Restricted procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-01-15T12:00:00Z"
+      },
+      "secondStage": {
+        "invitationDate": "2027-01-29T00:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ],
+        "bidValidityPeriod": {
+          "durationInDays": 180
+        }
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "ng homes",
+        "id": "GB-FTS-50357",
+        "identifier": {
+          "legalName": "ng homes"
+        },
+        "address": {
+          "streetAddress": "Ned Donaldson House, 50 Reidhouse Street",
+          "locality": "Glasgow",
+          "region": "UKM82",
+          "postalCode": "G21 4LS",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer",
+          "centralPurchasingBody"
+        ],
+        "details": {
+          "url": "https://nghomes.net/",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "06",
+              "description": "Housing and community amenities"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Glasgow Sheriff Court",
+        "id": "GB-FTS-2553",
+        "identifier": {
+          "legalName": "Glasgow Sheriff Court"
+        },
+        "address": {
+          "streetAddress": "1 Carlton Place",
+          "locality": "Glasgow",
+          "postalCode": "G5 9DA",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-FTS-50357",
+      "name": "ng homes"
+    },
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://api.publiccontractsscotland.gov.uk/v1/Notice?id=ocds-r6ebe6-0000850590"
+      }
+    ],
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}

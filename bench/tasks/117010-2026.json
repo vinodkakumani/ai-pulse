@@ -1,0 +1,313 @@
+{
+  "id": "117010-2026",
+  "url": "https://www.find-tender.service.gov.uk/Notice/117010-2026",
+  "title": "Framework Agreement for Provision of Telemedicine Services (PSR) - Find a Tender",
+  "text": "Notice identifier: 117010-2026\n\nProcurement identifier (OCID): ocds-h6vhtk-07cf43\n\nPublished 10 December 2026, 11:49am\n\n# Framework Agreement for Provision of Telemedicine Services (PSR)\n\nDescription\nThis Framework Agreement will provide access to specialist teledermatology, telemicrobiology and teleophthalmology services, reflecting the growing role of telemedicine in supporting the delivery of healthcare. Each area of telemedicine area will be established as a separate Lot, enabling NHS organisations to procure services in accordance with their specific clinical requirements and service needs.\n•Lot 1 - Teledermatology Services\n•Lot 2 - Telemicrobiology Services\n•Lot 3 - Teleophthalmology Services\nThe Framework has been established under The Health Care Services (Provider Selection Regime) Regulations 2023 and The Health Services (Provider Selection Regime) (Wales) Regulations 2025 (and as amended) (together the PSR) for use by all Relevant Authorities (and any future successors to these organisations).\n\"Relevant Authority\" is defined in section 12ZB(7) of the National Health Service Act 2006 and in section 10A(9) of the National Health Service (Wales) Act 2006. It means a combined authority, an integrated care board, a local authority in England, NHS England, an NHS foundation trust or an NHS trust established under section 25 of the National Health Service Act 2006, a county council or county borough council in Wales, a local health board established under section 11 of the National Health Service (Wales) Act 2006, a National Health Service trust established under section 18 of the National Health Service (Wales) Act 2006, or a special health authority established under section 22 of the National Health Service (Wales) Act 2006.\nFor the avoidance of doubt, any successor bodies of any of the above entities shall be entitled to place Orders and shall be deemed Relevant Authorities for the purposes of this Framework.\n\nBuyer\nCOUNTESS OF CHESTER HOSPITAL NHS FOUNDATION TRUST\nLiverpool Road, Chester, UKD63, CH21UL, United Kingdom\n\nTotal value (estimated)\n£45,000,000 excluding VAT\n\nProcedure\nOpen procedure\n\nCommon procurement vocabulary (CPV)\n85100000 - Health services\n85100000 - Health services\n85100000 - Health services\n85100000 - Health services\n\nPlace of performance\nUKC; UKD; UKE; UKF; UKG; UKH; UKI; UKJ; UKK; UKL\n\n## Lots\nLot 1. Teledermatology Services\nTeledermatology uses digital technologies to support the remote assessment, triage, diagnosis, management and coordination of dermatology pathways through the secure exchange of clinical images, diagnostic information, referral data and specialist expertise.\nContract term (estimated): 4 years\n\nLot 2. Telemicrobiology Services\nTelemicrobiology enables remote access to specialist clinical microbiology expertise to support the interpretation of microbiological investigations and the diagnosis, management and prevention of infection. Services support timely clinical decision-making, antimicrobial stewardship, infection prevention and control activities, and the management of complex or specialist microbiological cases.\nContract term (estimated): 4 years\n\nLot 3. Teleophthalmology Services\nTeleophthalmology uses digital technologies to support the remote assessment, diagnosis, monitoring and management of ophthalmic conditions through the review of clinical images, diagnostic data and specialist clinical information. Services support access to ophthalmic expertise, early identification of eye disease and the effective management of ophthalmology pathways.\nContract term (estimated): 4 years\n\nTender submission deadline\n1 February 2027, 5:00pm\n\nSubmission address\nhttps://health-family.force.com/s/Welcome",
+  "gold": {
+    "title": "Framework Agreement for Provision of Telemedicine Services (PSR)",
+    "buyer": "COUNTESS OF CHESTER HOSPITAL NHS FOUNDATION TRUST",
+    "amount": 45000000,
+    "currency": "GBP",
+    "deadline": "2027-02-01",
+    "cpv": "85100000"
+  },
+  "group": "other",
+  "collectedAt": "2026-12-13",
+  "release": {
+    "ocid": "ocds-h6vhtk-07cf43",
+    "id": "117010-2026",
+    "date": "2026-12-10T11:49:10Z",
+    "tag": [
+      "tender"
+    ],
+    "description": "To apply to join this Framework, go to page https://health-family.force.com/s/Welcome\nSearch for Contract Ref C497392",
+    "initiationType": "tender",
+    "tender": {
+      "id": "F/113/TS/26/JH",
+      "legalBasis": {
+        "id": "32014L0024",
+        "scheme": "CELEX"
+      },
+      "title": "Framework Agreement for Provision of Telemedicine Services (PSR)",
+      "status": "active",
+      "classification": {
+        "scheme": "CPV",
+        "id": "85100000",
+        "description": "Health services"
+      },
+      "mainProcurementCategory": "services",
+      "description": "This Framework Agreement will provide access to specialist teledermatology, telemicrobiology and teleophthalmology services, reflecting the growing role of telemedicine in supporting the delivery of healthcare. Each area of telemedicine area will be established as a separate Lot, enabling NHS organisations to procure services in accordance with their specific clinical requirements and service needs.\n•Lot 1 - Teledermatology Services\n•Lot 2 - Telemicrobiology Services\n•Lot 3 - Teleophthalmology Services\nThe Framework has been established under The Health Care Services (Provider Selection Regime) Regulations 2023 and The Health Services (Provider Selection Regime) (Wales) Regulations 2025 (and as amended) (together the PSR) for use by all Relevant Authorities (and any future successors to these organisations).\n\"Relevant Authority\" is defined in section 12ZB(7) of the National Health Service Act 2006 and in section 10A(9) of the National Health Service (Wales) Act 2006. It means a combined authority, an integrated care board, a local authority in England, NHS England, an NHS foundation trust or an NHS trust established under section 25 of the National Health Service Act 2006, a county council or county borough council in Wales, a local health board established under section 11 of the National Health Service (Wales) Act 2006, a National Health Service trust established under section 18 of the National Health Service (Wales) Act 2006, or a special health authority established under section 22 of the National Health Service (Wales) Act 2006.\nFor the avoidance of doubt, any successor bodies of any of the above entities shall be entitled to place Orders and shall be deemed Relevant Authorities for the purposes of this Framework.",
+      "value": {
+        "amount": 45000000,
+        "currency": "GBP"
+      },
+      "lotDetails": {
+        "maximumLotsBidPerSupplier": null
+      },
+      "lots": [
+        {
+          "id": "1",
+          "title": "Teledermatology Services",
+          "description": "Teledermatology uses digital technologies to support the remote assessment, triage, diagnosis, management and coordination of dermatology pathways through the secure exchange of clinical images, diagnostic information, referral data and specialist expertise.",
+          "contractPeriod": {
+            "durationInDays": 1440
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "The Framework may be renewed. If the Framework is renewed, the opportunity will be advertised in line with applicable regulations."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        },
+        {
+          "id": "2",
+          "title": "Telemicrobiology Services",
+          "description": "Telemicrobiology enables remote access to specialist clinical microbiology expertise to support the interpretation of microbiological investigations and the diagnosis, management and prevention of infection. Services support timely clinical decision-making, antimicrobial stewardship, infection prevention and control activities, and the management of complex or specialist microbiological cases.",
+          "contractPeriod": {
+            "durationInDays": 1440
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "The Framework may be renewed. If the Framework is renewed, the opportunity will be advertised in line with applicable regulations."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        },
+        {
+          "id": "3",
+          "title": "Teleophthalmology Services",
+          "description": "Teleophthalmology uses digital technologies to support the remote assessment, diagnosis, monitoring and management of ophthalmic conditions through the review of clinical images, diagnostic data and specialist clinical information. Services support access to ophthalmic expertise, early identification of eye disease and the effective management of ophthalmology pathways.",
+          "contractPeriod": {
+            "durationInDays": 1440
+          },
+          "hasRenewal": true,
+          "renewal": {
+            "description": "The Framework may be renewed. If the Framework is renewed, the opportunity will be advertised in line with applicable regulations."
+          },
+          "submissionTerms": {
+            "variantPolicy": "notAllowed"
+          },
+          "hasOptions": false,
+          "status": "active"
+        }
+      ],
+      "items": [
+        {
+          "id": "1",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "85100000",
+              "description": "Health services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKC"
+            },
+            {
+              "region": "UKD"
+            },
+            {
+              "region": "UKE"
+            },
+            {
+              "region": "UKF"
+            },
+            {
+              "region": "UKG"
+            },
+            {
+              "region": "UKH"
+            },
+            {
+              "region": "UKI"
+            },
+            {
+              "region": "UKJ"
+            },
+            {
+              "region": "UKK"
+            },
+            {
+              "region": "UKL"
+            }
+          ],
+          "relatedLot": "1"
+        },
+        {
+          "id": "2",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "85100000",
+              "description": "Health services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKC"
+            },
+            {
+              "region": "UKD"
+            },
+            {
+              "region": "UKE"
+            },
+            {
+              "region": "UKF"
+            },
+            {
+              "region": "UKG"
+            },
+            {
+              "region": "UKH"
+            },
+            {
+              "region": "UKI"
+            },
+            {
+              "region": "UKJ"
+            },
+            {
+              "region": "UKK"
+            },
+            {
+              "region": "UKL"
+            }
+          ],
+          "relatedLot": "2"
+        },
+        {
+          "id": "3",
+          "additionalClassifications": [
+            {
+              "scheme": "CPV",
+              "id": "85100000",
+              "description": "Health services"
+            }
+          ],
+          "deliveryAddresses": [
+            {
+              "region": "UKC"
+            },
+            {
+              "region": "UKD"
+            },
+            {
+              "region": "UKE"
+            },
+            {
+              "region": "UKF"
+            },
+            {
+              "region": "UKG"
+            },
+            {
+              "region": "UKH"
+            },
+            {
+              "region": "UKI"
+            },
+            {
+              "region": "UKJ"
+            },
+            {
+              "region": "UKK"
+            },
+            {
+              "region": "UKL"
+            }
+          ],
+          "relatedLot": "3"
+        }
+      ],
+      "submissionMethod": [
+        "electronicSubmission"
+      ],
+      "submissionMethodDetails": "https://health-family.force.com/s/Welcome",
+      "procurementMethod": "open",
+      "procurementMethodDetails": "Open procedure",
+      "coveredBy": [
+        "GPA"
+      ],
+      "tenderPeriod": {
+        "endDate": "2027-02-01T17:00:00Z"
+      },
+      "submissionTerms": {
+        "languages": [
+          "en"
+        ]
+      },
+      "awardPeriod": {
+        "startDate": "2027-02-04T14:00:00Z"
+      },
+      "bidOpening": {
+        "date": "2027-02-04T14:00:00Z"
+      },
+      "hasRecurrence": false
+    },
+    "parties": [
+      {
+        "name": "COUNTESS OF CHESTER HOSPITAL NHS FOUNDATION TRUST",
+        "id": "GB-NHS-RJR",
+        "identifier": {
+          "legalName": "COUNTESS OF CHESTER HOSPITAL NHS FOUNDATION TRUST",
+          "id": "RJR",
+          "scheme": "GB-NHS"
+        },
+        "address": {
+          "streetAddress": "Liverpool Road",
+          "locality": "Chester",
+          "region": "UKD63",
+          "postalCode": "CH21UL",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "buyer"
+        ],
+        "details": {
+          "url": "https://www.coch-cps.co.uk/",
+          "classifications": [
+            {
+              "scheme": "TED_CA_TYPE",
+              "id": "BODY_PUBLIC",
+              "description": "Body governed by public law"
+            },
+            {
+              "scheme": "COFOG",
+              "id": "07",
+              "description": "Health"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Countess of Chester Hospital NHS Foundation Trust",
+        "id": "GB-FTS-15222",
+        "identifier": {
+          "legalName": "Countess of Chester Hospital NHS Foundation Trust"
+        },
+        "address": {
+          "locality": "Chester",
+          "countryName": "United Kingdom"
+        },
+        "roles": [
+          "reviewBody"
+        ]
+      }
+    ],
+    "buyer": {
+      "id": "GB-NHS-RJR",
+      "name": "COUNTESS OF CHESTER HOSPITAL NHS FOUNDATION TRUST"
+    },
+    "language": "en"
+  },
+  "asOf": "2026-12-13"
+}
