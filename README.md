@@ -61,6 +61,7 @@ Refreshes that fail (for example, offline right after the laptop wakes) retry af
 npm test                           # node:test, no dependencies (extension, pipeline and Worker)
 GEMINI_API_KEY=... npm run digest  # run the real pipeline in a terminal
 npm run zip                        # build the store package
+node scripts/demo-video/record.mjs # re-record the demo video from the live digest (needs Playwright + ffmpeg)
 ```
 
 Plain ES modules with no build step and no dependencies. `src/core/` never calls `chrome.*` or the DOM, so the same ranking code runs in the extension, in Node and in a server cron job.
