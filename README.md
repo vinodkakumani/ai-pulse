@@ -8,6 +8,28 @@ AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the Ope
 
 ![AI Pulse popup](store/screenshot-1-popup.png)
 
+## Week 2: Tender Scout (streaming + validated JSON + two-model benchmark)
+
+This repo also holds a second extension, **[Tender Scout](extensions/tender-scout/)**: open a UK tender notice, click Analyse, and a side panel streams a bid / consider / skip brief from Gemini (Claude Haiku is wired in too).
+
+| Requirement | Where it is |
+| --- | --- |
+| Streams the reply | `src/core/gateway/providers.js` (Gemini `streamGenerateContent?alt=sse`, Anthropic Messages SSE) → `sse.js`; fields render as they arrive via `partial-json.js` |
+| JSON that follows a schema | `TENDER_SCHEMA` in `src/core/tender/index.js`, sent as `responseJsonSchema` (`output_config.format` for Claude) |
+| Validates every reply | `src/core/gateway/schema.js` (zero-dependency JSON Schema validator) + business rules in `tenderSemantics()` |
+| One retry that includes the error | `generateStructured()` in `src/core/gateway/index.js` resends the bad reply plus the exact error list, once |
+| Two-model results table | **[bench/RESULTS.md](bench/RESULTS.md)**: success, valid JSON, latency and cost for Gemini 3.8 Flash vs 3.5 Flash-Lite on 33 real notices |
+| Tests | `npm test` (node:test, no dependencies) and `npm run e2e:scout` (real Chromium); both run in CI, listed below |
+
+<!-- results:start -->
+<!-- results:end -->
+
+**Tests for week 2**
+- [`tests/tender-scout.test.js`](tests/tender-scout.test.js): replays two **real recorded Gemini streams** through the gateway. One is valid on the first try; in the other the model returned a 247-character title against a 200-character limit, the validator caught it, and the single retry, carrying that error, came back valid. It also tests every business rule, quota handling (per-minute vs per-day 429s), prompt truncation and cost.
+- [`tests/gateway.test.js`](tests/gateway.test.js): the validator, the wire-schema transform, the partial JSON parser, Gemini and Claude streaming, exactly one retry, HTTP errors.
+- [`tests/bench.test.js`](tests/bench.test.js): the benchmark scorer (field matching, balanced verdict accuracy, infra failures left out of quality metrics) and the notice renderer.
+- [`scripts/e2e-scout.mjs`](scripts/e2e-scout.mjs): loads the unpacked extension in Chromium, clicks Analyse, streams a deliberately invalid first reply, and checks the panel shows the retry and then the valid brief.
+
 ## Install
 
 **[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/ikedoihindggfklcpipcjfghhbfdnonf)**, then pin AI Pulse to your toolbar and click it.
