@@ -6,6 +6,7 @@
 //
 // Infrastructure failures (429 quota, 5xx, timeouts) are retried with backoff and, if they still fail,
 // reported as "not completed" and EXCLUDED from quality metrics: they say nothing about the model.
+// Caps: --max-calls N (requests per model), --infra-retries N (per task), --max-infra-streak N (default 4).
 // --resume keeps every completed call from a previous run and only re-runs the ones that failed.
 // A per-day quota error stops that model at once (its remaining tasks are recorded as not completed,
 // so a later --resume picks them up). Results are saved after every call, so Ctrl-C loses nothing.
@@ -44,18 +45,31 @@ async function pace(model) {
   if (at > now) await sleep(at - now);
 }
 
-const exhausted = new Set();
+// Free-tier keys count failed calls against the daily quota, so a busy service (503s, timeouts)
+// can burn the whole allowance on retries. These caps stop a model before that happens.
+const maxCalls = +argv('max-calls', Infinity); // per model, every request including retries
+const infraRetries = +argv('infra-retries', 4); // per task
+const maxInfraStreak = +argv('max-infra-streak', 4); // consecutive failed requests before giving up on a model
+const exhausted = new Map(); // model -> why it stopped
+const calls = new Map();
+const streak = new Map();
+function stop(model, why) {
+  if (exhausted.has(model)) return;
+  exhausted.set(model, why);
+  process.stdout.write(`\n  ${model}: ${why}; stopping this model (resume later with --resume)\n`);
+}
 async function runOne(model, task) {
   for (let i = 0; ; i++) {
     if (exhausted.has(model)) return notRun(model, task);
+    if ((calls.get(model) ?? 0) >= maxCalls) { stop(model, `call budget of ${maxCalls} used`); return notRun(model, task); }
     await pace(model);
+    calls.set(model, (calls.get(model) ?? 0) + 1);
     const r = await runOnce(model, task);
-    if (r.dailyQuota) {
-      exhausted.add(model);
-      process.stdout.write(`\n  ${model}: daily quota used up; stopping this model (resume later with --resume)\n`);
-      return r;
-    }
-    if (!r.infraError || i === 4) return r;
+    calls.set(model, calls.get(model) + Math.max(0, (r.attempts ?? 1) - 1)); // the gateway's validation retry is a request too
+    if (r.dailyQuota) { stop(model, 'daily quota used up'); return r; }
+    streak.set(model, r.infraError ? (streak.get(model) ?? 0) + 1 : 0);
+    if (r.infraError && streak.get(model) >= maxInfraStreak) { stop(model, `${maxInfraStreak} failed requests in a row (service busy?)`); return r; }
+    if (!r.infraError || i >= infraRetries) return r;
     const wait = Math.min(120, r.retryAfterS ?? 10 * 2 ** i) * 1000;
     process.stdout.write(`\n  ${model} ${task.id}: ${r.infraError.slice(0, 60)}; retrying in ${Math.round(wait / 1000)}s\n`);
     await sleep(wait);
@@ -79,7 +93,7 @@ async function runOnce(model, task) {
     return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, transportError: msg, score: scoreTask(undefined, task.gold, labels[task.id]) };
   }
 }
-const notRun = (model, task) => ({ model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, infraError: 'not run: daily quota used up', score: scoreTask(undefined, task.gold, labels[task.id]) });
+const notRun = (model, task) => ({ model, task: task.id, label: labels[task.id]?.verdict ?? null, ok: false, infraError: `not run: ${exhausted.get(model) ?? 'stopped'}`, score: scoreTask(undefined, task.gold, labels[task.id]) });
 const pick = (r) => ({ ok: r.ok, firstTryValid: r.firstTryValid, attempts: r.attempts.length, errors: r.attempts.flatMap((a) => a.errors), ttftMs: r.ttftMs, latencyMs: r.latencyMs, usage: r.usage, costUsd: r.costUsd, data: r.data });
 
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);

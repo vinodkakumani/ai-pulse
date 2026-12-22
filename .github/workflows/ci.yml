@@ -46,3 +46,20 @@ jobs:
           name: ai-pulse-${{ github.sha }}
           path: dist/*.zip
           retention-days: 7
+
+  extension-e2e:
+    # Loads the real unpacked Tender Scout extension in Chromium and drives the side panel end to end:
+    # streamed reply, invalid first answer caught by the validator, one retry with the errors, valid brief.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install Playwright + Chromium
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Tender Scout e2e
+        run: npm run e2e:scout
