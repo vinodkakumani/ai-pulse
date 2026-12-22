@@ -22,6 +22,14 @@ This repo also holds a second extension, **[Tender Scout](extensions/tender-scou
 | Tests | `npm test` (node:test, no dependencies) and `npm run e2e:scout` (real Chromium); both run in CI, listed below |
 
 <!-- results:start -->
+**Results (33 real UK notices; full table, definitions and caveats in [bench/RESULTS.md](bench/RESULTS.md))**
+
+| Model | Completed | Success | Valid JSON (final) | Valid JSON (1st try) | Fixed by retry | Field accuracy | Verdict accuracy (balanced) | TTFT p50 | Latency p50 / p95 | Cost per task |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `gemini-3.8-flash` | 13/33 | 76.9% | 100% | 100% | 0/0 | 100% | 76.9% (78.6%) | 68759 ms | 70901 ms / 80575 ms | $0.00233 ($2.33 / 1k) |
+| `gemini-3.5-flash-lite` | 33/33 | 63.6% | 100% | 97% | 1/1 | 98.4% | 69.7% (71.9%) | 771 ms | 1696 ms / 2009 ms | $0.00137 ($1.37 / 1k) |
+
+Gemini 3.8 Flash is partial (13/33): the free tier's 20-requests-a-day quota ran out on a day of 503 overload errors. On the 13 notices both models finished, 3.8 Flash matched the hand label on 10 and Flash-Lite on 8. 3.8 Flash's latency reflects free-tier throttling, not its normal speed.
 <!-- results:end -->
 
 **Tests for week 2**

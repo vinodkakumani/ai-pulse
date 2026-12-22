@@ -3,6 +3,11 @@
 Run 2026-12-22T09-56-31 UTC · 33 live Find a Tender notices (23 IT, 10 other sectors) · 33 hand-labelled bid/consider/skip verdicts · "today" = per task (asOf).
 Every call goes through the same gateway as the extension: streamed, validated against `TENDER_SCHEMA` plus cross-field rules, and retried once with the validation errors if it fails.
 
+> **Read this first: Gemini 3.8 Flash is a partial run (13 of 33).** On a free Gemini key, 3.8 Flash allows 20 requests a day, and failed requests count too. The 13 completed calls ran on 2026-12-13. A later attempt on 2026-12-22 got only 503 "model overloaded" errors and timeouts until the daily quota ran out. The runner now caps requests and stops after repeated failures (`--max-calls`, `--max-infra-streak`), and 3.8 Flash will be finished with `--resume`. Until then:
+> - **Head to head on the same 13 notices**, 3.8 Flash matched the hand label on 10 and 3.5 Flash-Lite on 8. Both extracted every field correctly on those 13.
+> - **3.8 Flash's ~70 s latency is not its normal speed.** Those calls were throttled by the free tier on a busy day. Flash-Lite's 1.7 s median is from the same key.
+> - **Both models returned valid JSON on 100% of completed calls.** Flash-Lite needed the one retry once (a 247-character title over the 200-character limit), and the retry fixed it.
+
 | Model | Completed | Success | Valid JSON (final) | Valid JSON (1st try) | Fixed by retry | Field accuracy | Verdict accuracy (balanced) | TTFT p50 | Latency p50 / p95 | Cost per task |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `gemini-3.8-flash` | 13/33 | 76.9% | 100% | 100% | 0/0 | 100% | 76.9% (78.6%) | 68759 ms | 70901 ms / 80575 ms | $0.00233 ($2.33 / 1k) |
