@@ -1,0 +1,3523 @@
+{
+  "today": "per task (asOf)",
+  "models": [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite"
+  ],
+  "tasks": 33,
+  "repeat": 1,
+  "summary": [
+    {
+      "model": "gemini-3.8-flash",
+      "n": 13,
+      "attempted": 33,
+      "notCompleted": 20,
+      "successRate": 76.9,
+      "validRate": 100,
+      "firstTryRate": 100,
+      "retried": 0,
+      "fixedByRetry": 0,
+      "transportErrors": 0,
+      "fieldAccuracy": 100,
+      "perField": {
+        "title": 100,
+        "buyer": 100,
+        "deadline": 100,
+        "amount": 100,
+        "currency": 100,
+        "cpv": 100
+      },
+      "verdictAccuracy": 76.9,
+      "verdictBalanced": 78.6,
+      "verdictN": 13,
+      "ttftP50": 68759,
+      "latencyP50": 70901,
+      "latencyP95": 80575,
+      "tokensIn": 1113,
+      "tokensOut": 398,
+      "costPerTask": 0.002327,
+      "costPer1k": 2.33
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "n": 33,
+      "attempted": 33,
+      "notCompleted": 0,
+      "successRate": 63.6,
+      "validRate": 100,
+      "firstTryRate": 97,
+      "retried": 1,
+      "fixedByRetry": 1,
+      "transportErrors": 0,
+      "fieldAccuracy": 98.4,
+      "perField": {
+        "title": 97,
+        "buyer": 97,
+        "deadline": 97,
+        "amount": 100,
+        "currency": 100,
+        "cpv": 100
+      },
+      "verdictAccuracy": 69.7,
+      "verdictBalanced": 71.9,
+      "verdictN": 33,
+      "ttftP50": 771,
+      "latencyP50": 1696,
+      "latencyP95": 2009,
+      "tokensIn": 1209,
+      "tokensOut": 404,
+      "costPerTask": 0.001373,
+      "costPer1k": 1.37
+    }
+  ],
+  "runs": [
+    {
+      "model": "gemini-3.8-flash",
+      "task": "058324-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 68435,
+      "latencyMs": 70651,
+      "usage": {
+        "input": 978,
+        "output": 398
+      },
+      "costUsd": 0.002226,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "EVCP END TO END OPERATOR",
+        "buyer": {
+          "name": "The Wheatley Housing Group Limited",
+          "country": "GB"
+        },
+        "reference": "058324-2026",
+        "value": {
+          "amount": 2500000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-07-23",
+        "location": "UKM",
+        "cpv_codes": [
+          "72267100",
+          "65320000"
+        ],
+        "eligibility": [
+          "Public Charge Point Regulations 2023 compliance"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "Wheatley Group seeks a Concessionaire to operate, maintain, and expand its electric vehicle charging infrastructure portfolio under a 7-year concession with an optional 3-year extension.",
+        "fit": {
+          "score": 10,
+          "confidence": "high",
+          "verdict": "skip",
+          "rationale": "Notice is for physical operation and maintenance of electric vehicle charging infrastructure, involving hardware and electrical installations outside our core software/cloud scope.",
+          "risks": [
+            "Requires physical EV charging infrastructure operation and maintenance",
+            "Requires compliance with Public Charge Point Regulations 2023",
+            "Concession model exceeds typical contract value (£2.5m vs £1.5m typical ceiling)"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "062884-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 75742,
+      "latencyMs": 78035,
+      "usage": {
+        "input": 1498,
+        "output": 410
+      },
+      "costUsd": 0.002661,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "NHS24 Workforce Management Solution",
+        "buyer": {
+          "name": "NHS 24",
+          "country": "GB"
+        },
+        "reference": "062884-2026",
+        "value": {
+          "amount": 3000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-05",
+        "location": "UKM",
+        "cpv_codes": [
+          "48000000",
+          "48100000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "NHS 24 is establishing a single-supplier Framework Agreement for a cloud-based Workforce Management (WFM) SaaS solution, implementation, integration, data migration, and ongoing support services.",
+        "fit": {
+          "score": 45,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "Notice seeks a ready-made WFM SaaS product rather than custom development. At £3m over 4 years, it exceeds typical contract size (£1.5m), but integration and migration match capabilities.",
+          "risks": [
+            "Requires an established WFM SaaS product, which profile does not proprietary own",
+            "Total value of £3m exceeds standard £1.5m contract threshold",
+            "Specific turnover and insurance thresholds in SPD documents must be verified",
+            "Complex 24/7 operational contact centre and healthcare rostering requirements"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "066896-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 69976,
+      "latencyMs": 73016,
+      "usage": {
+        "input": 1296,
+        "output": 538
+      },
+      "costUsd": 0.0029895,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "AI Insight Knowledge Management System",
+        "buyer": {
+          "name": "VisitScotland",
+          "country": "GB"
+        },
+        "reference": "066896-2026",
+        "value": {
+          "amount": 160000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-14",
+        "location": "UKM",
+        "cpv_codes": [
+          "72300000",
+          "72316000",
+          "72322000"
+        ],
+        "eligibility": [
+          "Independent financial credit checks undertaken; VS reserves discretion to exclude unacceptable risk.",
+          "Employer’s Liability Insurance: £5,000,000.",
+          "Public Liability Insurance: £1,000,000 for any one incident and unlimited in total.",
+          "Professional Liability Insurance: £1,000,000 for any one incident and unlimited in total.",
+          "Cyber and Data Insurance: £2,000,000 for any one incident and unlimited in total.",
+          "Provide 3 recent case studies of successfully delivered completed projects of similar nature and value within the last 3 years (ideally within a tourism context)."
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "VisitScotland seeks a qualified platform provider specialising in market intelligence and knowledge management solutions to provide an internal AI-assisted Insight repository.",
+        "fit": {
+          "score": 85,
+          "confidence": "high",
+          "verdict": "bid",
+          "rationale": "Directly matches the bidder's data platform and software capabilities, and the £160k budget fits neatly into typical contract sizes (£50k-£1.5m). Insurances and credentials align with profile standards.",
+          "risks": [
+            "Requires 3 completed case studies of similar nature/value within the last 3 years, with a stated preference for a tourism context.",
+            "Buyer may carry out discretionary financial credit checks."
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "067528-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 67547,
+      "latencyMs": 69360,
+      "usage": {
+        "input": 1141,
+        "output": 347
+      },
+      "costUsd": 0.002157,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Film Scanner and Digitisation System",
+        "buyer": {
+          "name": "National Library of Scotland",
+          "country": "GB"
+        },
+        "reference": "067528-2026",
+        "value": {
+          "amount": 150000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-17",
+        "location": "UKM82",
+        "cpv_codes": [
+          "48329000",
+          "92100000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Supply, deliver, install, support, and maintain a film scanner and digitisation system for various film gauges at Kelvin Hall in Glasgow.",
+        "fit": {
+          "score": 10,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "Requires the physical supply and installation of specialized film scanning hardware and equipment, which directly conflicts with profile exclusion on hardware supply.",
+          "risks": [
+            "Hardware supply requirement conflicts with company scope",
+            "Specialist film handling hardware outside IT capabilities",
+            "Requires in-person demonstration visit in UK/Ireland"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "073604-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 65428,
+      "latencyMs": 67615,
+      "usage": {
+        "input": 759,
+        "output": 377
+      },
+      "costUsd": 0.001983,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Fertility EPR System",
+        "buyer": {
+          "name": "Barts Health NHS Trust",
+          "country": "GB"
+        },
+        "reference": "073604-2026",
+        "value": {
+          "amount": 350000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-05",
+        "location": "UKI42",
+        "cpv_codes": [
+          "72268000"
+        ],
+        "eligibility": [],
+        "requirements_source": "none_stated",
+        "summary": "Barts Health NHS Trust requires the provision of a Fertility Electronic Patient Record (EPR) software system for an estimated 2-year term.",
+        "fit": {
+          "score": 20,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "Value (£350k) fits financial profile, but it calls for a specialist clinical Fertility EPR product rather than general IT services. Critically, the deadline is tomorrow (24 hours away).",
+          "risks": [
+            "Submission deadline is less than 24 hours away (2026-08-05 12:00pm)",
+            "Requires specialised clinical fertility EPR software rather than bespoke IT services",
+            "No eligibility criteria or tender specifications detailed on page"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "079024-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 68759,
+      "latencyMs": 70901,
+      "usage": {
+        "input": 696,
+        "output": 376
+      },
+      "costUsd": 0.001932,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "IDOX License renewal",
+        "buyer": {
+          "name": "Gloucestershire County Council",
+          "country": "GB"
+        },
+        "reference": "079024-2026",
+        "value": {
+          "amount": 70000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-20",
+        "location": "UK",
+        "cpv_codes": [
+          "72260000"
+        ],
+        "eligibility": [],
+        "requirements_source": "none_stated",
+        "summary": "Gloucestershire County Council is procuring a 3-year IDOX software as a service (SaaS) license renewal.",
+        "fit": {
+          "score": 15,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "Notice is specifically for an IDOX software license renewal, which is a proprietary third-party software resale rather than bespoke IT services, software development, or cloud migration. Additionally, deadline is less than 24 hours away.",
+          "risks": [
+            "Immediate deadline: submission due within hours (20 August 2026, 1:00am)",
+            "Proprietary software license renewal (IDOX) rather than IT services or development",
+            "Restricted procedure with no eligibility requirements detailed on page"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "085492-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 76206,
+      "latencyMs": 78299,
+      "usage": {
+        "input": 1233,
+        "output": 406
+      },
+      "costUsd": 0.00244725,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "CAWT PEACEPLUS - Replacement of Virtual Recovery College Learning Management System for Mental Health Education",
+        "buyer": {
+          "name": "Regional Business Services Organisation, Procurement and Logistics Service",
+          "country": "GB"
+        },
+        "reference": "085492-2026",
+        "value": {
+          "amount": 243478,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-10-09",
+        "location": "UKN",
+        "cpv_codes": [
+          "72268000",
+          "80000000",
+          "85000000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "CAWT seeks an off-the-shelf Learning Management System (LMS) for mental health community learning, carers, and HSC staff, alongside the development of bespoke learning content.",
+        "fit": {
+          "score": 65,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "Software implementation fits typical contract size (£243k vs £50k-£1.5m), but the requirement includes bespoke mental health learning content creation which may require partnering.",
+          "risks": [
+            "Bespoke learning content development requires educational/mental health domain expertise outside core IT services",
+            "Full eligibility and award criteria are not stated on page and must be checked in tender documents on eTendersNI"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "091992-2026",
+      "label": "bid",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 75310,
+      "latencyMs": 77321,
+      "usage": {
+        "input": 945,
+        "output": 366
+      },
+      "costUsd": 0.00208125,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "ICT Data Platform Consultancy Services",
+        "buyer": {
+          "name": "Ayrshire College",
+          "country": "GB"
+        },
+        "reference": "091992-2026",
+        "value": {
+          "amount": 200000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-11-11",
+        "location": "UKM93",
+        "cpv_codes": [
+          "72220000"
+        ],
+        "eligibility": [],
+        "requirements_source": "none_stated",
+        "summary": "Ayrshire College seeks a technical specialist partner to support the development of a modern, secure, and scalable enterprise data platform capability across five stages.",
+        "fit": {
+          "score": 75,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "Direct match for data platform capabilities and consultancy. Value of £200k fits well within typical contract size (£50k-£1.5m). Capped at 75 due to eligibility criteria not being listed on page.",
+          "risks": [
+            "Eligibility and mandatory pass/fail requirements must be checked on Public Contracts Scotland",
+            "Stages 4 and 5 are contingent on stage 1-3 review and performance"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "101965-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 68822,
+      "latencyMs": 70950,
+      "usage": {
+        "input": 1757,
+        "output": 416
+      },
+      "costUsd": 0.00287775,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Supply, Installation and Support of On-Bus Destination Display Equipment and Audio Visual Announcements (AVA)",
+        "buyer": {
+          "name": "South Yorkshire Mayoral Combined Authority",
+          "country": "GB"
+        },
+        "reference": "101965-2026",
+        "value": {
+          "amount": 20000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-12-04",
+        "location": "UKE3",
+        "cpv_codes": [
+          "48813000",
+          "48813200"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Design, supply, installation, commissioning, integration, maintenance and support of on-bus destination display equipment and AVA systems across 723 franchised buses.",
+        "fit": {
+          "score": 10,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "Requires specialized physical hardware supply and installation on bus fleets, which directly conflicts with bidder profile (no hardware supply). Contract value (£20m) also vastly exceeds bidder scale (£4m turnover).",
+          "risks": [
+            "Explicitly involves physical hardware supply and on-vehicle installation, outside company scope",
+            "Estimated contract value of £20m far exceeds company turnover (£4m) and typical max deal size (£1.5m)",
+            "Financial and technical criteria detailed in ITT Part 4 must be verified"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "104444-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 51842,
+      "latencyMs": 53912,
+      "usage": {
+        "input": 821,
+        "output": 381
+      },
+      "costUsd": 0.0020445,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "EMMS Cyber Security SME Support Programme",
+        "buyer": {
+          "name": "Lincolnshire County Council",
+          "country": "GB"
+        },
+        "reference": "104444-2026",
+        "value": {
+          "amount": 65000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-11-18",
+        "location": "UKF",
+        "cpv_codes": [
+          "72800000"
+        ],
+        "eligibility": [],
+        "requirements_source": "none_stated",
+        "summary": "Industrial Cyber Security pilot programme aimed at improving cyber resilience readiness within SME manufacturing businesses across several county councils.",
+        "fit": {
+          "score": 68,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "Value of £65k fits the £50k-£1.5m bracket. Fits cyber security and IT service delivery capabilities, though focused on industrial cyber resilience for SMEs. Hard cap applied due to missing eligibility criteria.",
+          "risks": [
+            "Pass/fail eligibility criteria not stated on page and must be checked in tender portal",
+            "Short timeline from award (30 Nov 2026) to completion (31 Mar 2027)",
+            "Focus is specifically on SME manufacturing cyber resilience rather than standard cloud/software development"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "105838-2026",
+      "label": "bid",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 78466,
+      "latencyMs": 80575,
+      "usage": {
+        "input": 883,
+        "output": 391
+      },
+      "costUsd": 0.0021285,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Retail Data Management, Analytics and Automation",
+        "buyer": {
+          "name": "London Luton Airport Operations Limited",
+          "country": "GB"
+        },
+        "reference": "105838-2026",
+        "value": {
+          "amount": null,
+          "currency": null,
+          "basis": "unknown"
+        },
+        "deadline": "2027-01-08",
+        "location": "UKH21",
+        "cpv_codes": [
+          "72000000",
+          "48000000"
+        ],
+        "eligibility": [],
+        "requirements_source": "none_stated",
+        "summary": "Provision of an automated, scalable sales and analytics data platform for Duty Free and terminal retail, integrating with multiple POS systems to deliver reporting and insights over an estimated 2-year term.",
+        "fit": {
+          "score": 75,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "Strong alignment with core capabilities in data platforms, analytics, and software development. Contract value and specific criteria are unstated, which caps the score at 75.",
+          "risks": [
+            "Total contract value is unstated; must confirm it aligns with the £50k-£1.5m range",
+            "Pass/fail qualification criteria are not listed on the notice and must be checked in the Jaggaer portal",
+            "Requires specific integration capabilities with various proprietary retail POS systems"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": null,
+          "currency": null,
+          "cpv": true
+        },
+        "fieldsCorrect": 4,
+        "fieldsScored": 4,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "108745-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 65690,
+      "latencyMs": 68706,
+      "usage": {
+        "input": 1366,
+        "output": 405
+      },
+      "costUsd": 0.00254325,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "CeTPD Laboratory Information Management System",
+        "buyer": {
+          "name": "University of Dundee",
+          "country": "GB"
+        },
+        "reference": "ocds-h6vhtk-07bd50",
+        "value": {
+          "amount": 250000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-12-11",
+        "location": "UKM71",
+        "cpv_codes": [
+          "72322000"
+        ],
+        "eligibility": [],
+        "requirements_source": "none_stated",
+        "summary": "Procurement of a secure, cloud-based Laboratory Information Management System (LIMS) for CeTPD supporting electronic lab notebooks, reagent/compound inventory management, and data visualisation.",
+        "fit": {
+          "score": 65,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "Contract value (£250k over 4 years) fits typical size and aligns with cloud software/data services. However, this demands a specialised LIMS/electronic lab notebook product or COTS solution rather than bespoke software/cloud services.",
+          "risks": [
+            "Requires specialised LIMS/ELN domain product capability rather than general IT/cloud development",
+            "Pass/fail eligibility requirements are not stated on the page and must be checked in procurement docs",
+            "4-year contract at £250k indicates likely SaaS licence/support model rather than large dev spend"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "111530-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 42210,
+      "latencyMs": 44271,
+      "usage": {
+        "input": 1100,
+        "output": 361
+      },
+      "costUsd": 0.00217875,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Managed Maintenance Service for Data Centres",
+        "buyer": {
+          "name": "University of St Andrews",
+          "country": "GB"
+        },
+        "reference": "111530-2026",
+        "value": {
+          "amount": null,
+          "currency": null,
+          "basis": "unknown"
+        },
+        "deadline": "2027-01-11",
+        "location": "UKM72",
+        "cpv_codes": [
+          "50312300"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "The University of St Andrews seeks an ongoing managed maintenance service for two Data Centres covering physical systems integration including power, cooling, fire, security, and BMS.",
+        "fit": {
+          "score": 15,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "Notice focuses on facilities/hardware maintenance (power, cooling, fire, BMS) for physical data centre sites rather than IT cloud migration, data platforms, or software development.",
+          "risks": [
+            "Scope is facilities/physical data centre maintenance (cooling, power, BMS), outside core capabilities",
+            "Requires physical on-site presence in Scotland",
+            "Contract value not disclosed",
+            "Suitability criteria only available in full tender documents"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": null,
+          "currency": null,
+          "cpv": true
+        },
+        "fieldsCorrect": 4,
+        "fieldsScored": 4,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "062884-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 775,
+      "latencyMs": 1646,
+      "usage": {
+        "input": 1498,
+        "output": 384
+      },
+      "costUsd": 0.0014094,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "NHS24 Workforce Management Solution",
+        "buyer": {
+          "name": "NHS 24",
+          "country": "GB"
+        },
+        "reference": "062884-2026",
+        "value": {
+          "amount": 3000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-05",
+        "location": "UKM",
+        "cpv_codes": [
+          "48000000",
+          "48100000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "NHS 24 is seeking a single-supplier Framework Agreement for a cloud-based Workforce Management SaaS solution and associated implementation, integration, data migration, and support services.",
+        "fit": {
+          "score": 60,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "Cloud migration and software development align well with bidder strengths, but the £3m estimated framework value exceeds the bidder's typical contract size (£50k-£1.5m) and requirements are deferred to the SPD documents.",
+          "risks": [
+            "Framework value (£3m) is above typical contract size (£1.5m)",
+            "Specific economic and financial requirements deferred to SPD documents",
+            "Requires specialised WFM software product capability"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "058324-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 720,
+      "latencyMs": 1724,
+      "usage": {
+        "input": 978,
+        "output": 405
+      },
+      "costUsd": 0.0013059,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "EVCP END TO END OPERATOR",
+        "buyer": {
+          "name": "The Wheatley Housing Group Limited",
+          "country": "GB"
+        },
+        "reference": "058324-2026",
+        "value": {
+          "amount": 2500000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-07-23",
+        "location": "UKM",
+        "cpv_codes": [
+          "72267100",
+          "65320000"
+        ],
+        "eligibility": [
+          "suitability: Public Charge Point Regulations 2023"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "The Wheatley Group seeks a Concessionaire to operate, maintain, and expand its electric vehicle charging infrastructure portfolio under a 7-year concession arrangement.",
+        "fit": {
+          "score": 30,
+          "confidence": "high",
+          "verdict": "skip",
+          "rationale": "The tender is for operating and expanding electric vehicle charging infrastructure (EVCP), which falls outside the bidder's IT services scope (cloud, data, software, managed services). Furthermore, the value exceeds typical contract size.",
+          "risks": [
+            "Core scope is EV charging infrastructure operations, not IT services",
+            "Contract value above typical upper limit of £1.5m",
+            "Requires compliance with Public Charge Point Regulations 2023"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "066896-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 792,
+      "latencyMs": 2000,
+      "usage": {
+        "input": 1296,
+        "output": 510
+      },
+      "costUsd": 0.0016638,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "AI Insight Knowledge Management System",
+        "buyer": {
+          "name": "VisitScotland",
+          "country": "GB"
+        },
+        "reference": "066896-2026",
+        "value": {
+          "amount": 160000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-14",
+        "location": "UKM",
+        "cpv_codes": [
+          "72300000",
+          "72316000",
+          "72322000"
+        ],
+        "eligibility": [
+          "Employer's Liability Insurance = 5,000,000 GBP",
+          "Public Liability Insurance = 1,000,000 GBP",
+          "Professional Liability insurance = 1,000,000 GBP",
+          "Cyber and Data Insurance = 2,000,000 GBP",
+          "Provide 3 recent case studies of similar completed projects within last 3 years"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "VisitScotland seeks a platform provider specialising in market intelligence and knowledge management solutions to provide an internal AI-assisted Insight repository.",
+        "fit": {
+          "score": 85,
+          "confidence": "high",
+          "verdict": "bid",
+          "rationale": "The contract is for an AI-assisted data platform and knowledge management solution valued at £160,000, which falls squarely within the bidder's sweet spot (£50k-£1.5m) and core competencies (data platforms, software development, cloud/AI). Insurance and experience criteria are clearly listed.",
+          "risks": [
+            "Must provide 3 recent case studies of similar completed projects, ideally within a tourism context",
+            "Must verify required insurance levels including £2m Cyber and Data Insurance",
+            "Financial credit checks by VisitScotland"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "067528-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 936,
+      "latencyMs": 2009,
+      "usage": {
+        "input": 1141,
+        "output": 397
+      },
+      "costUsd": 0.0013348,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Film Scanner and Digitisation System",
+        "buyer": {
+          "name": "National Library of Scotland",
+          "country": "GB"
+        },
+        "reference": "067528-2026",
+        "value": {
+          "amount": 150000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-17",
+        "location": "UKM82",
+        "cpv_codes": [
+          "48329000",
+          "92100000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "The National Library of Scotland is seeking a supplier to supply, deliver, install, support and maintain a film scanner and supporting software and hardware for digitising 16mm, standard 8mm, super 8mm, and 9.5mm film gauges at Kelvin Hall in Glasgow.",
+        "fit": {
+          "score": 40,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "The tender is for hardware supply and digitisation systems (film scanner equipment), which falls outside the bidder's core IT services, cloud migration, and software development profile. Furthermore, the bidder explicitly does not do hardware supply.",
+          "risks": [
+            "Involves hardware supply which is outside bidder capabilities",
+            "Specialized film scanner equipment procurement",
+            "Criteria located in SPD document"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "073604-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 574,
+      "latencyMs": 1556,
+      "usage": {
+        "input": 759,
+        "output": 341
+      },
+      "costUsd": 0.0010802000000000001,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Fertility EPR System",
+        "buyer": {
+          "name": "Barts Health NHS Trust",
+          "country": "GB"
+        },
+        "reference": "073604-2026",
+        "value": {
+          "amount": 350000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-05",
+        "location": "UKI42",
+        "cpv_codes": [
+          "72268000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Provision of a Fertility EPR System for Barts Health NHS Trust.",
+        "fit": {
+          "score": 40,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "Although within the contract value range, the project involves a specialized Fertility EPR system which borders clinical services and clinical software that falls outside standard IT software development and cloud services.",
+          "risks": [
+            "Extremely short tender submission deadline of less than 24 hours",
+            "Specialized clinical/fertility software domain may fall outside core IT profile",
+            "Requirements and eligibility criteria must be checked in tender documents"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "079024-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 810,
+      "latencyMs": 1833,
+      "usage": {
+        "input": 696,
+        "output": 364
+      },
+      "costUsd": 0.0011187999999999999,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "IDOX License renewal",
+        "buyer": {
+          "name": "Gloucestershire County Council",
+          "country": "GB"
+        },
+        "reference": "079024-2026",
+        "value": {
+          "amount": 70000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-08-20",
+        "location": "UK",
+        "cpv_codes": [
+          "72260000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Gloucestershire County Council requires software as a service for an IDOX license renewal over a 3 year estimated contract term.",
+        "fit": {
+          "score": 65,
+          "confidence": "low",
+          "verdict": "consider",
+          "rationale": "The contract value is £70,000 which fits the bidder's typical range (£50k-£1.5m), and the CPV code relates to software services. However, confidence is low due to the extremely tight deadline (less than 24 hours) and requirements being in the documents.",
+          "risks": [
+            "Extremely tight submission deadline of 20 August 2026",
+            "Eligibility criteria not detailed on the page"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "082222-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 1330,
+      "latencyMs": 1827,
+      "usage": {
+        "input": 1458,
+        "output": 457
+      },
+      "costUsd": 0.0015799000000000002,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Customer Engagement Platform (CEP) Framework",
+        "buyer": {
+          "name": "Scottish Enterprise",
+          "country": "GB"
+        },
+        "reference": "082222-2026",
+        "value": {
+          "amount": 29167000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-10-08",
+        "location": "UKM",
+        "cpv_codes": [
+          "72222300",
+          "72227000",
+          "72263000",
+          "72267100"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Scottish Enterprise is establishing a 4-year single-supplier framework for a Customer Engagement Platform including software licences, integration, implementation, data migration, and managed services, valued at £29.17m.",
+        "fit": {
+          "score": 40,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "While the services (cloud migration, data platforms, software development) fit our capabilities, the framework value of £29.17m is far too large for our typical contract size (£50k-£1.5m) and company capacity (40 staff), representing excessive scale and risk.",
+          "risks": [
+            "Contract value £29.17m far exceeds typical £1.5m upper bound",
+            "Single-supplier framework scale likely demands enterprise-wide capacity beyond 40 staff",
+            "Selection criteria located in SPD module documents rather than page",
+            "Consortium and joint and several liability requirements"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "083956-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 1018,
+      "latencyMs": 1479,
+      "usage": {
+        "input": 841,
+        "output": 348
+      },
+      "costUsd": 0.0011223,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Digital Consent and Sharing Decision Making Solution",
+        "buyer": {
+          "name": "South Tees Hospitals NHS Foundation Trust",
+          "country": "GB"
+        },
+        "reference": "083956-2026",
+        "value": {
+          "amount": 135018,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-09-29",
+        "location": "UKC1",
+        "cpv_codes": [
+          "72222300",
+          "48814400"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "South Tees Hospitals NHS Foundation Trust is seeking a Digital Consent and Sharing Decision Making Solution via an open procedure.",
+        "fit": {
+          "score": 60,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "The contract value (£135k) and IT services scope fit the bidder profile, but clinical information system CPV and NHS context border on clinical services which bidder avoids. Eligibility requirements are in documents.",
+          "risks": [
+            "Clinical information system requirements may cross into clinical services",
+            "Eligibility criteria not listed on the page"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "091992-2026",
+      "label": "bid",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 766,
+      "latencyMs": 1630,
+      "usage": {
+        "input": 945,
+        "output": 345
+      },
+      "costUsd": 0.001146,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "ICT Data Platform Consultancy Services",
+        "buyer": {
+          "name": "Ayrshire College",
+          "country": "GB"
+        },
+        "reference": "091992-2026",
+        "value": {
+          "amount": 200000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-11-11",
+        "location": "UKM93",
+        "cpv_codes": [
+          "72220000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Ayrshire College seeks a technical specialist partner to support the development of a modern, secure and scalable enterprise data platform capability through a staged contract.",
+        "fit": {
+          "score": 75,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "The contract value (£200k) and data platform scope fit the bidder's profile well. However, requirements are in the documents, capping confidence and score.",
+          "risks": [
+            "Requirements source is in_documents; eligibility criteria must be checked",
+            "Scotland location (UKM93) - check remote vs onsite delivery expectations"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "085492-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 585,
+      "latencyMs": 1658,
+      "usage": {
+        "input": 1233,
+        "output": 416
+      },
+      "costUsd": 0.0014099000000000002,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "CAWT PEACEPLUS - Replacement of Virtual Recovery College Learning Management System for Mental Health Education",
+        "buyer": {
+          "name": "Regional Business Services Organisation, Procurement and Logistics Service",
+          "country": "GB"
+        },
+        "reference": "085492-2026",
+        "value": {
+          "amount": 243478,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-10-09",
+        "location": "UKN",
+        "cpv_codes": [
+          "72268000",
+          "80000000",
+          "85000000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "The buyer requires an off-the-shelf Learning Management System (LMS) for community learning focused on mental health conditions, including the development of bespoke learning content.",
+        "fit": {
+          "score": 65,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "The contract value (£243,478) is well within the bidder's typical range (£50k-£1.5m) and involves software development and platform work. However, requirements are in the documents, and it touches on health/clinical education sectors which need careful scoping against the bidder's profile.",
+          "risks": [
+            "Requirements and eligibility criteria are in the external tender documents",
+            "Specialised focus on mental health education and health sector context"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "093954-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 1213,
+      "latencyMs": 1365,
+      "usage": {
+        "input": 863,
+        "output": 341
+      },
+      "costUsd": 0.0011114,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Asset Tracking System",
+        "buyer": {
+          "name": "NHS Borders",
+          "country": "GB"
+        },
+        "reference": "093954-2026",
+        "value": {
+          "amount": 116000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-11-16",
+        "location": "UKM91",
+        "cpv_codes": [
+          "48422000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "NHS Borders seeks an asset tracking system to improve control, traceability, and management of clinical and non-clinical equipment, replacing manual records with digital tracking.",
+        "fit": {
+          "score": 65,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "The £116k software requirement fits our software development and data platform capabilities and contract size range (£50k-£1.5m), though it involves clinical equipment tracking.",
+          "risks": [
+            "Eligibility criteria not detailed on page, must check tender documents",
+            "Involves clinical equipment management which borders on clinical services"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "101965-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 1254,
+      "latencyMs": 1928,
+      "usage": {
+        "input": 1757,
+        "output": 427
+      },
+      "costUsd": 0.0015945999999999998,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Supply, Installation and Support of On-Bus Destination Display Equipment and Audio Visual Announcements (AVA)",
+        "buyer": {
+          "name": "South Yorkshire Mayoral Combined Authority",
+          "country": "GB"
+        },
+        "reference": "101965-2026",
+        "value": {
+          "amount": 20000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-12-04",
+        "location": "UKE3",
+        "cpv_codes": [
+          "48813000",
+          "48813200"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "South Yorkshire Mayoral Combined Authority is procuring the design, supply, installation, commissioning, integration, maintenance and support of on-bus destination display equipment and an audio visual announcement system for 723 vehicles.",
+        "fit": {
+          "score": 20,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "The contract value of £20m greatly exceeds the bidder's typical contract size of £50k-£1.5m, and turnover is £4m compared to potential financial requirements. Furthermore, the contract involves physical hardware supply and installation on buses, which falls outside the IT services profile.",
+          "risks": [
+            "Contract value of £20m far exceeds bidder capacity (£4m turnover)",
+            "Involves physical hardware supply and installation on vehicles",
+            "Detailed financial and technical requirements are in the ITT documents"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "104444-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 669,
+      "latencyMs": 1362,
+      "usage": {
+        "input": 821,
+        "output": 333
+      },
+      "costUsd": 0.0010788,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "EMMS Cyber Security SME Support Programme",
+        "buyer": {
+          "name": "Lincolnshire County Council",
+          "country": "GB"
+        },
+        "reference": "104444-2026",
+        "value": {
+          "amount": 65000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-11-18",
+        "location": "UKF",
+        "cpv_codes": [
+          "72800000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Industrial Cyber Security pilot programme aimed at improving cyber resilience readiness within SME manufacturing businesses across the East Midlands region.",
+        "fit": {
+          "score": 70,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "The contract value (£65k) and scope (cyber security/IT support) fit the bidder's profile well, though specific eligibility criteria are in the tender documents and requirements source is not listed on the page.",
+          "risks": [
+            "Eligibility criteria must be checked in tender documents",
+            "Short turnaround time for tender submission"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "105838-2026",
+      "label": "bid",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 629,
+      "latencyMs": 1514,
+      "usage": {
+        "input": 883,
+        "output": 353
+      },
+      "costUsd": 0.0011474,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Retail Data Management, Analytics and Automation",
+        "buyer": {
+          "name": "London Luton Airport Operations Limited",
+          "country": "GB"
+        },
+        "reference": "105838-2026",
+        "value": {
+          "amount": null,
+          "currency": null,
+          "basis": "unknown"
+        },
+        "deadline": "2027-01-08",
+        "location": "UKH21",
+        "cpv_codes": [
+          "72000000",
+          "48000000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "London Luton Airport requires an automated, scalable sales and analytics solution for Duty Free and terminal retail, integrating with multiple POS systems to provide reporting and insights.",
+        "fit": {
+          "score": 75,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "The procurement is for data platforms and software development (analytics solution), aligning with the bidder's core strengths. Contract value is not stated and requirements are in the documents, capping confidence and score.",
+          "risks": [
+            "Contract value not stated",
+            "Eligibility criteria located in tender documents",
+            "Exact scope of POS integration needs review"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": null,
+          "currency": null,
+          "cpv": true
+        },
+        "fieldsCorrect": 4,
+        "fieldsScored": 4,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "106518-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 593,
+      "latencyMs": 1675,
+      "usage": {
+        "input": 903,
+        "output": 401
+      },
+      "costUsd": 0.0012734,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "CE-215-25 - Supply, Implementation and Ongoing Support of a Leisure Management System",
+        "buyer": {
+          "name": "South Ayrshire Council",
+          "country": "GB"
+        },
+        "reference": "106518-2026",
+        "value": {
+          "amount": null,
+          "currency": null,
+          "basis": "unknown"
+        },
+        "deadline": "2026-12-18",
+        "location": "UKM94",
+        "cpv_codes": [
+          "72222300",
+          "48000000"
+        ],
+        "eligibility": [
+          "ISO 27001 Accreditation",
+          "Cyber Essential Accreditation",
+          "Payment Card Industry Data Security Standard (PCI DSS) Accreditation"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "South Ayrshire Council requires the supply, delivery and ongoing support of an integrated leisure management software system over an estimated 5-year contract term.",
+        "fit": {
+          "score": 65,
+          "confidence": "medium",
+          "verdict": "consider",
+          "rationale": "The tender is for software implementation and support, aligning with IT services and software development capabilities. However, the contract value is not stated and PCI DSS accreditation is required which is not explicitly held in the profile.",
+          "risks": [
+            "Contract value is missing",
+            "PCI DSS accreditation required",
+            "Specialized leisure management domain expertise required"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": null,
+          "currency": null,
+          "cpv": true
+        },
+        "fieldsCorrect": 4,
+        "fieldsScored": 4,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "106733-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 607,
+      "latencyMs": 1830,
+      "usage": {
+        "input": 1842,
+        "output": 499
+      },
+      "costUsd": 0.0018001,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Mobile Voice and Data Services",
+        "buyer": {
+          "name": "Scottish Government",
+          "country": "GB"
+        },
+        "reference": "106733-2026",
+        "value": {
+          "amount": 50000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-12-17",
+        "location": "UKM",
+        "cpv_codes": [
+          "64212000",
+          "31712112",
+          "32250000",
+          "32429000",
+          "64227000",
+          "32510000",
+          "32520000",
+          "64216110"
+        ],
+        "eligibility": [
+          "Economic and financial assessment via Dun & Bradstreet Failure Score (51 or more to pass directly)",
+          "Complete online Supplier Assessment using Supply25 platform for cyber security requirements"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "Framework agreement for the provision of Mobile Voice and Data Services including mobile-telephone services, SIM cards, mobile telephones, and related telecommunications equipment for public sector bodies in Scotland.",
+        "fit": {
+          "score": 10,
+          "confidence": "high",
+          "verdict": "skip",
+          "rationale": "The procurement is for mobile voice and data services, hardware supply (SIM cards, mobile phones, network equipment), and telecommunications. This falls strictly outside the bidder's IT services profile (cloud, data, software, managed services) and specifically involves hardware supply, which the bidder does not do.",
+          "risks": [
+            "Out of scope (telecommunications and mobile hardware supply)",
+            "Large contract size (£50m framework) exceeding typical capacity"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "111530-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 710,
+      "latencyMs": 1589,
+      "usage": {
+        "input": 1100,
+        "output": 354
+      },
+      "costUsd": 0.001215,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Managed Maintenance Service for Data Centres",
+        "buyer": {
+          "name": "University of St Andrews",
+          "country": "GB"
+        },
+        "reference": "111530-2026",
+        "value": {
+          "amount": null,
+          "currency": null,
+          "basis": "unknown"
+        },
+        "deadline": "2027-01-11",
+        "location": "UKM72",
+        "cpv_codes": [
+          "50312300"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "The University of St Andrews is seeking a managed maintenance service for its two Data Centres to ensure power, cooling, fire, security, and BMS systems operate as a holistic system.",
+        "fit": {
+          "score": 30,
+          "confidence": "low",
+          "verdict": "skip",
+          "rationale": "The tender focuses heavily on physical data centre infrastructure maintenance (power, cooling, fire, security, BMS) rather than IT services, cloud migration, or software development.",
+          "risks": [
+            "Physical data centre maintenance (power, cooling, fire, security, BMS) is outside core IT services profile",
+            "Contract value is not stated",
+            "Eligibility criteria are in the tender documents"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": null,
+          "currency": null,
+          "cpv": true
+        },
+        "fieldsCorrect": 4,
+        "fieldsScored": 4,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "116251-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 515,
+      "latencyMs": 1381,
+      "usage": {
+        "input": 1000,
+        "output": 371
+      },
+      "costUsd": 0.0012275,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Hospitality and Events Management System",
+        "buyer": {
+          "name": "Historic Environment Scotland",
+          "country": "GB"
+        },
+        "reference": "116251-2026",
+        "value": {
+          "amount": 100000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-19",
+        "location": "UKM75",
+        "cpv_codes": [
+          "72000000"
+        ],
+        "eligibility": [
+          "Pass financial standing assessment via Scotbis or provide full audited accounts for the last full financial year"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "Historic Environment Scotland is seeking a cloud-based SaaS platform solution to manage the customer journey for commercial venue hire, private events, community bookings and weddings, including ongoing hosting, support and maintenance.",
+        "fit": {
+          "score": 85,
+          "confidence": "high",
+          "verdict": "bid",
+          "rationale": "The tender is for a cloud-based SaaS platform and ongoing support valued at £100k, which aligns well with our IT services and cloud capabilities and typical contract size.",
+          "risks": [
+            "Financial standing assessment via Scotbis",
+            "Specific SaaS solution requirements for venue and event management"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "103079-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": false,
+      "attempts": 2,
+      "errors": [
+        "$.title: longer than 200 chars (247)"
+      ],
+      "ttftMs": 907,
+      "latencyMs": 4225,
+      "usage": {
+        "input": 3381,
+        "output": 966
+      },
+      "costUsd": 0.0034293,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Provision of a Multi-Authority Employability, Case Management and Employer Relationship Management Solution",
+        "buyer": {
+          "name": "Capital City Partnership",
+          "country": "GB"
+        },
+        "reference": "103079-2026",
+        "value": {
+          "amount": 1250000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-11",
+        "location": "UKM7; UKM73; UKM78; UKM75; UKM91; UKM72",
+        "cpv_codes": [
+          "72268000",
+          "48445000",
+          "72267100",
+          "72416000",
+          "72260000",
+          "72250000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Capital City Partnership seeks a SaaS CRM and Management Information System for employability and skills across the Edinburgh and South East Scotland region.",
+        "fit": {
+          "score": 65,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "Contract value of £1.25m fits the £50k-£1.5m range, and the SaaS/software development scope aligns with core IT strengths. Criteria are in documents, capping confidence.",
+          "risks": [
+            "Economic and technical criteria are in the SPD documents and must be checked.",
+            "The solution must already be operational in live customer environments; bespoke development is excluded.",
+            "Requires supporting approximately 1,000 active users across multiple organisations."
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 5,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "108678-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 744,
+      "latencyMs": 1951,
+      "usage": {
+        "input": 1110,
+        "output": 447
+      },
+      "costUsd": 0.0014505,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Promote Shetland Service 2027–2032",
+        "buyer": {
+          "name": "Shetland Islands Council",
+          "country": "GB"
+        },
+        "reference": "108678-2026",
+        "value": {
+          "amount": 1830000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-18",
+        "location": "UKM66",
+        "cpv_codes": [
+          "79342000"
+        ],
+        "eligibility": [
+          "Full financial statements for the last 3 financial years available or bank reference",
+          "Bank reference supporting annual contract value of at least 219,600 GBP; OR credit rating check; OR minimum general turnover of 146,400 GBP",
+          "Provide 2 relevant examples that demonstrate experience of carrying out the same or similar services over last 3 years"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "The role of Promote Shetland is to provide an effective promotional gateway for Shetland, support collaboration among stakeholders, and protect and develop a strong place brand for Shetland.",
+        "fit": {
+          "score": 20,
+          "confidence": "high",
+          "verdict": "skip",
+          "rationale": "The notice is for marketing and place branding services (CPV 79342000), which falls completely outside the bidder's IT services profile (cloud migration, data platforms, software development).",
+          "risks": [
+            "Core business scope mismatch: marketing services instead of IT services",
+            "Requires relevant marketing experience examples"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "108745-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 937,
+      "latencyMs": 1804,
+      "usage": {
+        "input": 1366,
+        "output": 379
+      },
+      "costUsd": 0.0013572999999999999,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "CeTPD Laboratory Information Management System",
+        "buyer": {
+          "name": "University of Dundee",
+          "country": "GB"
+        },
+        "reference": "108745-2026",
+        "value": {
+          "amount": 250000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2026-12-11",
+        "location": "UKM71",
+        "cpv_codes": [
+          "72322000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "The University of Dundee seeks a secure, cloud-based Laboratory Information Management System (LIMS) including electronic lab notebooks, reagent inventory management, and compound registration for the Centre for Targeted Protein Degradation.",
+        "fit": {
+          "score": 65,
+          "confidence": "medium",
+          "verdict": "bid",
+          "rationale": "The £250k cloud-based software solution matches the bidder's sweet spot (£50k-£1.5m) and core data platform/software development strengths. However, specific LIMS domain experience and eligibility criteria are not fully detailed on the page.",
+          "risks": [
+            "Specific LIMS domain expertise required",
+            "Exact eligibility and certification criteria hidden in tender documents",
+            "Integration complexity with existing third-party applications"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "109031-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 691,
+      "latencyMs": 1537,
+      "usage": {
+        "input": 879,
+        "output": 343
+      },
+      "costUsd": 0.0011212000000000001,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "TIMETABLING SYSTEM",
+        "buyer": {
+          "name": "University of Aberdeen",
+          "country": "GB"
+        },
+        "reference": "109031-2026",
+        "value": {
+          "amount": null,
+          "currency": null,
+          "basis": "unknown"
+        },
+        "deadline": "2026-12-18",
+        "location": "UKM50",
+        "cpv_codes": [
+          "48000000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Provision, implementation and ongoing support of a software platform for the University of Aberdeen to manage teaching timetabling, examination scheduling, space management and room booking.",
+        "fit": {
+          "score": 60,
+          "confidence": "low",
+          "verdict": "consider",
+          "rationale": "The procurement of a software platform aligns well with software development and implementation strengths. However, no contract value or explicit eligibility requirements are stated on the page, capping confidence and score.",
+          "risks": [
+            "Contract value not disclosed on the notice",
+            "Eligibility criteria located in external tender documents",
+            "Tight submission deadline of 18 December 2026"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": null,
+          "currency": null,
+          "cpv": true
+        },
+        "fieldsCorrect": 4,
+        "fieldsScored": 4,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "110343-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 771,
+      "latencyMs": 1862,
+      "usage": {
+        "input": 1624,
+        "output": 436
+      },
+      "costUsd": 0.0015772,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Aberdeen Destination Marketing, Development and Convention Bureau Service",
+        "buyer": {
+          "name": "Aberdeen City Council",
+          "country": "GB"
+        },
+        "reference": "110343-2026",
+        "value": {
+          "amount": 6100000,
+          "currency": "GBP",
+          "basis": "maximum"
+        },
+        "deadline": "2027-01-15",
+        "location": "UKM50",
+        "cpv_codes": [
+          "79342000",
+          "79340000",
+          "63513000",
+          "75125000",
+          "79413000",
+          "79411100",
+          "79951000",
+          "79956000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Aberdeen City Council seeks a single contractor to provide an integrated Destination Marketing, Development and Convention Bureau Service for Aberdeen, including marketing, visitor information, and subvention fund administration.",
+        "fit": {
+          "score": 10,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "The procurement is for destination marketing, tourism, and convention bureau services, which falls completely outside the bidder's IT services profile (cloud, data, software, managed services).",
+          "risks": [
+            "Not IT services core scope",
+            "Requires destination marketing and tourism expertise",
+            "Value exceeds typical contract size"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "114851-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 835,
+      "latencyMs": 1989,
+      "usage": {
+        "input": 1549,
+        "output": 434
+      },
+      "costUsd": 0.0015497,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "National Screening Services",
+        "buyer": {
+          "name": "The Common Services Agency (Public Services Delivery Scotland)",
+          "country": "GB"
+        },
+        "reference": "114851-2026",
+        "value": {
+          "amount": 88300000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-05",
+        "location": "UKM",
+        "cpv_codes": [
+          "72000000",
+          "48000000"
+        ],
+        "eligibility": [
+          "Annual turnover needs to be at least 15m GBP.",
+          "Economic operators should be profitable for the last 3 years.",
+          "Must confirm certification under ISO/IEC 27001 and Cyber Essentials Plus."
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "PSD Scotland seeks a prime contractor for digital capabilities to support national screening services and platforms across NHS Scotland.",
+        "fit": {
+          "score": 30,
+          "confidence": "high",
+          "verdict": "skip",
+          "rationale": "While technical capabilities align with cloud/data strengths, the £88m total value and £15m annual turnover requirement far exceed the bidder's £4m turnover and typical contract size.",
+          "risks": [
+            "Turnover requirement of £15m exceeds bidder £4m turnover",
+            "Prime contractor responsibility for massive £88m national healthcare program",
+            "Scale of contract far beyond typical £50k-£1.5m range"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": false,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 5,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "116721-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 861,
+      "latencyMs": 1708,
+      "usage": {
+        "input": 1476,
+        "output": 331
+      },
+      "costUsd": 0.0012703,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "DFS - Emma Caldwell Public Inquiry - Support and Counselling Service",
+        "buyer": {
+          "name": "Scottish Government",
+          "country": "GB"
+        },
+        "reference": "116721-2026",
+        "value": {
+          "amount": 275000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-18",
+        "location": "UKM",
+        "cpv_codes": [
+          "85312300",
+          "85312320"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "The Scottish Ministers require a professional psychological first aid and counselling service on behalf of the Emma Caldwell Inquiry to support witnesses providing evidence.",
+        "fit": {
+          "score": 0,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "The procurement is for clinical/counselling services, which explicitly falls outside the bidder's core IT services profile and prohibited clinical services scope.",
+          "risks": [
+            "Outside core IT services scope",
+            "Prohibited clinical services"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "116914-2026",
+      "label": "consider",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 714,
+      "latencyMs": 1531,
+      "usage": {
+        "input": 917,
+        "output": 332
+      },
+      "costUsd": 0.0011051,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Provision of Hosted Human Resources (HR) Management Software",
+        "buyer": {
+          "name": "ng homes",
+          "country": "GB"
+        },
+        "reference": "116914-2026",
+        "value": {
+          "amount": null,
+          "currency": null,
+          "basis": "unknown"
+        },
+        "deadline": "2027-01-15",
+        "location": "UKM82",
+        "cpv_codes": [
+          "72268000",
+          "48450000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "ng homes is seeking a fully hosted Human Resources Management Software System including implementation, data migration, integration, training, and maintenance.",
+        "fit": {
+          "score": 50,
+          "confidence": "low",
+          "verdict": "consider",
+          "rationale": "The project involves software implementation and data migration which matches IT services capabilities, but the lack of a stated contract value and requirement to check tender documents limits confidence.",
+          "risks": [
+            "Contract value not stated",
+            "Specific software product requirements detailed in separate tender documents"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": null,
+          "currency": null,
+          "cpv": true
+        },
+        "fieldsCorrect": 4,
+        "fieldsScored": 4,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "117010-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 800,
+      "latencyMs": 1670,
+      "usage": {
+        "input": 1373,
+        "output": 380
+      },
+      "costUsd": 0.0013619,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Framework Agreement for Provision of Telemedicine Services (PSR)",
+        "buyer": {
+          "name": "COUNTESS OF CHESTER HOSPITAL NHS FOUNDATION TRUST",
+          "country": "GB"
+        },
+        "reference": "117010-2026",
+        "value": {
+          "amount": 45000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-02-01",
+        "location": "UKC; UKD; UKE; UKF; UKG; UKH; UKI; UKJ; UKK; UKL",
+        "cpv_codes": [
+          "85100000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "A framework agreement for the provision of specialist teledermatology, telemicrobiology, and teleophthalmology services across three separate lots for NHS organisations.",
+        "fit": {
+          "score": 0,
+          "confidence": "low",
+          "verdict": "skip",
+          "rationale": "The tender is for clinical telemedicine services (teledermatology, telemicrobiology, teleophthalmology), which falls under clinical services. The bidder profile explicitly states that the company does not do clinical services.",
+          "risks": [
+            "Clinical services required which are outside bidder scope",
+            "Requirements source is in documents"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "117195-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 1073,
+      "latencyMs": 1974,
+      "usage": {
+        "input": 1055,
+        "output": 356
+      },
+      "costUsd": 0.0012065,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Training for Mobile Device Repair, Digital Forensics",
+        "buyer": {
+          "name": "Scottish Police Authority",
+          "country": "GB"
+        },
+        "reference": "117195-2026",
+        "value": {
+          "amount": 150000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-12",
+        "location": "UKM",
+        "cpv_codes": [
+          "71900000"
+        ],
+        "eligibility": [
+          "UK based tenderers must hold a valid registration with Companies House or verify trading from the address provided"
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "The Scottish Police Authority requires training for digital forensics examiners on mobile phone repair.",
+        "fit": {
+          "score": 30,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "The requirement is specifically for specialized mobile device repair training for digital forensics examiners, which falls outside the bidder's core strengths of cloud migration, data platforms, and software development.",
+          "risks": [
+            "Specialized training for digital forensics is outside core IT services",
+            "Full details and specific criteria are locked in external tender documents"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "117275-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 795,
+      "latencyMs": 1879,
+      "usage": {
+        "input": 991,
+        "output": 395
+      },
+      "costUsd": 0.0012848,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "The Provision of Cladding, Fire Stopping and Curtain Wall Remedial Works at Glasgow Kelvin College, Springburn Campus",
+        "buyer": {
+          "name": "Glasgow Kelvin College",
+          "country": "GB"
+        },
+        "reference": "117275-2026",
+        "value": {
+          "amount": 8000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-02-12",
+        "location": "UKM82",
+        "cpv_codes": [
+          "45262650",
+          "44212381",
+          "45210000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Glasgow Kelvin College seeks a contractor for cladding, fire stopping, and curtain wall remedial works at its Springburn Campus.",
+        "fit": {
+          "score": 0,
+          "confidence": "low",
+          "verdict": "skip",
+          "rationale": "The tender is for construction and cladding remedial works, which falls entirely outside the bidder's IT services profile. Additionally, the contract value of £8m greatly exceeds the bidder's typical contract size.",
+          "risks": [
+            "Construction and cladding works are outside core IT services",
+            "Contract value of £8m exceeds typical upper limit of £1.5m",
+            "Requires physical construction and building remediation capabilities"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "117375-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 729,
+      "latencyMs": 1470,
+      "usage": {
+        "input": 859,
+        "output": 318
+      },
+      "costUsd": 0.0010527,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Primary Care Tender BHH ED",
+        "buyer": {
+          "name": "University Hospitals Birmingham NHS Foundation Trust",
+          "country": "GB"
+        },
+        "reference": "117375-2026",
+        "value": {
+          "amount": 3652900.16,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-12",
+        "location": "UK",
+        "cpv_codes": [
+          "85121100"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Competitive process for Primary Care Services (GP) for Birmingham Heartlands Hospital.",
+        "fit": {
+          "score": 0,
+          "confidence": "low",
+          "verdict": "skip",
+          "rationale": "The bidder profile strictly excludes clinical services. This tender is for Primary Care Services (GP) which falls outside our IT services scope.",
+          "risks": [
+            "Clinical services outside core IT scope",
+            "Requirements in documents only",
+            "Value exceeds typical contract size"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "117384-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 707,
+      "latencyMs": 1696,
+      "usage": {
+        "input": 940,
+        "output": 366
+      },
+      "costUsd": 0.001197,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Provision of Insurance and related Services to - Belfast City Council (via Insurance Services 3 GCA RM6138 - DPS)",
+        "buyer": {
+          "name": "Belfast City Council",
+          "country": "GB"
+        },
+        "reference": "117384-2026",
+        "value": {
+          "amount": 675000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-22",
+        "location": "UKN",
+        "cpv_codes": [
+          "66510000",
+          "66516000",
+          "66514110"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Provision of insurance and related services (excluding insurance broking) to Belfast City Council via Insurance Services 3 GCA RM6138 - DPS, including Combined Liability Insurance and Motor Fleet Insurance.",
+        "fit": {
+          "score": 0,
+          "confidence": "medium",
+          "verdict": "skip",
+          "rationale": "The tender is for insurance services, which falls completely outside the bidder's IT services profile.",
+          "risks": [
+            "Not IT services",
+            "Requires insurance industry qualifications and authorization"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "117434-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 640,
+      "latencyMs": 1499,
+      "usage": {
+        "input": 1121,
+        "output": 399
+      },
+      "costUsd": 0.0013338,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "FTS061 Technical Accounting Advice and Support Framework",
+        "buyer": {
+          "name": "Highlands and Islands Enterprise",
+          "country": "GB"
+        },
+        "reference": "117434-2026",
+        "value": {
+          "amount": 200000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-27",
+        "location": "UKM",
+        "cpv_codes": [
+          "79200000",
+          "79210000",
+          "79211000",
+          "79212500",
+          "66171000",
+          "79211200",
+          "79412000"
+        ],
+        "eligibility": [],
+        "requirements_source": "in_documents",
+        "summary": "Highlands and Islands Enterprise is procuring a supplier to provide specialist technical accounting advice and on-site support in Inverness to prepare and review annual accounts.",
+        "fit": {
+          "score": 0,
+          "confidence": "low",
+          "verdict": "skip",
+          "rationale": "The procurement is strictly for technical accounting advice and financial services, which falls completely outside the IT services, cloud migration, and software development profile of the bidder.",
+          "risks": [
+            "Not IT services",
+            "Requires accounting and financial expertise"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": false,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 5,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "117656-2026",
+      "label": "skip",
+      "ok": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "errors": [],
+      "ttftMs": 937,
+      "latencyMs": 1954,
+      "usage": {
+        "input": 1248,
+        "output": 403
+      },
+      "costUsd": 0.0013819000000000001,
+      "data": {
+        "is_tender": true,
+        "notice_type": "tender",
+        "title": "Heating Installation Services to Domestic Properties, Labour Only and Gas Servicing throughout Fife",
+        "buyer": {
+          "name": "Fife Council",
+          "country": "GB"
+        },
+        "reference": "117656-2026",
+        "value": {
+          "amount": 14000000,
+          "currency": "GBP",
+          "basis": "estimated"
+        },
+        "deadline": "2027-01-22",
+        "location": "UKM72",
+        "cpv_codes": [
+          "45331100",
+          "45333000"
+        ],
+        "eligibility": [
+          "Gas installation works undertaken by appropriately qualified and Gas Safe registered businesses and personnel.",
+          "Electrical installation works undertaken by personnel with relevant business holding NICEIC or SELECT registration, or equivalent."
+        ],
+        "requirements_source": "listed_on_page",
+        "summary": "Fife Council requires a framework for heating installation services to domestic properties including labour only elements and gas servicing.",
+        "fit": {
+          "score": 0,
+          "confidence": "high",
+          "verdict": "skip",
+          "rationale": "The tender is for physical heating installation, gas servicing, and construction-related works, which falls completely outside the bidder's profile as an IT services company.",
+          "risks": [
+            "Not an IT services contract",
+            "Requires Gas Safe and NICEIC/SELECT accreditations",
+            "Out of scope (construction/heating works)"
+          ]
+        }
+      },
+      "score": {
+        "fields": {
+          "title": true,
+          "buyer": true,
+          "deadline": true,
+          "amount": true,
+          "currency": true,
+          "cpv": true
+        },
+        "fieldsCorrect": 6,
+        "fieldsScored": 6,
+        "verdict": true,
+        "success": true
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "082222-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "HTTP 503 from generativelanguage.googleapis.com: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "083956-2026",
+      "label": "consider",
+      "ok": false,
+      "infraError": "HTTP 503 from generativelanguage.googleapis.com: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "093954-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "HTTP 503 from generativelanguage.googleapis.com: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "103079-2026",
+      "label": "consider",
+      "ok": false,
+      "infraError": "HTTP 503 from generativelanguage.googleapis.com: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "106518-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "HTTP 429 from generativelanguage.googleapis.com: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head",
+      "retryAfterS": 78230,
+      "dailyQuota": true,
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": null,
+          "currency": null,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 4,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "106733-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "108678-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "109031-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": null,
+          "currency": null,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 4,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "110343-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "114851-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "116251-2026",
+      "label": "consider",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "116721-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "116914-2026",
+      "label": "consider",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": null,
+          "currency": null,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 4,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "117010-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "117195-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "117275-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "117375-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "117384-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "117434-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "117656-2026",
+      "label": "skip",
+      "ok": false,
+      "infraError": "not run: daily quota used up",
+      "score": {
+        "fields": {
+          "title": false,
+          "buyer": false,
+          "deadline": false,
+          "amount": false,
+          "currency": false,
+          "cpv": false
+        },
+        "fieldsCorrect": 0,
+        "fieldsScored": 6,
+        "verdict": false,
+        "success": false
+      }
+    }
+  ]
+}
