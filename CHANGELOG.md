@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.0](https://github.com/vinodkakumani/ai-pulse/compare/v1.1.0...v1.2.0) (2026-12-22)
+
+
+### Features
+
+* **core:** LLM gateway with streaming, JSON Schema validation and one retry; AI Pulse ranks through it ([033fecc](https://github.com/vinodkakumani/ai-pulse/commit/033fecc718dfd23bb3207feadcb0e72e960b05e7))
+* **tender-scout:** confidence + requirements_source; cap bid confidence/score when requirements or value aren't on the page ([29b160a](https://github.com/vinodkakumani/ai-pulse/commit/29b160adfa09daed061438156fee1fca3192d920))
+* **tender-scout:** side-panel extension, baseline benchmark harness and e2e test ([ac0ab1a](https://github.com/vinodkakumani/ai-pulse/commit/ac0ab1aaedfdf63a4b22fbdcb483b2070c53439d))
+
+
+### Bug Fixes
+
+* **bench:** never scrub notice ids (phone regex ate them); main-CPV-only IT; cache raw API pages; --refresh existing tasks ([5e390b7](https://github.com/vinodkakumani/ai-pulse/commit/5e390b738f4b976d8efbed13c44210c6388d585a))
+* **worker:** turn off per-request invocation logs ([9670227](https://github.com/vinodkakumani/ai-pulse/commit/9670227eb0bae3d7b574aab857f1cb7d24918e5f))
+
 ## [1.1.0](https://github.com/vinodkakumani/ai-pulse/compare/v1.0.1...v1.1.0) (2026-12-13)
 
 
