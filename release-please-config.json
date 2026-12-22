@@ -6,6 +6,7 @@
       "release-type": "node",
       "package-name": "ai-pulse",
       "changelog-path": "CHANGELOG.md",
+      "exclude-paths": ["extensions/tender-scout", "src/core/tender", "bench", "tests"],
       "extra-files": [
         { "type": "json", "path": "extensions/ai-pulse/manifest.json", "jsonpath": "$.version" }
       ]
