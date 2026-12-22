@@ -115,7 +115,7 @@ function publishOptions() {
 
 export async function publish(zipPath, version) {
   if (!zipPath) throw new Error('usage: cws.mjs publish <zip> [--version X.Y.Z]');
-  version ??= JSON.parse(await readFile('manifest.json', 'utf8')).version;
+  version ??= JSON.parse(await readFile('extensions/ai-pulse/manifest.json', 'utf8')).version;
   const onPending = process.env.CWS_ON_PENDING || 'cancel';
   const options = publishOptions(); // validate config before touching the store
   const cws = await client();

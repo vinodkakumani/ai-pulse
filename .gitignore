@@ -5,6 +5,8 @@ dist/
 video/
 .wrangler/
 .dev.vars
+# shared core, copied in by scripts/build.sh and scripts/build-scout.sh
+extensions/ai-pulse/src/core/
 extensions/tender-scout/core/
 bench/.cache/
 .env

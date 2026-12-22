@@ -56,4 +56,4 @@ Show a twice-daily digest of the top 5 AI news stories and top 5 AI research pap
 
 **Promo video (Store listing → Global promo video):** https://youtu.be/ew8kAwrHBVI
 
-**Assets:** icons/icon128.png · store/screenshot-1-popup.png · store/screenshot-2-settings.png · store/screenshot-3-ranking.png (1280×800) · store/promo-small-440x280.png
+**Assets** (in `extensions/ai-pulse/`): icons/icon128.png · store/screenshot-1-popup.png · store/screenshot-2-settings.png · store/screenshot-3-ranking.png (1280×800) · store/promo-small-440x280.png

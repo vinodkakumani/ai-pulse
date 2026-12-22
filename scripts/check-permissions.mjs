@@ -1,4 +1,4 @@
-// Warns when manifest.json asks for permissions the last release didn't have.
+// Warns when AI Pulse's manifest.json asks for permissions the last release didn't have.
 // New permissions or hosts mean a slower store review, and Chrome disables the extension
 // for existing users until they accept the new warning. That should never be a surprise.
 //
@@ -7,7 +7,12 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, appendFileSync } from 'node:fs';
 
-const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
+const MANIFEST = 'extensions/ai-pulse/manifest.json';
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+// Releases up to v1.1.0 had the manifest at the repo root.
+const manifestAt = (ref) => {
+  try { return git('show', `${ref}:${MANIFEST}`); } catch { return git('show', `${ref}:manifest.json`); }
+};
 const KEYS = ['permissions', 'host_permissions', 'optional_permissions', 'optional_host_permissions'];
 
 export function addedPermissions(base, head) {
@@ -31,15 +36,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(0);
   }
   const added = addedPermissions(
-    JSON.parse(git('show', `${ref}:manifest.json`)),
-    JSON.parse(readFileSync('manifest.json', 'utf8')),
+    JSON.parse(manifestAt(ref)),
+    JSON.parse(readFileSync(MANIFEST, 'utf8')),
   );
   if (!added.length) {
     console.log(`no new permissions since ${ref}`);
     process.exit(0);
   }
   const strict = process.env.PERMISSIONS_STRICT === 'true';
-  for (const p of added) console.log(`::${strict ? 'error' : 'warning'} file=manifest.json::new since ${ref}: ${p}`);
+  for (const p of added) console.log(`::${strict ? 'error' : 'warning'} file=${MANIFEST}::new since ${ref}: ${p}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       `### ⚠️ New permissions since ${ref}\nExpect a longer review, and existing users must re-accept before the update runs.\n${added.map((p) => `- \`${p}\``).join('\n')}\n`);

@@ -127,7 +127,7 @@ test('parsePicks drops hallucinated and duplicate ids, clamps category', () => {
 test('release metadata: manifest, package.json and release-please manifest agree', async () => {
   const { readFile } = await import('node:fs/promises');
   const read = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url)));
-  const [m, p, rp] = await Promise.all([read('manifest.json'), read('package.json'), read('.release-please-manifest.json')]);
+  const [m, p, rp] = await Promise.all([read('extensions/ai-pulse/manifest.json'), read('package.json'), read('.release-please-manifest.json')]);
   assert.equal(m.version, p.version);
   assert.equal(rp['.'], m.version);
   assert.match(m.version, /^\d+\.\d+\.\d+$/, 'Chrome needs a plain dotted version (no pre-release tags)');
