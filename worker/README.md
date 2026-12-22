@@ -31,7 +31,7 @@ curl -s https://ai-pulse.<you>.workers.dev/digest.json | head -c 400
 Then point the extension at it:
 
 1. Set `HOSTED_DIGEST_URL` in `src/core/config.js` to `https://ai-pulse.<you>.workers.dev/digest.json`. New installs and anyone who hasn't chosen a mode now get the shared digest. The Settings page shows the mode choice once the URL is set.
-2. Move the five source hosts and `generativelanguage.googleapis.com` from `host_permissions` to `optional_host_permissions` in `manifest.json`. Hosted mode needs no host permission (the Worker sends CORS headers), so the install prompt stops asking for access to six sites. Settings asks for them only when someone picks "Run it in my browser". Keep them required until step 1 ships, because local mode is the only mode before that.
+2. Move the five source hosts and `generativelanguage.googleapis.com` from `host_permissions` to `optional_host_permissions` in `extensions/ai-pulse/manifest.json`. Hosted mode needs no host permission (the Worker sends CORS headers), so the install prompt stops asking for access to six sites. Settings asks for them only when someone picks "Run it in my browser". Keep them required until step 1 ships, because local mode is the only mode before that.
 
 Local run: `npx wrangler dev`, then `curl "http://localhost:8787/cdn-cgi/local/scheduled"` to fire the cron.
 

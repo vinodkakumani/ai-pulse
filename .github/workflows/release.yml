@@ -1,7 +1,7 @@
 # Release flow (release-please):
 #  1. Merge PRs / push commits to main using Conventional Commits (feat:, fix:, perf:, feat!: ...).
 #  2. release-please keeps ONE open "chore(main): release x.y.z" PR that bumps
-#     manifest.json + package.json and updates CHANGELOG.md.
+#     extensions/ai-pulse/manifest.json + package.json and updates CHANGELOG.md.
 #  3. When main is stable, merge that PR. This workflow then tags vX.Y.Z, creates the
 #     GitHub Release, attaches the tested zip and (if CWS_ENABLED) ships that exact zip to the
 #     Chrome Web Store via chrome-web-store.yml.

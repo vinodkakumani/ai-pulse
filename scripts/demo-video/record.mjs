@@ -1,4 +1,4 @@
-// Records the AI Pulse demo video: the real extension (unpacked from this repo) driven by
+// Records the AI Pulse demo video: the real extension (extensions/ai-pulse, unpacked) driven by
 // Playwright in headless Chromium, fed the live shared digest, with title/architecture cards
 // and on-screen captions. Output: 1920×1080, 30 fps, H.264 MP4 (no audio track).
 //
@@ -11,7 +11,7 @@
 // JSON, so the popup shows exactly what users see right now, and nothing else is mocked.
 
 import { createRequire } from 'node:module';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -30,6 +30,7 @@ try { ({ chromium } = require('playwright')); } catch {
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
+const EXT = path.join(ROOT, 'extensions/ai-pulse');
 const W = 1920, H = 1080, FPS = 30;
 
 const { values: args } = parseArgs({ options: {
@@ -47,7 +48,7 @@ const digest = JSON.parse(digestText);
 if (digest.llmError || !digest.items?.length || !digest.items.every((i) => i.summary)) {
   throw new Error(`Digest isn't demo-ready (llmError=${digest.llmError}, items=${digest.items?.length}). Wait for a healthy build.`);
 }
-const manifest = JSON.parse(await fs.readFile(path.join(ROOT, 'manifest.json'), 'utf8'));
+const manifest = JSON.parse(await fs.readFile(path.join(EXT, 'manifest.json'), 'utf8'));
 const cardData = {
   version: manifest.version.split('.').slice(0, 2).join('.'),
   perms: manifest.permissions.join(', '),
@@ -81,11 +82,12 @@ const voiceMs = args.voice ? JSON.parse(await fs.readFile(path.join(args.voice, 
 for (const id of Object.keys(LINES)) if (args.voice && !voiceMs[id]) throw new Error(`no voice clip for "${id}"; re-run narrate.py`);
 
 // ── browser ──────────────────────────────────────────────────────────────────────────────────
+execFileSync('bash', ['scripts/build.sh'], { cwd: ROOT, stdio: 'ignore' }); // copies the shared core into the extension
 const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'ai-pulse-demo-'));
 const ctx = await chromium.launchPersistentContext(profile, {
   channel: 'chromium', headless: true, viewport: { width: W, height: H }, deviceScaleFactor: 1,
   colorScheme: 'light', locale: 'en-US', timezoneId: 'Asia/Kolkata',
-  args: [`--disable-extensions-except=${ROOT}`, `--load-extension=${ROOT}`, '--hide-scrollbars', '--font-render-hinting=none'],
+  args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--hide-scrollbars', '--font-render-hinting=none'],
 });
 await ctx.route(HOSTED_DIGEST_URL.replace(/[^/]+$/, '**'), (r) => r.fulfill({
   status: 200, contentType: 'application/json', body: digestText,

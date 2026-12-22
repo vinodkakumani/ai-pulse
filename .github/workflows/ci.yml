@@ -27,7 +27,7 @@ jobs:
       - name: Unit tests
         run: npm test
       - name: Syntax-check every module
-        run: find src scripts worker/src \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+        run: find src extensions scripts worker/src \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
       - name: Lint workflows (actionlint)
         env:
           ACTIONLINT_VERSION: 1.7.12

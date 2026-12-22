@@ -7,7 +7,7 @@
       "package-name": "ai-pulse",
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
-        { "type": "json", "path": "manifest.json", "jsonpath": "$.version" }
+        { "type": "json", "path": "extensions/ai-pulse/manifest.json", "jsonpath": "$.version" }
       ]
     }
   }

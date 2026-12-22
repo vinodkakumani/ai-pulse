@@ -6,7 +6,7 @@ AI Pulse reads Hacker News (Y Combinator), Hugging Face Daily Papers and the Ope
 
 ▶️ **85-second demo (v1.1):** https://youtu.be/ew8kAwrHBVI ([MP4 in this repo](docs/demo/ai-pulse-1.1-demo.mp4))
 
-![AI Pulse popup](store/screenshot-1-popup.png)
+![AI Pulse popup](extensions/ai-pulse/store/screenshot-1-popup.png)
 
 ## Week 2: Tender Scout (streaming + validated JSON + two-model benchmark)
 
@@ -44,7 +44,7 @@ Gemini 3.8 Flash is partial (13/33): the free tier's 20-requests-a-day quota ran
 
 There's nothing to set up: the extension downloads a shared digest that's ranked and summarised by Gemini twice a day (6 AM and 6 PM IST). No account, no API key and no site access. If you'd rather run everything in your own browser, open **Settings**, choose **Run it in my browser** and optionally paste a free Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). Without a key, local mode still gives you a top 5 ranked by votes and freshness, but no summaries.
 
-**Install manually (unpacked):**
+**Install manually (unpacked)** (to load it from a clone instead, see [Develop](#develop)):
 1. Download the `ai-pulse-vX.Y.Z.zip` file from the [latest release](https://github.com/vinodkakumani/ai-pulse/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder.
@@ -86,22 +86,32 @@ Refreshes that fail (for example, offline right after the laptop wakes) retry af
 
 ## Develop
 
+| Path | What it is |
+| --- | --- |
+| [`extensions/ai-pulse/`](extensions/ai-pulse/) | The AI Pulse extension: manifest, icons, service worker, popup, settings and store listing assets |
+| [`extensions/tender-scout/`](extensions/tender-scout/) | The Tender Scout extension |
+| `src/core/` | Shared code: digest pipeline, LLM gateway and tender rules. Used by both extensions, the Worker and the benchmark |
+| [`worker/`](worker/) | The Cloudflare Worker that builds the shared digest |
+| `bench/`, `tests/`, `scripts/` | Benchmark, tests, and build, release and demo scripts |
+
+To load AI Pulse from a clone, run `npm run zip` once, then choose **Load unpacked** and select `extensions/ai-pulse`. Chrome can't import files from outside an extension's folder, so the build copies `src/core/` into it (gitignored). Always edit `src/core/`, never the copy, and re-run `npm run zip` afterwards.
+
 ```bash
 npm test                           # node:test, no dependencies (extension, pipeline and Worker)
 GEMINI_API_KEY=... npm run digest  # run the real pipeline in a terminal
-npm run zip                        # build the store package
+npm run zip                        # copy the shared core into extensions/ai-pulse and build the store package
 node scripts/demo-video/record.mjs # re-record the demo video from the live digest (needs Playwright + ffmpeg;
                                    #   voiceover: see scripts/demo-video/narrate.py)
 ```
 
-Plain ES modules with no build step and no dependencies. `src/core/` never calls `chrome.*` or the DOM, so the same ranking code runs in the extension, in Node and in a server cron job.
+Plain ES modules with no bundler and no dependencies. `src/core/` never calls `chrome.*` or the DOM, so the same ranking code runs in the extension, in Node and in a server cron job.
 
 ## Releasing
 
 Releases are automated with [release-please](https://github.com/googleapis/release-please-action) and GitHub Actions.
 
 1. Commit to `main` using [Conventional Commits](https://www.conventionalcommits.org): `fix: …` gives a patch bump, `feat: …` a minor bump, and `feat!: …` or a `BREAKING CHANGE:` footer a major bump. `docs:`, `ci:`, `chore:` and `test:` don't trigger a release.
-2. release-please keeps one open **release PR**. It bumps `manifest.json` and `package.json` and updates `CHANGELOG.md`.
+2. release-please keeps one open **release PR**. It bumps `extensions/ai-pulse/manifest.json` and `package.json` and updates `CHANGELOG.md`.
 3. When `main` is stable, **merge the release PR**. The workflow then:
    - tags `vX.Y.Z` and creates the GitHub Release
    - runs the tests, builds `ai-pulse-vX.Y.Z.zip` (failing if the versions don't match) and attaches it with a SHA-256 checksum
