@@ -110,7 +110,7 @@ Plain ES modules with no bundler and no dependencies. `src/core/` never calls `c
 
 Releases are automated with [release-please](https://github.com/googleapis/release-please-action) and GitHub Actions.
 
-1. Commit to `main` using [Conventional Commits](https://www.conventionalcommits.org): `fix: …` gives a patch bump, `feat: …` a minor bump, and `feat!: …` or a `BREAKING CHANGE:` footer a major bump. `docs:`, `ci:`, `chore:` and `test:` don't trigger a release.
+1. Commit to `main` using [Conventional Commits](https://www.conventionalcommits.org): `fix: …` gives a patch bump, `feat: …` a minor bump, and `feat!: …` or a `BREAKING CHANGE:` footer a major bump. `docs:`, `ci:`, `chore:` and `test:` don't trigger a release. Neither do commits that only touch Tender Scout, the benchmark or tests (`exclude-paths` in `release-please-config.json`), because none of that ships in AI Pulse. Keep Tender Scout changes in their own commits so they stay out of AI Pulse's changelog.
 2. release-please keeps one open **release PR**. It bumps `extensions/ai-pulse/manifest.json` and `package.json` and updates `CHANGELOG.md`.
 3. When `main` is stable, **merge the release PR**. The workflow then:
    - tags `vX.Y.Z` and creates the GitHub Release
