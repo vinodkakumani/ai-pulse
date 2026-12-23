@@ -52,7 +52,7 @@ export async function generateStructured(o) {
     const ta = performance.now();
     let text = '';
     let stopReason = 'unknown';
-    for await (const ev of provider.stream(o.fetch, { ...o.providerOptions, apiKey: o.apiKey, model, system: o.system, messages, schema: wire, signal: o.signal })) {
+    for await (const ev of provider.stream(o.fetch, { ...o.providerOptions, apiKey: o.apiKey, model, system: o.system, messages, schema: wire, fullSchema: schema, signal: o.signal })) {
       if (ev.type === 'text') {
         ttftMs ??= performance.now() - t0;
         text += ev.text;
@@ -60,6 +60,7 @@ export async function generateStructured(o) {
       } else {
         usage.input += ev.usage.input;
         usage.output += ev.usage.output;
+        if (ev.usage.cachedInput) usage.cachedInput = (usage.cachedInput ?? 0) + ev.usage.cachedInput;
         stopReason = ev.stopReason;
       }
     }

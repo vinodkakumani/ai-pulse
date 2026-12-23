@@ -88,7 +88,48 @@ export const anthropic = {
   },
 };
 
-export const PROVIDERS = { gemini, anthropic };
+// OpenAI-compatible Chat Completions (DeepSeek). DeepSeek's JSON mode is `json_object` only: it
+// guarantees a JSON object but takes no schema. So the full schema goes in the system prompt
+// (the API also requires the word "json" there), and the gateway's validator + one retry enforce it.
+// Thinking is off by default: this is extraction + a judgement call, and latency matters in a side panel.
+export function openaiCompatible({ id, baseUrl }) {
+  return {
+    id,
+    async *stream(fetchImpl, { apiKey, model, system, messages, fullSchema, schema, thinking = 'disabled', maxTokens = 4096, signal, baseUrl: base = baseUrl }) {
+      const body = {
+        model,
+        stream: true,
+        stream_options: { include_usage: true },
+        max_tokens: maxTokens,
+        response_format: { type: 'json_object' },
+        thinking: { type: thinking === 'disabled' ? 'disabled' : 'enabled' },
+        ...(thinking !== 'disabled' && { reasoning_effort: thinking }),
+        messages: [
+          { role: 'system', content: `${system}\n\nReply with one json object only, no prose, that matches this JSON Schema exactly (every constraint applies):\n${JSON.stringify(fullSchema ?? schema)}` },
+          ...messages.map((m) => ({ role: m.role, content: m.text })),
+        ],
+      };
+      const res = await post(fetchImpl, `${base}/chat/completions`, { authorization: `Bearer ${apiKey}` }, body, signal);
+      let usage = { input: 0, output: 0 };
+      let stopReason = null;
+      for await (const { data } of readSSE(res)) {
+        if (data.error) throw Object.assign(new Error(`${id} stream error: ${data.error.message}`), { status: data.error.code });
+        const c = data.choices?.[0];
+        if (c?.delta?.content) yield { type: 'text', text: c.delta.content }; // reasoning_content is not the answer
+        if (c?.finish_reason) stopReason = c.finish_reason;
+        const u = data.usage; // on the last content chunk; completion_tokens include reasoning
+        if (u) usage = { input: u.prompt_tokens ?? 0, output: u.completion_tokens ?? 0, cachedInput: u.prompt_cache_hit_tokens ?? 0 };
+      }
+      yield { type: 'done', usage, stopReason: stopReason === 'stop' ? 'end' : stopReason ?? 'unknown' };
+    },
+  };
+}
 
-/** "claude-*" → anthropic, everything else → gemini. Explicit provider wins. */
-export const providerFor = (model, explicit) => PROVIDERS[explicit] ?? (model.startsWith('claude-') ? anthropic : gemini);
+// Another host serving DeepSeek models through the same API: pass providerOptions.baseUrl.
+export const deepseek = openaiCompatible({ id: 'deepseek', baseUrl: 'https://api.deepseek.com' });
+
+export const PROVIDERS = { gemini, anthropic, deepseek };
+
+/** "claude-*" → anthropic, "deepseek-*" → deepseek, everything else → gemini. Explicit provider wins. */
+export const providerFor = (model, explicit) =>
+  PROVIDERS[explicit] ?? (model.startsWith('claude-') ? anthropic : model.startsWith('deepseek-') ? deepseek : gemini);

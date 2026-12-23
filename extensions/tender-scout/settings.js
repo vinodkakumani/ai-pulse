@@ -4,9 +4,10 @@ export const MODELS = [
   { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', key: 'geminiApiKey' },
   { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', key: 'geminiApiKey' },
   { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', key: 'anthropicApiKey' },
+  { id: 'deepseek-flash', label: 'DeepSeek Flash (V4.1)', key: 'deepseekApiKey' },
 ];
 
-export const DEFAULTS = { model: 'gemini-3.8-flash', geminiApiKey: '', anthropicApiKey: '', profile: DEFAULT_PROFILE };
+export const DEFAULTS = { model: 'gemini-3.8-flash', geminiApiKey: '', anthropicApiKey: '', deepseekApiKey: '', profile: DEFAULT_PROFILE };
 
 export async function getSettings() {
   const { settings = {} } = await chrome.storage.local.get('settings');
