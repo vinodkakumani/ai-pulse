@@ -20,6 +20,10 @@ export const DEFAULTS = Object.freeze({
   // Tried in order when geminiModel is overloaded, out of quota, retired or unusable. Same key.
   // Each model has its own quota and its own capacity, so moving on beats retrying a busy model.
   fallbackModels: Object.freeze(['gemini-3.5-flash-lite', 'gemini-3.6-flash']),
+  // Another provider, for when all of Gemini is down. Only the server sets fireworksApiKey, so the
+  // extension never calls it (no setting and no host permission for it).
+  lastResortModel: 'accounts/fireworks/models/deepseek-v4p1-flash',
+  fireworksApiKey: '',
   // "pick 5 of 25 and write one line each" needs little reasoning; low thinking cuts latency and cost.
   // Empty string = model default. Dropped automatically if a model rejects it.
   thinkingLevel: 'low',

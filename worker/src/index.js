@@ -50,6 +50,7 @@ function tabsOf(d) {
 export async function build(env, now = Date.now(), fetchImpl = (u, init) => fetch(u, init), kinds = KINDS) {
   const cfg = {
     geminiApiKey: env.GEMINI_API_KEY ?? '',
+    fireworksApiKey: env.FIREWORKS_API_KEY ?? '', // optional last backup: DeepSeek, when every Gemini model fails
     userAgent: env.USER_AGENT || DEFAULT_UA,
     ...(env.GEMINI_MODEL && { geminiModel: env.GEMINI_MODEL }),
   };

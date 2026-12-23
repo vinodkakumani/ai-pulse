@@ -3,7 +3,7 @@ import { fetchHN } from './sources/hn.js';
 import { fetchHF } from './sources/hf.js';
 import { fetchRSS } from './sources/rss.js';
 import { scoreItems, dedupe, pickDiverse } from './rank.js';
-import { rankWithGemini } from './llm.js';
+import { rankWithLlm, modelChain } from './llm.js';
 
 export const KINDS = Object.freeze(['news', 'papers']); // one per popup tab
 
@@ -78,9 +78,9 @@ async function select(fetchImpl, cfg, ranked, { kind, n, pool, now }) {
   if (!ranked.length) return { picks: [], rankedBy: 'heuristic', llmError: null, llmFallback: null };
   const candidates = pickDiverse(ranked, Math.min(pool, ranked.length), Math.ceil(pool / 2));
   let picks = null, rankedBy = 'heuristic', llmError = null, llmFallback = null;
-  if (cfg.geminiApiKey) {
+  if (modelChain(cfg).length) {
     try {
-      const r = await rankWithGemini(fetchImpl, cfg, candidates, n, now, kind);
+      const r = await rankWithLlm(fetchImpl, cfg, candidates, n, now, kind);
       picks = r.picks;
       rankedBy = r.model;
       llmFallback = r.failures.join('; ') || null;

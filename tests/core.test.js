@@ -172,7 +172,7 @@ async function asSSE(res) {
   return new Response(`data: ${JSON.stringify(body)}\n\n`, { status: 200 });
 }
 
-function fakeFetch({ gemini } = {}) {
+function fakeFetch({ gemini, fireworks } = {}) {
   return async (url, init) => {
     const u = String(url);
     const json = (o, status = 200) => new Response(JSON.stringify(o), { status });
@@ -181,6 +181,7 @@ function fakeFetch({ gemini } = {}) {
     if (u.startsWith('https://openai.com')) return new Response(rss);
     if (u.startsWith('https://deepmind.google')) return new Response('nope', { status: 503 });
     if (u.startsWith('https://blog.google')) return new Response('<rss></rss>');
+    if (u.startsWith('https://api.fireworks.ai')) return fireworks(JSON.parse(init.body), new Headers(init.headers));
     if (u.startsWith('https://generativelanguage')) return asSSE(await gemini(JSON.parse(init.body), /models\/([^:]+):/.exec(u)[1]));
     throw new Error('unexpected ' + u);
   };
@@ -299,4 +300,38 @@ test('backup models: a primary that is also in the backup list is tried once', a
 test('describeError: a bad key sent back as a 400 is still named as a key problem', () => {
   assert.equal(describeError(Object.assign(new Error('HTTP 400 from x: API key not valid'), { status: 400 })), 'API key rejected (HTTP 400)');
   assert.equal(describeError(new DOMException('x', 'TimeoutError')), 'timed out');
+});
+
+// ---- last backup from another provider ----
+const deepseekOk = (body) => {
+  const user = body.messages.at(-1).content;
+  const ids = JSON.parse(user.split('\n').at(-1)).map((c) => c.id).slice(0, Number(/^N = (\d+)/.exec(user)[1]));
+  const content = JSON.stringify({ picks: ids.map((id) => ({ id, headline: 'D', summary: 's', why: 'w', category: 'other' })) });
+  return new Response(`data: ${JSON.stringify({ choices: [{ delta: { content }, finish_reason: 'stop' }] })}\n\ndata: [DONE]\n\n`);
+};
+const runBoth = (gemini, fireworks, cfg) => buildDigest({ fetchImpl: fakeFetch({ gemini, fireworks }), cfg: { geminiApiKey: 'g', fireworksApiKey: 'f', geminiModel: 'primary', fallbackModels: ['backup-1'], ...cfg }, now: NOW });
+
+test('last backup: DeepSeek ranks when every Gemini model is down, with its own key', async () => {
+  const seen = [];
+  const d = await runBoth(overloaded, (body, headers) => { seen.push([body.model, headers.get('authorization'), headers.get('x-goog-api-key')]); return deepseekOk(body); });
+  assert.deepEqual(seen[0], ['accounts/fireworks/models/deepseek-v4p1-flash', 'Bearer f', null]);
+  assert.equal(seen.length, 2, 'one call per tab');
+  assert.equal(d.rankedBy, 'deepseek-v4p1-flash');
+  assert.equal(d.items[0].headline, 'D');
+  assert.equal(d.llmError, null);
+});
+
+test('last backup: a rejected Gemini key skips the other Gemini models but not DeepSeek', async () => {
+  const gemini = [];
+  const d = await runBoth((_b, model) => { gemini.push(model); return new Response('no', { status: 403 }); }, deepseekOk);
+  assert.deepEqual([...new Set(gemini)], ['primary']);
+  assert.equal(d.rankedBy, 'deepseek-v4p1-flash');
+});
+
+test('last backup: never called when Gemini works or when there is no Fireworks key', async () => {
+  const never = () => assert.fail('Fireworks was called');
+  assert.equal((await runBoth((b) => pickAll(b), never)).rankedBy, 'primary');
+  const d = await runBoth(overloaded, never, { fireworksApiKey: '' });
+  assert.equal(d.rankedBy, 'heuristic');
+  assert.doesNotMatch(d.llmError, /deepseek/);
 });
