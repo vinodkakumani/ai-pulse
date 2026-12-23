@@ -42,7 +42,7 @@ export async function build(env, now = Date.now(), fetchImpl = (u, init) => fetc
   const etag = await contentEtag(digest);
   const prev = (await env.DIGEST.getWithMetadata(KEY, 'text')).metadata;
 
-  if (prev?.etag === etag) return { written: false, reason: 'unchanged', etag, stats: digest.stats };
+  if (prev?.etag === etag) return { written: false, reason: 'unchanged', etag, llmFallback: digest.llmFallback, stats: digest.stats };
   if (!isLlmRanked(digest) && prev?.llm && now - prev.generatedAt < KEEP_LLM_DIGEST_MS) {
     return { written: false, reason: `kept previous Gemini-ranked digest (${digest.llmError ?? 'no key'})`, etag: prev.etag, stats: digest.stats };
   }
@@ -52,7 +52,7 @@ export async function build(env, now = Date.now(), fetchImpl = (u, init) => fetc
     env.DIGEST.put(KEY, body, { metadata }),
     env.DIGEST.put(`history:${new Date(now).toISOString().slice(0, 13)}`, body, { expirationTtl: HISTORY_TTL_S }),
   ]);
-  return { written: true, etag, rankedBy: digest.rankedBy, llmError: digest.llmError, sourceStatus: digest.sourceStatus, stats: digest.stats };
+  return { written: true, etag, rankedBy: digest.rankedBy, llmError: digest.llmError, llmFallback: digest.llmFallback, sourceStatus: digest.sourceStatus, stats: digest.stats };
 }
 
 function json(obj, status = 200, headers = {}) {

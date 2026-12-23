@@ -4,7 +4,7 @@ import { parseFeed, decodeEntities } from '../src/core/sources/rss.js';
 import { isAiTitle, normalizeHN } from '../src/core/sources/hn.js';
 import { normalizeHF } from '../src/core/sources/hf.js';
 import { scoreItems, dedupe, pickDiverse } from '../src/core/rank.js';
-import { parsePicks } from '../src/core/llm.js';
+import { parsePicks, describeError } from '../src/core/llm.js';
 import { canonicalUrl, isSafeHttpUrl } from '../src/core/http.js';
 import { buildDigest } from '../src/core/pipeline.js';
 import { SOURCES } from '../src/core/config.js';
@@ -181,7 +181,7 @@ function fakeFetch({ gemini } = {}) {
     if (u.startsWith('https://openai.com')) return new Response(rss);
     if (u.startsWith('https://deepmind.google')) return new Response('nope', { status: 503 });
     if (u.startsWith('https://blog.google')) return new Response('<rss></rss>');
-    if (u.startsWith('https://generativelanguage')) return asSSE(await gemini(JSON.parse(init.body)));
+    if (u.startsWith('https://generativelanguage')) return asSSE(await gemini(JSON.parse(init.body), /models\/([^:]+):/.exec(u)[1]));
     throw new Error('unexpected ' + u);
   };
 }
@@ -238,4 +238,65 @@ test('pipeline: thinkingConfig 400 retries without it; 500 falls back to heurist
   const d2 = await buildDigest({ fetchImpl: fakeFetch({ gemini: () => new Response('boom', { status: 500 }) }), cfg: { geminiApiKey: 'k' }, now: NOW });
   assert.equal(d2.rankedBy, 'heuristic');
   assert.match(d2.llmError, /HTTP 500/);
+});
+
+// ---- backup models ----
+const pickAll = (body) => {
+  const ids = JSON.parse(body.contents[0].parts[0].text.split('\n').at(-1)).map((c) => c.id);
+  const n = Number(/^N = (\d+)/.exec(body.contents[0].parts[0].text)[1]);
+  const picks = ids.slice(0, n).map((id) => ({ id, headline: 'H', summary: 's', why: 'w', category: 'other' }));
+  return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ picks }) }] } }] }));
+};
+const overloaded = () => new Response('{ "error": { "code": 503, "message": "This model is currently experiencing high demand." } }', { status: 503 });
+const run = (gemini, cfg = {}) => buildDigest({ fetchImpl: fakeFetch({ gemini }), cfg: { geminiApiKey: 'k', geminiModel: 'primary', fallbackModels: ['backup-1', 'backup-2'], ...cfg }, now: NOW });
+
+test('backup models: a 503 moves to the next model once, with no error on the digest', async () => {
+  const calls = [];
+  const d = await run((body, model) => { calls.push(model); return model === 'primary' ? overloaded() : pickAll(body); });
+  assert.deepEqual(calls.sort(), ['backup-1', 'backup-1', 'primary', 'primary'], 'one try per model per tab: retries would burn the free quota');
+  assert.equal(d.rankedBy, 'backup-1');
+  assert.equal(d.llmError, null, 'the reader got a Gemini ranking, so no banner');
+  assert.match(d.llmFallback, /^news: primary overloaded \(HTTP 503\) \| papers: primary/);
+});
+
+test('backup models: daily quota, a retired model, a dropped connection and a mid-stream 503 all move on', async () => {
+  const midStream = () => new Response(JSON.stringify({ error: { code: 503, message: 'overloaded' }, candidates: [{}] }));
+  const cases = [
+    () => new Response('{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}', { status: 429 }),
+    () => new Response('not found', { status: 404 }),
+    () => { throw new TypeError('Failed to fetch'); },
+    midStream,
+  ];
+  for (const fail of cases) {
+    const d = await run((body, model) => (model === 'primary' ? fail() : pickAll(body)));
+    assert.equal(d.rankedBy, 'backup-1');
+    assert.equal(d.llmError, null);
+  }
+});
+
+test('backup models: a rejected key stops at the first model', async () => {
+  const calls = [];
+  const d = await run((_b, model) => { calls.push(model); return new Response('{"error":{"message":"API key not valid"}}', { status: 403 }); });
+  assert.deepEqual([...new Set(calls)], ['primary']);
+  assert.match(d.llmError, /API key rejected/);
+});
+
+test('backup models: when all fail, the digest is heuristic and the error is readable, not raw JSON', async () => {
+  const d = await run(overloaded);
+  assert.equal(d.rankedBy, 'heuristic');
+  assert.equal(d.items.length, 5);
+  assert.equal(d.llmError.split(' | ')[0], 'news: primary overloaded (HTTP 503); backup-1 overloaded (HTTP 503); backup-2 overloaded (HTTP 503)');
+  assert.doesNotMatch(d.llmError, /[{}"]/);
+  assert.equal(d.llmFallback, null);
+});
+
+test('backup models: a primary that is also in the backup list is tried once', async () => {
+  const calls = [];
+  await run((_b, model) => { calls.push(model); return overloaded(); }, { geminiModel: 'backup-1' });
+  assert.deepEqual(calls.sort(), ['backup-1', 'backup-1', 'backup-2', 'backup-2']);
+});
+
+test('describeError: a bad key sent back as a 400 is still named as a key problem', () => {
+  assert.equal(describeError(Object.assign(new Error('HTTP 400 from x: API key not valid'), { status: 400 })), 'API key rejected (HTTP 400)');
+  assert.equal(describeError(new DOMException('x', 'TimeoutError')), 'timed out');
 });

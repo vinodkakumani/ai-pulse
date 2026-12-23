@@ -44,14 +44,15 @@ export async function buildDigest({ fetchImpl = fetch, cfg: userCfg = {}, now = 
     select(fetchImpl, cfg, newsRanked, { kind: 'news', n: cfg.topN, pool: cfg.llmCandidates, now }),
     select(fetchImpl, cfg, paperRanked, { kind: 'papers', n: cfg.topPapers, pool: cfg.paperCandidates, now }),
   ]);
-  const llmError = [news.llmError && `news: ${news.llmError}`, papers.llmError && `papers: ${papers.llmError}`].filter(Boolean).join(' | ') || null;
+  const perTab = (key) => [news[key] && `news: ${news[key]}`, papers[key] && `papers: ${papers[key]}`].filter(Boolean).join(' | ') || null;
   const strip = (list) => list.map(({ score, ...rest }) => ({ ...rest, score: Math.round(score * 1000) / 1000 }));
 
   return {
     schema: DIGEST_SCHEMA,
     generatedAt: now,
     rankedBy: news.rankedBy,
-    llmError,
+    llmError: perTab('llmError'), // a tab got no Gemini ranking at all
+    llmFallback: perTab('llmFallback'), // a backup model stepped in: not an error, but worth seeing in logs
     sourceStatus,
     stats: { fetched: items.length, unique: newsRanked.length + paperRanked.length, ms: Math.round(performance.now() - t0) },
     items: strip(news.picks),
@@ -61,13 +62,15 @@ export async function buildDigest({ fetchImpl = fetch, cfg: userCfg = {}, now = 
 
 /** Gemini picks `n` of the top `pool`; any shortfall (or no key / Gemini error) is filled heuristically. */
 async function select(fetchImpl, cfg, ranked, { kind, n, pool, now }) {
-  if (!ranked.length) return { picks: [], rankedBy: 'heuristic', llmError: null };
+  if (!ranked.length) return { picks: [], rankedBy: 'heuristic', llmError: null, llmFallback: null };
   const candidates = pickDiverse(ranked, Math.min(pool, ranked.length), Math.ceil(pool / 2));
-  let picks = null, rankedBy = 'heuristic', llmError = null;
+  let picks = null, rankedBy = 'heuristic', llmError = null, llmFallback = null;
   if (cfg.geminiApiKey) {
     try {
-      picks = await rankWithGemini(fetchImpl, cfg, candidates, n, now, kind);
-      rankedBy = cfg.geminiModel;
+      const r = await rankWithGemini(fetchImpl, cfg, candidates, n, now, kind);
+      picks = r.picks;
+      rankedBy = r.model;
+      llmFallback = r.failures.join('; ') || null;
     } catch (e) {
       llmError = String(e.message ?? e);
     }
@@ -82,5 +85,5 @@ async function select(fetchImpl, cfg, ranked, { kind, n, pool, now }) {
     picks = [...(picks ?? []), ...fill];
     if (rankedBy !== 'heuristic' && fill.length) rankedBy += ' + heuristic';
   }
-  return { picks, rankedBy, llmError };
+  return { picks, rankedBy, llmError, llmFallback };
 }

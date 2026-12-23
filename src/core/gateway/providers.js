@@ -35,7 +35,7 @@ export const gemini = {
     let usage = { input: 0, output: 0 };
     let stopReason = null;
     for await (const { data } of readSSE(res)) {
-      if (data.error) throw new Error(`Gemini stream error: ${data.error.message}`);
+      if (data.error) throw Object.assign(new Error(`Gemini stream error: ${data.error.message}`), { status: data.error.code });
       const cand = data.candidates?.[0];
       for (const p of cand?.content?.parts ?? []) if (p.text && !p.thought) yield { type: 'text', text: p.text };
       if (cand?.finishReason) stopReason = cand.finishReason;
