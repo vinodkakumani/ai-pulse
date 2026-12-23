@@ -5,8 +5,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   // Twice a day: 00:30 and 12:30 UTC = 06:00 and 18:00 IST. One Gemini call per tab per run.
-  // Keep in sync with BUILD_TIMES_UTC in src/core/schedule.js (tests/server.test.js checks).
-  "triggers": { "crons": ["30 0,12 * * *"] },
+  // The second line retries failed Gemini rankings; it does nothing after a good build.
+  // Keep in sync with BUILD_TIMES_UTC and RETRY_TIMES_UTC in src/core/schedule.js (tests/server.test.js checks).
+  "triggers": { "crons": ["30 0,12 * * *", "15 1,3,8,13,15,20 * * *"] },
   "kv_namespaces": [
     // Created with `npx wrangler kv namespace create DIGEST`. Not a secret: it only works with this account.
     { "binding": "DIGEST", "id": "e81e89c99464484da11c05b493b7ae44" }

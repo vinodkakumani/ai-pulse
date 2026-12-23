@@ -5,11 +5,24 @@ import { fetchRSS } from './sources/rss.js';
 import { scoreItems, dedupe, pickDiverse } from './rank.js';
 import { rankWithGemini } from './llm.js';
 
+export const KINDS = Object.freeze(['news', 'papers']); // one per popup tab
+
+/** Digest-level fields derived from the per-tab status, so a server can recombine tabs from two builds. */
+export function tabSummary(tabs) {
+  const perTab = (key) => KINDS.filter((k) => tabs[k]?.[key]).map((k) => `${k}: ${tabs[k][key]}`).join(' | ') || null;
+  return {
+    rankedBy: tabs.news.rankedBy,
+    llmError: perTab('llmError'), // a tab got no Gemini ranking at all
+    llmFallback: perTab('llmFallback'), // a backup model stepped in: not an error, but worth seeing in logs
+  };
+}
+
 /**
  * fetch all sources in parallel → score → dedupe → (Gemini picks | heuristic top-N).
+ * `kinds` limits the ranking (and its Gemini calls) to some tabs; the others come back empty.
  * Pure function of (fetch, cfg, now): runs unchanged in a Worker/Node cron when this goes multi-user.
  */
-export async function buildDigest({ fetchImpl = fetch, cfg: userCfg = {}, now = Date.now() } = {}) {
+export async function buildDigest({ fetchImpl = fetch, cfg: userCfg = {}, now = Date.now(), kinds = KINDS } = {}) {
   const cfg = { ...DEFAULTS, ...userCfg };
   const t0 = performance.now();
 
@@ -41,18 +54,18 @@ export async function buildDigest({ fetchImpl = fetch, cfg: userCfg = {}, now = 
   const paperRanked = dedupe(scoreItems(items, SOURCES, { halfLifeHours: cfg.paperHalfLifeHours, now }).filter(isPaper));
 
   const [news, papers] = await Promise.all([
-    select(fetchImpl, cfg, newsRanked, { kind: 'news', n: cfg.topN, pool: cfg.llmCandidates, now }),
-    select(fetchImpl, cfg, paperRanked, { kind: 'papers', n: cfg.topPapers, pool: cfg.paperCandidates, now }),
+    select(fetchImpl, cfg, kinds.includes('news') ? newsRanked : [], { kind: 'news', n: cfg.topN, pool: cfg.llmCandidates, now }),
+    select(fetchImpl, cfg, kinds.includes('papers') ? paperRanked : [], { kind: 'papers', n: cfg.topPapers, pool: cfg.paperCandidates, now }),
   ]);
-  const perTab = (key) => [news[key] && `news: ${news[key]}`, papers[key] && `papers: ${papers[key]}`].filter(Boolean).join(' | ') || null;
+  const status = ({ picks, ...rest }) => ({ ...rest, at: now });
+  const tabs = { news: status(news), papers: status(papers) };
   const strip = (list) => list.map(({ score, ...rest }) => ({ ...rest, score: Math.round(score * 1000) / 1000 }));
 
   return {
     schema: DIGEST_SCHEMA,
     generatedAt: now,
-    rankedBy: news.rankedBy,
-    llmError: perTab('llmError'), // a tab got no Gemini ranking at all
-    llmFallback: perTab('llmFallback'), // a backup model stepped in: not an error, but worth seeing in logs
+    ...tabSummary(tabs),
+    tabs,
     sourceStatus,
     stats: { fetched: items.length, unique: newsRanked.length + paperRanked.length, ms: Math.round(performance.now() - t0) },
     items: strip(news.picks),
