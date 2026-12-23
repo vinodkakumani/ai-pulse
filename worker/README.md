@@ -12,6 +12,7 @@ extension (5-15 min after each build, and on popup open) ──GET /digest.json,
 - **A Gemini outage doesn't downgrade the digest.** If Gemini fails for a tab, that tab's previous Gemini ranking is kept for up to 26 hours (two missed builds) before a heuristic one replaces it. A tab that worked is always published.
 - **Failed rankings are retried.** Each build records which tabs Gemini failed on (`build:status`). A second cron (01:15, 03:15, 08:15 and 13:15, 15:15, 20:15 UTC) reranks only those tabs, so at most 3 retries per build. After a good build it does one KV read and stops.
 - **Backup models.** If `GEMINI_MODEL` is overloaded, out of quota or retired, the build moves to the next entry in `fallbackModels` (`src/core/config.js`) with the same key. The build log's `llmFallback` says which model was skipped and why.
+- **Last backup from another provider.** With the optional `FIREWORKS_API_KEY` secret set, DeepSeek V4.1 Flash on Fireworks ranks when every Gemini model fails. It's paid ($0.30 in / $1.20 out per 1M tokens) and is only called then. Without the secret it's skipped.
 - **History** (`history:YYYY-MM-DDTHH`) keeps 90 days of digests: the raw material for a ranking eval.
 - `GET /healthz` returns 200 while the digest is under a day old, 503 otherwise. Point an uptime monitor at it.
 - `POST /run` with `Authorization: Bearer <ADMIN_TOKEN>` rebuilds now. It's off unless the `ADMIN_TOKEN` secret is set.
@@ -24,6 +25,7 @@ npm ci
 npx wrangler login
 npx wrangler kv namespace create DIGEST       # paste the id into wrangler.jsonc
 npx wrangler secret put GEMINI_API_KEY
+npx wrangler secret put FIREWORKS_API_KEY     # optional, DeepSeek as the last backup
 npx wrangler secret put ADMIN_TOKEN           # optional, enables POST /run
 npx wrangler deploy                           # prints https://ai-pulse.<you>.workers.dev
 curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://ai-pulse.<you>.workers.dev/run
