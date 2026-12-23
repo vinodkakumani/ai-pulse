@@ -4,7 +4,8 @@ import worker, { build, retryFailed, contentEtag, KEY, STATUS_KEY, RETRY_CRON } 
 import { fetchHostedDigest, isDigest } from '../src/core/hosted.js';
 import { nextRunAt, lastRunAt, isStale, retryDelayMinutes, nextHostedCheckAt, lastHostedCheckAt, BUILD_TIMES_UTC, RETRY_TIMES_UTC } from '../src/core/schedule.js';
 import { parseFeed } from '../src/core/sources/rss.js';
-import { DIGEST_SCHEMA } from '../src/core/config.js';
+import { DIGEST_SCHEMA, DEFAULTS } from '../src/core/config.js';
+import { modelChain } from '../src/core/llm.js';
 
 const NOW = Date.parse('2026-12-06T08:00:00Z');
 const H = 3600_000;
@@ -264,6 +265,14 @@ test('worker cron matches the build times clients expect', async () => {
   assert.deepEqual(times(builds), BUILD_TIMES_UTC);
   assert.deepEqual(times(retries), RETRY_TIMES_UTC);
   assert.equal(retries, RETRY_CRON, 'the Worker tells the two crons apart by this string');
+});
+
+test('worker model order: Flash-Lite, 3.8 Flash, 3.6 Flash, then DeepSeek', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const cfg = JSON.parse((await readFile(new URL('../worker/wrangler.jsonc', import.meta.url), 'utf8')).replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(modelChain({ ...DEFAULTS, geminiModel: cfg.vars.GEMINI_MODEL, geminiApiKey: 'g', fireworksApiKey: 'f' }), [
+    'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'accounts/fireworks/models/deepseek-v4p1-flash',
+  ]);
 });
 
 test('streaming RSS stops after the window and cancels the download', async () => {
