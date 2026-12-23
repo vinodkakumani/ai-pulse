@@ -1,10 +1,12 @@
 // AI Pulse server: a cron builds the digest twice a day with the same pipeline the extension runs,
 // stores it in KV, and serves it as one small JSON file with a content ETag (unchanged = 304).
-import { buildDigest } from '../../src/core/pipeline.js';
+import { buildDigest, tabSummary, KINDS } from '../../src/core/pipeline.js';
 
 export const KEY = 'digest:latest';
+export const STATUS_KEY = 'build:status'; // { at, failed: [tabs Gemini didn't rank] }, read by the retry cron
+export const RETRY_CRON = '15 1,3,8,13,15,20 * * *'; // must equal the second cron in wrangler.jsonc (tested)
 const HISTORY_TTL_S = 90 * 86400; // keep 90 days of digests for ranking evals
-const KEEP_LLM_DIGEST_MS = 26 * 3600_000; // a Gemini outage shouldn't replace a good digest with a heuristic one (rides out 2 failed runs)
+const KEEP_LLM_DIGEST_MS = 26 * 3600_000; // a Gemini outage shouldn't replace a good tab with a heuristic one (rides out 2 failed runs)
 const DEFAULT_UA = 'AI-Pulse-Bot/1.0 (+https://github.com/vinodkakumani/ai-pulse)';
 
 const CORS = {
@@ -30,29 +32,71 @@ export async function contentEtag(digest) {
 }
 
 const isLlmRanked = (d) => !d.llmError && d.rankedBy !== 'heuristic';
+const rankedByLlm = (tab) => !!tab && !tab.llmError && tab.rankedBy !== 'heuristic';
+const LIST = { news: 'items', papers: 'papers' };
 
-/** Build and store. Returns what happened, for logs and the /run endpoint. */
-export async function build(env, now = Date.now(), fetchImpl = (u, init) => fetch(u, init)) {
+/** Per-tab status of a stored digest. Digests from before `tabs` existed only have the digest-level fields. */
+function tabsOf(d) {
+  if (!d) return {};
+  const old = { rankedBy: d.rankedBy, llmError: d.llmError, llmFallback: null, at: d.generatedAt };
+  return d.tabs ?? { news: old, papers: old };
+}
+
+/**
+ * Build and store. `kinds` = the tabs to rank; the rest are carried over from the stored digest.
+ * A tab Gemini couldn't rank also keeps its stored Gemini ranking while that is recent enough.
+ * Returns what happened, for logs and the /run endpoint.
+ */
+export async function build(env, now = Date.now(), fetchImpl = (u, init) => fetch(u, init), kinds = KINDS) {
   const cfg = {
     geminiApiKey: env.GEMINI_API_KEY ?? '',
     userAgent: env.USER_AGENT || DEFAULT_UA,
     ...(env.GEMINI_MODEL && { geminiModel: env.GEMINI_MODEL }),
   };
-  const digest = await buildDigest({ fetchImpl, cfg, now }); // throws only if every source failed
-  const etag = await contentEtag(digest);
-  const prev = (await env.DIGEST.getWithMetadata(KEY, 'text')).metadata;
+  const fresh = await buildDigest({ fetchImpl, cfg, now, kinds }); // throws only if every source failed
+  // Read after the slow part, so a digest stored meanwhile (e.g. by /run) is the one we merge with.
+  const { value, metadata: prev } = await env.DIGEST.getWithMetadata(KEY, 'text');
+  const stored = value ? JSON.parse(value) : null;
+  const storedTabs = tabsOf(stored);
 
-  if (prev?.etag === etag) return { written: false, reason: 'unchanged', etag, llmFallback: digest.llmFallback, stats: digest.stats };
-  if (!isLlmRanked(digest) && prev?.llm && now - prev.generatedAt < KEEP_LLM_DIGEST_MS) {
-    return { written: false, reason: `kept previous Gemini-ranked digest (${digest.llmError ?? 'no key'})`, etag: prev.etag, stats: digest.stats };
+  const digest = { ...fresh, tabs: { ...fresh.tabs } };
+  const kept = [];
+  for (const kind of KINDS) {
+    const old = storedTabs[kind];
+    const skipped = !kinds.includes(kind) && stored;
+    const keepGood = !rankedByLlm(fresh.tabs[kind]) && rankedByLlm(old) && now - old.at < KEEP_LLM_DIGEST_MS;
+    if (!skipped && !keepGood) continue;
+    digest[LIST[kind]] = stored[LIST[kind]] ?? [];
+    digest.tabs[kind] = old;
+    kept.push(kind);
+  }
+  Object.assign(digest, tabSummary(digest.tabs));
+
+  const failed = kinds.filter((k) => fresh.tabs[k].llmError);
+  const report = { failed, kept, llmError: fresh.llmError, llmFallback: fresh.llmFallback, sourceStatus: fresh.sourceStatus, stats: fresh.stats };
+  const status = env.DIGEST.put(STATUS_KEY, JSON.stringify({ at: now, failed }));
+
+  const etag = await contentEtag(digest);
+  if (prev?.etag === etag) {
+    await status;
+    return { written: false, reason: kept.length === KINDS.length ? 'kept previous Gemini ranking' : 'unchanged', etag, ...report };
   }
   const body = JSON.stringify(digest);
   const metadata = { etag, generatedAt: digest.generatedAt, llm: isLlmRanked(digest) };
   await Promise.all([
+    status,
     env.DIGEST.put(KEY, body, { metadata }),
     env.DIGEST.put(`history:${new Date(now).toISOString().slice(0, 13)}`, body, { expirationTtl: HISTORY_TTL_S }),
   ]);
-  return { written: true, etag, rankedBy: digest.rankedBy, llmError: digest.llmError, llmFallback: digest.llmFallback, sourceStatus: digest.sourceStatus, stats: digest.stats };
+  return { written: true, etag, rankedBy: digest.rankedBy, ...report };
+}
+
+/** Rebuild only the tabs Gemini failed on in the last build. One KV read and nothing else after a good build. */
+export async function retryFailed(env, now = Date.now(), fetchImpl = (u, init) => fetch(u, init)) {
+  const { value } = await env.DIGEST.getWithMetadata(STATUS_KEY, 'text');
+  const failed = value ? JSON.parse(value).failed : [];
+  if (!failed.length) return { written: false, reason: 'nothing to retry' };
+  return { retried: failed, ...(await build(env, now, fetchImpl, failed)) };
 }
 
 function json(obj, status = 200, headers = {}) {
@@ -107,9 +151,10 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
+    const retry = controller.cron === RETRY_CRON;
     ctx.waitUntil(
-      build(env, controller.scheduledTime).then(
-        (r) => console.log(JSON.stringify({ event: 'build', ...r })),
+      (retry ? retryFailed : build)(env, controller.scheduledTime).then(
+        (r) => console.log(JSON.stringify({ event: retry ? 'retry' : 'build', ...r })),
         (e) => { console.error(JSON.stringify({ event: 'build_failed', error: String(e?.message ?? e) })); throw e; },
       ),
     );

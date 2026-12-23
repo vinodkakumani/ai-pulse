@@ -75,7 +75,7 @@ function render(state) {
     // llmError names each failed tab ("news: … | papers: …"); the other tab may be fine.
     const both = /^news: .*\| papers: /.test(digest.llmError);
     const what = both ? 'these stories are' : digest.llmError.startsWith('papers: ') ? 'the Papers tab is' : 'the News tab is';
-    const next = /API key rejected/.test(digest.llmError) ? ' Check your Gemini key in Settings.' : hosted ? ' The next shared build will try again.' : ' Refresh to try again.';
+    const next = hosted ? ' The server retries through the day.' : /API key rejected/.test(digest.llmError) ? ' Check your Gemini key in Settings.' : ' Refresh to try again.';
     banner(`Gemini couldn't rank everything this time, so ${what} sorted by votes and freshness.${next}`, { error: true });
     $('banner').title = digest.llmError; // full detail on hover
   }

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { build, contentEtag, KEY } from '../worker/src/index.js';
+import worker, { build, retryFailed, contentEtag, KEY, STATUS_KEY, RETRY_CRON } from '../worker/src/index.js';
 import { fetchHostedDigest, isDigest } from '../src/core/hosted.js';
-import { nextRunAt, lastRunAt, isStale, retryDelayMinutes, nextHostedCheckAt, lastHostedCheckAt, BUILD_TIMES_UTC } from '../src/core/schedule.js';
+import { nextRunAt, lastRunAt, isStale, retryDelayMinutes, nextHostedCheckAt, lastHostedCheckAt, BUILD_TIMES_UTC, RETRY_TIMES_UTC } from '../src/core/schedule.js';
 import { parseFeed } from '../src/core/sources/rss.js';
 import { DIGEST_SCHEMA } from '../src/core/config.js';
 
@@ -78,6 +78,74 @@ test('server: with the main model down, a backup ranks and the digest still coun
   assert.equal(r.llmError, null);
   assert.match(r.llmFallback, /gemini-3.8-flash overloaded/);
   assert.equal(env.DIGEST.m.get(KEY).metadata.llm, true);
+});
+
+// Which tab a Gemini request is for, from its system prompt.
+const tabOf = (body) => (/research editor/.test(body.systemInstruction.parts[0].text) ? 'papers' : 'news');
+const failing = (...tabs) => (body) => (tabs.includes(tabOf(body)) ? new Response('busy', { status: 503 }) : geminiOk(body));
+const latest = (env) => JSON.parse(env.DIGEST.m.get(KEY).value);
+
+test('server: a failed tab is retried alone, and the good tab is left as it was', async () => {
+  const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k' };
+  const r1 = await build(env, NOW, net({ gemini: failing('news') }));
+  assert.deepEqual([r1.written, r1.failed], [true, ['news']]);
+  assert.match(latest(env).llmError, /^news: /);
+  const papers = latest(env).papers;
+
+  const asked = [];
+  const r2 = await retryFailed(env, NOW + H, net({ gemini: (b) => { asked.push(tabOf(b)); return geminiOk(b); } }));
+  assert.deepEqual(asked, ['news'], 'one Gemini call, for the tab that failed');
+  assert.deepEqual([r2.written, r2.failed], [true, []]);
+  assert.equal(latest(env).llmError, null, 'the banner goes away');
+  assert.match(latest(env).items[0].headline, /^H /);
+  assert.deepEqual(latest(env).papers, papers);
+
+  const r3 = await retryFailed(env, NOW + 2 * H, () => assert.fail('no network after a good build'));
+  assert.equal(r3.reason, 'nothing to retry');
+});
+
+test('server: a retry that fails again never downgrades, and stays queued', async () => {
+  const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k' };
+  await build(env, NOW, net({ gemini: geminiOk }));
+  const good = env.DIGEST.m.get(KEY).value;
+  await build(env, NOW + H, net({ gemini: failing('news', 'papers') }));
+  const r = await retryFailed(env, NOW + 2 * H, net({ gemini: failing('news', 'papers') }));
+  assert.deepEqual([r.written, r.failed], [false, ['news', 'papers']]);
+  assert.equal(env.DIGEST.m.get(KEY).value, good);
+  assert.deepEqual(JSON.parse(env.DIGEST.m.get(STATUS_KEY).value).failed, ['news', 'papers']);
+});
+
+test('server: when one tab fails, the other tab still updates and the failed one keeps its last good ranking', async () => {
+  const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k' };
+  await build(env, NOW, net({ gemini: geminiOk }));
+  const renamed = async (body) => {
+    if (tabOf(body) === 'papers') return new Response('busy', { status: 503 });
+    return new Response((await geminiOk(body).text()).replaceAll('H hn', 'New hn'));
+  };
+  const r = await build(env, NOW + H, net({ gemini: renamed }));
+  assert.deepEqual([r.written, r.failed, r.kept], [true, ['papers'], ['papers']]);
+  const d = latest(env);
+  assert.match(d.items[0].headline, /^New /);
+  assert.match(d.papers[0].headline, /^H /);
+  assert.equal(d.llmError, null, 'both tabs show a Gemini ranking, so no banner');
+  assert.equal(d.tabs.papers.at, NOW, 'the 26h limit counts from when Gemini really ranked it');
+});
+
+test('server: a stored digest from before per-tab status still merges', async () => {
+  const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k' };
+  await build(env, NOW, net({ gemini: geminiOk }));
+  const { tabs, ...old } = latest(env);
+  env.DIGEST.m.get(KEY).value = JSON.stringify(old);
+  const r = await build(env, NOW + H, net({ gemini: failing('news', 'papers') }));
+  assert.deepEqual([r.written, r.kept], [false, ['news', 'papers']]);
+});
+
+test('server: only the retry cron takes the retry path', async () => {
+  const env = { DIGEST: memoryKV() };
+  let done;
+  await worker.scheduled({ cron: RETRY_CRON, scheduledTime: NOW }, env, { waitUntil: (p) => { done = p; } });
+  await done;
+  assert.equal(env.DIGEST.m.size, 0, 'no status yet, so nothing is fetched or written');
 });
 
 test('server: Gemini requests ask for low thinking; a 400 retries without it', async () => {
@@ -161,6 +229,10 @@ test('schedule: staleness and backoff', () => {
   // NOW is 08:00 UTC: the last post-build check was 00:35 UTC today
   assert.ok(!isStale({ digest, mode: 'hosted', checkedAt: Date.parse('2026-12-06T00:40:00Z'), schema: DIGEST_SCHEMA, now: NOW }));
   assert.ok(isStale({ digest, mode: 'hosted', checkedAt: Date.parse('2026-12-06T00:30:00Z'), schema: DIGEST_SCHEMA, now: NOW }), 'checked before the 00:30 build');
+  // 01:15 and 03:15 UTC retries: only worth a look when the digest on hand came from a failed build
+  const checked = { mode: 'hosted', checkedAt: Date.parse('2026-12-06T00:40:00Z'), schema: DIGEST_SCHEMA, now: Date.parse('2026-12-06T01:30:00Z') };
+  assert.ok(isStale({ ...checked, digest: { ...digest, llmError: 'news: x' } }));
+  assert.ok(!isStale({ ...checked, digest }));
   const at = new Date(2026, 11, 6, 9, 0).getTime();
   assert.ok(isStale({ digest: { ...digest, generatedAt: at - 2 * H }, mode: 'local', runHour: 8, schema: DIGEST_SCHEMA, now: at }), 'missed the 8:00 run');
   assert.ok(!isStale({ digest: { ...digest, generatedAt: at - 30 * 60_000 }, mode: 'local', runHour: 8, schema: DIGEST_SCHEMA, now: at }));
@@ -187,9 +259,11 @@ test('worker cron matches the build times clients expect', async () => {
   const { readFile } = await import('node:fs/promises');
   const raw = await readFile(new URL('../worker/wrangler.jsonc', import.meta.url), 'utf8');
   const cfg = JSON.parse(raw.replace(/^\s*\/\/.*$/gm, ''));
-  const expected = BUILD_TIMES_UTC.map(([h, m]) => `${m} ${h} * * *`).sort();
-  const actual = cfg.triggers.crons.flatMap((c) => { const [m, h, ...rest] = c.split(' '); return h.split(',').map((x) => [m, x, ...rest].join(' ')); }).sort();
-  assert.deepEqual(actual, expected);
+  const times = (c) => { const [m, h] = c.split(' '); return h.split(',').map((x) => [Number(x), Number(m)]); };
+  const [builds, retries] = cfg.triggers.crons;
+  assert.deepEqual(times(builds), BUILD_TIMES_UTC);
+  assert.deepEqual(times(retries), RETRY_TIMES_UTC);
+  assert.equal(retries, RETRY_CRON, 'the Worker tells the two crons apart by this string');
 });
 
 test('streaming RSS stops after the window and cancels the download', async () => {

@@ -9,7 +9,8 @@ extension (5-15 min after each build, and on popup open) ──GET /digest.json,
 ```
 
 - **ETag = hash of what readers see** (ids, headlines, summaries, links). Scores and timestamps drift every run, so they're left out: a build with the same picks costs no KV write and every client gets a 304.
-- **A Gemini outage doesn't downgrade the digest.** If Gemini fails, the previous Gemini-ranked digest is kept for up to 26 hours (two missed builds) before a heuristic one replaces it.
+- **A Gemini outage doesn't downgrade the digest.** If Gemini fails for a tab, that tab's previous Gemini ranking is kept for up to 26 hours (two missed builds) before a heuristic one replaces it. A tab that worked is always published.
+- **Failed rankings are retried.** Each build records which tabs Gemini failed on (`build:status`). A second cron (01:15, 03:15, 08:15 and 13:15, 15:15, 20:15 UTC) reranks only those tabs, so at most 3 retries per build. After a good build it does one KV read and stops.
 - **Backup models.** If `GEMINI_MODEL` is overloaded, out of quota or retired, the build moves to the next entry in `fallbackModels` (`src/core/config.js`) with the same key. The build log's `llmFallback` says which model was skipped and why.
 - **History** (`history:YYYY-MM-DDTHH`) keeps 90 days of digests: the raw material for a ranking eval.
 - `GET /healthz` returns 200 while the digest is under a day old, 503 otherwise. Point an uptime monitor at it.
@@ -41,6 +42,6 @@ Local run: `npx wrangler dev`, then `curl "http://localhost:8787/cdn-cgi/local/s
 ## Limits and cost
 
 - Gemini: 4 calls a day (news and papers, twice) on `gemini-3.8-flash`, about 120 a month. A failing model adds one call per tab for each backup tried, counted against that backup's own quota.
-- KV: at most 4 writes a day. The free tier allows 1,000.
+- KV: at most 6 writes a day when builds succeed, 24 if every retry runs too. The free tier allows 1,000.
 - Requests: each install checks about twice a day (once after each build, with up to 10 minutes of jitter so installs don't all hit at once), plus a CORS preflight each time, plus a check when the popup opens after a missed one. The free plan's 100k requests a day covers well over 10,000 daily users. Past that, put the Worker on a custom domain with a Cache Rule on `/digest.json`, or publish the JSON to a public R2 bucket so reads never invoke the Worker.
 - CPU: the build is mostly network wait. The CPU goes to JSON parsing (HF), the RSS feeds and dedupe. RSS is streamed and the download is cancelled once the 72-hour window is passed, so the 0.3-1 MB lab feeds are mostly never decoded. Dedupe uses a token index instead of comparing every pair. Measure with `node scripts/bench-cpu.mjs` (real payloads, CPU per stage) and check each run's CPU time in the dashboard's Observability tab. If it stays over the Free plan's per-invocation limit, move to the Paid plan.
