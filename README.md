@@ -77,7 +77,8 @@ Refreshes that fail (for example, offline right after the laptop wakes) retry af
         │
         ▼
  Gemini picks 5 of the top 25 (structured JSON; invented IDs are dropped)
-        └─ if Gemini fails → heuristic top 5, max 2 per source
+        └─ if that model is overloaded or out of quota → backup Gemini models, same key
+        └─ if they all fail → heuristic top 5, max 2 per source
 ```
 
 - **Papers** are ranked separately with a 48-hour half-life and their own Gemini "research editor" prompt. A paper that's both upvoted on Hugging Face and discussed on HN counts once, ranks higher and links to both. Links go to the arXiv abstract page.

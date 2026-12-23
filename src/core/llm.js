@@ -110,17 +110,50 @@ function pickSemantics(candidates) {
 }
 
 /**
- * Returns up to n enriched picks via the gateway: streamed, schema-validated, one retry with the errors.
- * Throws on transport errors so the caller can fall back to the heuristic ranking.
+ * Would another model plausibly succeed where this one failed? Yes for overload (5xx), quota (429),
+ * a retired model (404), timeouts, dropped connections and unusable replies (no status).
+ * No for 400/401/403: the key or the request is bad, and every model would refuse it.
+ */
+const worthAnotherModel = (e) => !(e.status >= 400 && e.status < 500) || [404, 408, 429].includes(e.status);
+
+/** Short, readable reason. Raw API bodies are JSON and end up in the popup, so they never go in here. */
+export function describeError(e) {
+  if (e.name === 'TimeoutError' || e.name === 'AbortError') return 'timed out';
+  if (e.status === 503) return 'overloaded (HTTP 503)';
+  if (e.status === 429) return e.dailyQuota ? 'daily quota used up (HTTP 429)' : 'rate limited (HTTP 429)';
+  if (e.status === 404) return 'model not available (HTTP 404)';
+  if (e.status === 401 || e.status === 403 || (e.status === 400 && /api[ _]key/i.test(e.message))) return `API key rejected (HTTP ${e.status})`;
+  if (e.status) return `HTTP ${e.status}`;
+  return String(e.message ?? e).slice(0, 120);
+}
+
+/**
+ * Up to n enriched picks from the first model that answers: cfg.geminiModel, then cfg.fallbackModels.
+ * Returns { picks, model, failures }, where failures lists the models that were skipped and why.
+ * Throws once no model is left, so the caller can fall back to the heuristic ranking.
  */
 export async function rankWithGemini(fetchImpl, cfg, candidates, n, now = Date.now(), kind = 'news') {
+  const failures = [];
+  for (const model of new Set([cfg.geminiModel, ...(cfg.fallbackModels ?? [])])) {
+    try {
+      return { picks: await rankWithModel(fetchImpl, cfg, model, candidates, n, now, kind), model, failures };
+    } catch (e) {
+      failures.push(`${model} ${describeError(e)}`);
+      if (!worthAnotherModel(e)) break;
+    }
+  }
+  throw new Error(failures.join('; '));
+}
+
+/** One model via the gateway: streamed, schema-validated, one retry with the errors. */
+async function rankWithModel(fetchImpl, cfg, model, candidates, n, now, kind) {
   const profile = PROFILES[kind];
   const want = Math.min(n, candidates.length);
   const call = (thinkingLevel) =>
     generateStructured({
       fetch: fetchImpl,
       provider: 'gemini',
-      model: cfg.geminiModel,
+      model,
       apiKey: cfg.geminiApiKey,
       system: profile.system + COMMON,
       prompt: buildPrompt(candidates, want, now),
@@ -139,6 +172,6 @@ export async function rankWithGemini(fetchImpl, cfg, candidates, n, now = Date.n
   }
   // Even a reply that failed validation twice is salvageable: parsePicks drops bad ids, and the
   // pipeline back-fills short answers from the heuristic ranking.
-  if (r.data === undefined) throw new Error(`Gemini reply unusable after retry: ${r.errors.join('; ').slice(0, 200)}`);
+  if (r.data === undefined) throw new Error(`reply unusable after retry: ${r.errors.join('; ')}`);
   return parsePicks(JSON.stringify(r.data), candidates, n, profile.categories);
 }

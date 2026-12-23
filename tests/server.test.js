@@ -36,7 +36,7 @@ function net({ gemini } = {}) {
     const json = (o, status = 200) => new Response(JSON.stringify(o), { status });
     if (u.startsWith('https://hn.algolia.com')) return json({ hits: [{ objectID: '1', title: 'Open-weight LLM beats GPT-6', url: 'https://x.com/a', points: 500, num_comments: 80, created_at_i: (NOW - H) / 1000 }] });
     if (u.startsWith('https://huggingface.co')) return json([{ paper: { id: '2612.00001', title: 'Sparse attention', upvotes: 50 } }]);
-    if (u.startsWith('https://generativelanguage')) return asSSE(await gemini(JSON.parse(init.body)));
+    if (u.startsWith('https://generativelanguage')) return asSSE(await gemini(JSON.parse(init.body), /models\/([^:]+):/.exec(u)[1]));
     return new Response('<rss></rss>');
   };
 }
@@ -69,6 +69,15 @@ test('server: a Gemini outage keeps the previous Gemini-ranked digest for up to 
   assert.match(r.reason, /kept previous/);
   const late = await build(env, NOW + 27 * H, down);
   assert.equal(late.written, true, 'after 26h a fresh heuristic digest beats a stale smart one');
+});
+
+test('server: with the main model down, a backup ranks and the digest still counts as Gemini-ranked', async () => {
+  const env = { DIGEST: memoryKV(), GEMINI_API_KEY: 'k', GEMINI_MODEL: 'gemini-3.8-flash' };
+  const r = await build(env, NOW, net({ gemini: (body, model) => (model === 'gemini-3.8-flash' ? new Response('busy', { status: 503 }) : geminiOk(body)) }));
+  assert.equal(r.rankedBy, 'gemini-3.5-flash-lite');
+  assert.equal(r.llmError, null);
+  assert.match(r.llmFallback, /gemini-3.8-flash overloaded/);
+  assert.equal(env.DIGEST.m.get(KEY).metadata.llm, true);
 });
 
 test('server: Gemini requests ask for low thinking; a 400 retries without it', async () => {

@@ -53,6 +53,7 @@ function render(state) {
   const { digest, lastError, settings } = state;
   const list = $('list');
   $('banner').hidden = true;
+  $('banner').title = '';
 
   const hosted = (settings?.mode ?? DEFAULTS.mode) === 'hosted' && !!HOSTED_DIGEST_URL;
   if (!hosted && !settings?.geminiApiKey) {
@@ -71,7 +72,12 @@ function render(state) {
     banner(`Last refresh failed: ${msg}${digest ? ' Showing the previous digest.' : ''}`, { error: true });
     $('banner').title = lastError.message; // full detail on hover
   } else if (digest?.llmError) {
-    banner(`Gemini failed, showing heuristic ranking: ${digest.llmError.slice(0, 160)}`, { error: true });
+    // llmError names each failed tab ("news: … | papers: …"); the other tab may be fine.
+    const both = /^news: .*\| papers: /.test(digest.llmError);
+    const what = both ? 'these stories are' : digest.llmError.startsWith('papers: ') ? 'the Papers tab is' : 'the News tab is';
+    const next = /API key rejected/.test(digest.llmError) ? ' Check your Gemini key in Settings.' : hosted ? ' The next shared build will try again.' : ' Refresh to try again.';
+    banner(`Gemini couldn't rank everything this time, so ${what} sorted by votes and freshness.${next}`, { error: true });
+    $('banner').title = digest.llmError; // full detail on hover
   }
 
   if (!digest) {

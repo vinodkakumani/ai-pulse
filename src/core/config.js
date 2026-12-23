@@ -17,6 +17,9 @@ export const DEFAULTS = Object.freeze({
   // Cheapest current GA model is plenty for "pick 5 of 25 and write one line each".
   // Switch to gemini-3.8-flash in Options if you want better judgement.
   geminiModel: 'gemini-3.5-flash-lite',
+  // Tried in order when geminiModel is overloaded, out of quota, retired or unusable. Same key.
+  // Each model has its own quota and its own capacity, so moving on beats retrying a busy model.
+  fallbackModels: Object.freeze(['gemini-3.5-flash-lite', 'gemini-3.6-flash']),
   // "pick 5 of 25 and write one line each" needs little reasoning; low thinking cuts latency and cost.
   // Empty string = model default. Dropped automatically if a model rejects it.
   thinkingLevel: 'low',
