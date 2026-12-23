@@ -30,7 +30,10 @@ const asOf = (t) => todayOverride ?? t.asOf ?? t.collectedAt ?? new Date().toISO
 const today = todayOverride ?? 'per task (asOf)';
 const labelsPath = new URL('./labels.json', import.meta.url);
 const labels = existsSync(labelsPath) ? JSON.parse(readFileSync(labelsPath, 'utf8')) : {};
-const keyFor = (m) => (m.startsWith('claude-') ? process.env.ANTHROPIC_API_KEY : process.env.GEMINI_API_KEY);
+// DeepSeek through another OpenAI-compatible host: --deepseek-base-url https://… --deepseek-key-env NAME
+const deepseekBase = argv('deepseek-base-url', null);
+const deepseekKeyEnv = argv('deepseek-key-env', 'DEEPSEEK_API_KEY');
+const keyFor = (m) => (m.startsWith('claude-') ? process.env.ANTHROPIC_API_KEY : m.startsWith('deepseek-') ? process.env[deepseekKeyEnv] : m.startsWith('accounts/') ? process.env[argv('fireworks-key-env', 'FIREWORKS_API_KEY')] : process.env.GEMINI_API_KEY);
 for (const m of models) if (!keyFor(m)) throw new Error(`Missing API key env var for ${m}`);
 if (!tasks.length) throw new Error('No tasks in bench/tasks. Run bench/collect.mjs first.');
 
@@ -84,6 +87,7 @@ async function runOnce(model, task) {
       // Re-render from the stored release so renderer fixes apply without re-collecting.
       prompt: buildTenderPrompt({ ...task, text: task.release ? releaseToText(task.release) : task.text, profile: DEFAULT_PROFILE, today }),
       schema: TENDER_SCHEMA, semantic: (d) => tenderSemantics(d, { today }),
+      ...(deepseekBase && model.startsWith('deepseek-') && { providerOptions: { baseUrl: deepseekBase } }),
       signal: AbortSignal.timeout(90_000),
     });
     return { model, task: task.id, label: labels[task.id]?.verdict ?? null, ...pick(r), score: scoreTask(r.ok ? r.data : undefined, task.gold, labels[task.id]) };

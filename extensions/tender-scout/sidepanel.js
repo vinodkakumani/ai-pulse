@@ -122,7 +122,7 @@ async function analyse() {
   const s = await getSettings();
   const model = MODELS.find((m) => m.id === s.model) ?? MODELS[0];
   const apiKey = s[model.key];
-  if (!apiKey) return banner(`Add your ${model.key === 'geminiApiKey' ? 'Gemini' : 'Anthropic'} API key in Settings (⚙) first.`, true);
+  if (!apiKey) return banner(`Add your ${{ geminiApiKey: 'Gemini', anthropicApiKey: 'Anthropic', deepseekApiKey: 'DeepSeek', fireworksApiKey: 'Fireworks' }[model.key]} API key in Settings (⚙) first.`, true);
 
   els.analyse.disabled = true;
   banner(null);
@@ -176,7 +176,7 @@ async function init() {
   els.model.addEventListener('change', () => saveSettings({ model: els.model.value }));
   els.analyse.addEventListener('click', analyse);
   els.copy.addEventListener('click', () => navigator.clipboard.writeText(els.raw.textContent));
-  if (!s.geminiApiKey && !s.anthropicApiKey) banner('Welcome. Add an API key and your company profile in Settings (⚙), then open a tender notice and click Analyse.');
+  if (!s.geminiApiKey && !s.anthropicApiKey && !s.deepseekApiKey && !s.fireworksApiKey) banner('Welcome. Add an API key and your company profile in Settings (⚙), then open a tender notice and click Analyse.');
 }
 
 init();
