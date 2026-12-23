@@ -12,8 +12,9 @@
     // Created with `npx wrangler kv namespace create DIGEST`. Not a secret: it only works with this account.
     { "binding": "DIGEST", "id": "e81e89c99464484da11c05b493b7ae44" }
   ],
-  // Four calls a day can afford the stronger model. Override per deploy if you like.
-  "vars": { "GEMINI_MODEL": "gemini-3.8-flash" },
+  // Flash-Lite leads because it answers: on the free tier 3.8 Flash was overloaded in every build checked on
+  // 2026-12-23. It is now the first backup (fallbackModels in src/core/config.js).
+  "vars": { "GEMINI_MODEL": "gemini-3.5-flash-lite" },
   // Secrets (never in this file): GEMINI_API_KEY, and optionally
   // FIREWORKS_API_KEY (DeepSeek as the last backup) and ADMIN_TOKEN for POST /run.
   // Build results and errors (console.log/error) are kept. Per-request invocation logs are off:
