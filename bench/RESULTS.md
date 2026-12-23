@@ -3,6 +3,8 @@
 Run 2026-12-23T06-32-10 UTC · 33 live Find a Tender notices (23 IT, 10 other sectors) · 33 hand-labelled bid/consider/skip verdicts · "today" = per task (asOf).
 Every call goes through the same gateway as the extension: streamed, validated against `TENDER_SCHEMA` plus cross-field rules, and retried once with the validation errors if it fails.
 
+**Read this first.** Two models have complete runs: Gemini 3.5 Flash-Lite and DeepSeek V4.1 Flash (served by Fireworks, schema-constrained decoding). Gemini 3.8 Flash is partial (13/33): the free tier's 20-requests-a-day quota ran out on days of 503 overload errors, and its latency reflects free-tier throttling, not its normal speed. DeepSeek matched the hand label on 25 of 33 notices against 23 for Flash-Lite; all 8 of its misses lean towards bidding. It is about 4x slower than Flash-Lite (p50 6.1 s vs 1.7 s) and about 35% dearer per task. Its two first-try failures were replies cut off at the output-token limit; both retries came back valid.
+
 | Model | Completed | Success | Valid JSON (final) | Valid JSON (1st try) | Fixed by retry | Field accuracy | Verdict accuracy (balanced) | TTFT p50 | Latency p50 / p95 | Cost per task |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `gemini-3.8-flash` | 13/33 | 76.9% | 100% | 100% | 0/0 | 100% | 76.9% (78.6%) | 68759 ms | 70901 ms / 80575 ms | $0.00233 ($2.33 / 1k) |

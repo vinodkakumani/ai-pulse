@@ -18,7 +18,7 @@ This repo also holds a second extension, **[Tender Scout](extensions/tender-scou
 | JSON that follows a schema | `TENDER_SCHEMA` in `src/core/tender/index.js`, sent as `responseJsonSchema` (`output_config.format` for Claude) |
 | Validates every reply | `src/core/gateway/schema.js` (zero-dependency JSON Schema validator) + business rules in `tenderSemantics()` |
 | One retry that includes the error | `generateStructured()` in `src/core/gateway/index.js` resends the bad reply plus the exact error list, once |
-| Two-model results table | **[bench/RESULTS.md](bench/RESULTS.md)**: success, valid JSON, latency and cost for Gemini 3.8 Flash vs 3.5 Flash-Lite on 33 real notices |
+| Two-model results table | **[bench/RESULTS.md](bench/RESULTS.md)**: success, valid JSON, latency and cost for DeepSeek V4.1 Flash vs Gemini 3.5 Flash-Lite (complete) and Gemini 3.8 Flash (partial) on 33 real notices |
 | Tests | `npm test` (node:test, no dependencies) and `npm run e2e:scout` (real Chromium); both run in CI, listed below |
 
 <!-- results:start -->
@@ -28,8 +28,9 @@ This repo also holds a second extension, **[Tender Scout](extensions/tender-scou
 |---|---|---|---|---|---|---|---|---|---|---|
 | `gemini-3.8-flash` | 13/33 | 76.9% | 100% | 100% | 0/0 | 100% | 76.9% (78.6%) | 68759 ms | 70901 ms / 80575 ms | $0.00233 ($2.33 / 1k) |
 | `gemini-3.5-flash-lite` | 33/33 | 63.6% | 100% | 97% | 1/1 | 98.4% | 69.7% (71.9%) | 771 ms | 1696 ms / 2009 ms | $0.00137 ($1.37 / 1k) |
+| `accounts/fireworks/models/deepseek-v4p1-flash` | 33/33 | 69.7% | 100% | 93.9% | 2/2 | 98.9% | 75.8% (80.3%) | 3772 ms | 6119 ms / 23248 ms | $0.00185 ($1.85 / 1k) |
 
-Gemini 3.8 Flash is partial (13/33): the free tier's 20-requests-a-day quota ran out on a day of 503 overload errors. On the 13 notices both models finished, 3.8 Flash matched the hand label on 10 and Flash-Lite on 8. 3.8 Flash's latency reflects free-tier throttling, not its normal speed.
+Two models have complete runs: Gemini 3.5 Flash-Lite and DeepSeek V4.1 Flash (served by Fireworks, schema-constrained decoding). Gemini 3.8 Flash is partial (13/33): the free tier's 20-requests-a-day quota ran out on days of 503 overload errors, and its latency reflects free-tier throttling, not its normal speed. DeepSeek matched the hand label on 25 of 33 notices against 23 for Flash-Lite; all 8 of its misses lean towards bidding. It is about 4x slower than Flash-Lite (p50 6.1 s vs 1.7 s) and about 35% dearer per task. Its two first-try failures were replies cut off at the output-token limit; both retries came back valid.
 <!-- results:end -->
 
 **Tests for week 2**
