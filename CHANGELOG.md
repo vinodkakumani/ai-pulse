@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.4.0](https://github.com/vinodkakumani/ai-pulse/compare/v1.3.0...v1.4.0) (2026-12-23)
+
+
+### Features
+
+* **gateway:** DeepSeek adapter for the benchmark and as a backup model ([#16](https://github.com/vinodkakumani/ai-pulse/issues/16)) ([a21093b](https://github.com/vinodkakumani/ai-pulse/commit/a21093b731fa4976feb8cc45a1f1c3db21b3b923))
+* **worker:** rank with DeepSeek when every Gemini model fails ([6aae5c2](https://github.com/vinodkakumani/ai-pulse/commit/6aae5c202470c83078d3626b0c02abf0c8d340eb))
+* **worker:** rank with DeepSeek when every Gemini model fails ([7810fee](https://github.com/vinodkakumani/ai-pulse/commit/7810fee5a81744ad5e924a31a802b14906b3806b))
+
+
+### Bug Fixes
+
+* **worker:** make Gemini 3.5 Flash-Lite the main model ([9f998d2](https://github.com/vinodkakumani/ai-pulse/commit/9f998d2b599cb1b960e0d2721fa8fddf50b4e2da))
+* **worker:** make Gemini 3.5 Flash-Lite the main model ([9c1fd20](https://github.com/vinodkakumani/ai-pulse/commit/9c1fd2041fbea8fda461c36c8c2a6353529fe10a))
+
 ## [1.3.0](https://github.com/vinodkakumani/ai-pulse/compare/v1.2.0...v1.3.0) (2026-12-23)
 
 
