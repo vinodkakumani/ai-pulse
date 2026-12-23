@@ -123,3 +123,22 @@ test('another OpenAI-compatible host can serve DeepSeek via providerOptions.base
   });
   assert.equal(url, 'https://llm.example/v1/chat/completions');
 });
+
+test('Fireworks: accounts/fireworks/* models get schema-constrained decoding with the FULL schema, no DeepSeek thinking param', async () => {
+  let req;
+  const r = await generateStructured({
+    fetch: async (url, init) => { req = { url, body: JSON.parse(init.body), headers: init.headers }; return sse('{"title":"ok","n":2}', { usage: { prompt_tokens: 500, completion_tokens: 20, prompt_tokens_details: { cached_tokens: 100 } } }); },
+    model: 'accounts/fireworks/models/deepseek-v4p1-flash', apiKey: 'fw-test', system: 'You extract.', prompt: 'p', schema: SCHEMA,
+  });
+  assert.equal(r.ok, true);
+  assert.equal(r.provider, 'fireworks');
+  assert.equal(req.url, 'https://api.fireworks.ai/inference/v1/chat/completions');
+  assert.equal(req.headers.authorization, 'Bearer fw-test');
+  assert.equal(req.body.response_format.type, 'json_schema');
+  assert.deepEqual(req.body.response_format.json_schema.schema, SCHEMA); // lengths included: Fireworks enforces them
+  assert.equal(req.body.thinking, undefined);
+  assert.match(req.body.messages[0].content, /json/);
+  assert.ok(!req.body.messages[0].content.includes('"maxLength"'), 'schema is not duplicated into the prompt');
+  assert.deepEqual(r.usage, { input: 500, output: 20, cachedInput: 100 });
+  assert.ok(r.costUsd > 0);
+});

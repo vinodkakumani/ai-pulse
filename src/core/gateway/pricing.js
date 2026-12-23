@@ -13,6 +13,8 @@ export const PRICES = {
   // billed at cachedIn. deepseek-flash is served by DeepSeek-V4.1-Flash-1214.
   'deepseek-flash': { in: 0.3, out: 1.2, cachedIn: 0.006 },
   'deepseek-v4-pro': { in: 1.32, out: 3.96, cachedIn: 0.044 },
+  // Fireworks serverless (fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash, checked 2026-12-23).
+  'accounts/fireworks/models/deepseek-v4p1-flash': { in: 0.3, out: 1.2, cachedIn: 0.006 },
 };
 
 /** Cost in USD for one usage record ({input, output, cachedInput?} tokens; output includes thinking). */

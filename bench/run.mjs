@@ -33,7 +33,7 @@ const labels = existsSync(labelsPath) ? JSON.parse(readFileSync(labelsPath, 'utf
 // DeepSeek through another OpenAI-compatible host: --deepseek-base-url https://… --deepseek-key-env NAME
 const deepseekBase = argv('deepseek-base-url', null);
 const deepseekKeyEnv = argv('deepseek-key-env', 'DEEPSEEK_API_KEY');
-const keyFor = (m) => (m.startsWith('claude-') ? process.env.ANTHROPIC_API_KEY : m.startsWith('deepseek-') ? process.env[deepseekKeyEnv] : process.env.GEMINI_API_KEY);
+const keyFor = (m) => (m.startsWith('claude-') ? process.env.ANTHROPIC_API_KEY : m.startsWith('deepseek-') ? process.env[deepseekKeyEnv] : m.startsWith('accounts/') ? process.env[argv('fireworks-key-env', 'FIREWORKS_API_KEY')] : process.env.GEMINI_API_KEY);
 for (const m of models) if (!keyFor(m)) throw new Error(`Missing API key env var for ${m}`);
 if (!tasks.length) throw new Error('No tasks in bench/tasks. Run bench/collect.mjs first.');
 
