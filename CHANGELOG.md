@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.0](https://github.com/vinodkakumani/ai-pulse/compare/v1.2.0...v1.3.0) (2026-12-23)
+
+
+### Features
+
+* retry failed Gemini rankings on the server, per tab ([d204f3b](https://github.com/vinodkakumani/ai-pulse/commit/d204f3bb14a970603e527819f150f325b51800a3))
+* retry failed Gemini rankings on the server, per tab ([42f00c1](https://github.com/vinodkakumani/ai-pulse/commit/42f00c1b25799fbbe406896072c63e344047daab))
+* try backup Gemini models when the main one is overloaded ([0f5e612](https://github.com/vinodkakumani/ai-pulse/commit/0f5e612e7cd891a0336d36a0d29bf9b722c69d44))
+* try backup Gemini models when the main one is overloaded ([1b1b836](https://github.com/vinodkakumani/ai-pulse/commit/1b1b836eb1eabca9ef02b7b4739dcd9f1f9f7d30))
+
 ## [1.2.0](https://github.com/vinodkakumani/ai-pulse/compare/v1.1.0...v1.2.0) (2026-12-22)
 
 
